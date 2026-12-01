@@ -9,7 +9,9 @@ export const es = {
 		contentUnavailable:
 			'No se pudo leer el contenido. Si es la primera vez que abrís la app, conectate una vez a internet.',
 		noTerritory: 'Todavía no hay territorios publicados.',
-		back: 'Volver al inicio'
+		back: 'Volver al inicio',
+		storageUnavailable:
+			'No se pudo abrir el almacenamiento del dispositivo. Revisá que el navegador permita guardar datos (el modo privado puede impedirlo) y recargá.'
 	},
 	home: {
 		study: 'Estudiar',
@@ -20,7 +22,8 @@ export const es = {
 					? '1 repaso vencido.'
 					: `${n} repasos vencidos.`,
 		territories: 'Territorios',
-		openMap: 'Ver mapa'
+		openMap: 'Ver mapa',
+		noMap: 'No se encontró ese territorio.'
 	},
 	session: {
 		chooseDuration: '¿Cuánto tiempo tenés hoy?',
