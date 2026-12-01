@@ -1,0 +1,106 @@
+# Fundamentos pedagógicos
+
+Este documento define **cómo enseña ATLAS ONE y por qué**. Toda funcionalidad de estudio tiene que poder rastrearse a uno de estos principios. Si una propuesta contradice este documento, se discute antes de implementarla.
+
+## Principios y cómo se traducen al sistema
+
+### 1. Práctica de recuperación (testing effect)
+
+Intentar recordar fortalece la memoria mucho más que releer. Es una de las dos técnicas con mayor utilidad en la revisión de Dunlosky et al. (2013); releer y subrayar quedaron entre las de baja utilidad.
+
+**En el sistema:**
+- No existe un modo «leer». Toda explicación viene antes o después de un intento de recuperación.
+- El repaso siempre es con ejercicios, nunca mostrando la explicación de nuevo.
+
+### 2. Práctica espaciada
+
+Distribuir el estudio en el tiempo retiene más que concentrarlo. Es la otra técnica de alta utilidad en Dunlosky et al. (2013).
+
+**En el sistema:**
+- El módulo `review` agenda repasos con FSRS (Free Spaced Repetition Scheduler).
+- La unidad de repaso es el **objetivo de aprendizaje**, no la pregunta: cada repaso elige un ejercicio distinto del mismo objetivo para evitar memorizar respuestas.
+
+### 3. Práctica intercalada (interleaving)
+
+Mezclar problemas de distintos temas obliga a elegir la estrategia correcta, que es lo que exige un examen real. Rohrer et al. (2014) midieron 72 % contra 38 % frente a la práctica en bloques.
+
+**En el sistema:**
+- Cada sesión cierra con un «desafío mixto» de objetivos ya practicados, sin indicar a qué tema pertenece cada problema.
+
+### 4. Pretesting (intentar antes de estudiar)
+
+Intentar responder antes de recibir la explicación mejora el aprendizaje posterior, aunque el intento falle (Pan & Sana, 2021).
+
+**En el sistema:**
+- Antes de un objetivo nuevo hay un «sondeo» de 2 a 3 preguntas. Fallar no penaliza ni resta progreso.
+
+### 5. Confianza y efecto de hipercorrección
+
+Los errores cometidos con alta confianza se corrigen mejor tras el feedback (Butterfield & Metcalfe, 2001), pero tienden a reaparecer con el tiempo si no se repasan.
+
+**En el sistema:**
+- Cada respuesta registra una confianza de 1 a 3.
+- Un error con confianza 3 es un **espejismo**: se muestra con feedback destacado y tiene prioridad en el próximo repaso.
+- La **calibración** (qué tan bien sabés lo que sabés) es una métrica visible.
+
+### 6. Autoexplicación
+
+Explicar con palabras propias revela huecos de comprensión.
+
+**En el sistema:**
+- Los objetivos de nivel «comprender» o superior incluyen un ejercicio de explicación libre con autoevaluación guiada por checklist.
+
+### 7. Errores típicos (misconceptions)
+
+Cada error frecuente tiene una causa conceptual concreta y necesita una intervención específica, no solo «incorrecto».
+
+**En el sistema:**
+- Cada distractor de un ejercicio de opción múltiple está vinculado a un error típico.
+- Elegirlo muestra la explicación de ese error y queda registrado como evidencia del diagnóstico.
+
+### 8. Prerrequisitos explícitos
+
+No se puede comprender algo sin sus bases.
+
+**En el sistema:**
+- Los prerrequisitos se definen entre objetivos, con nivel: `obligatorio` o `recomendado`.
+- Un objetivo se desbloquea cuando todos sus prerrequisitos obligatorios están al menos en nivel `solid`.
+- Si el usuario falla repetidamente un objetivo, el planificador sugiere reforzar el prerrequisito más débil.
+
+## Escalera de dominio
+
+El dominio de un objetivo se calcula **solo a partir de evidencia** (eventos del diario), nunca por tiempo invertido.
+
+| Nivel         | Condición                                                                                    |
+| ------------- | -------------------------------------------------------------------------------------------- |
+| `unseen`      | Sin eventos.                                                                                 |
+| `introduced`  | Hubo sondeo o se vio la explicación.                                                         |
+| `practicing`  | Al menos un intento de práctica.                                                             |
+| `solid`       | 2 aciertos de aplicación sin pistas en sesiones distintas.                                   |
+| `mastered`    | `solid` + explicación libre autoevaluada aprobada + acierto sin pistas en un repaso ≥ 7 días después del primer `solid`. |
+
+Además existe el estado transitorio **`fading`**: un objetivo `solid` o `mastered` cuya retención estimada por FSRS bajó del umbral. No baja el nivel: indica que necesita repaso.
+
+Los umbrales concretos viven en el dominio de `progress` como constantes con nombre, no como números mágicos.
+
+## Motivación: qué se premia y qué no
+
+La gamificación tiene efectos reales pero modestos y muy dependientes del diseño (Sailer & Homner, 2020). El riesgo es que la gente optimice el número en vez de aprender.
+
+**Se premia:** recuperar, acertar sin ayuda, corregir espejismos, repasar a tiempo, mejorar la calibración, completar desafíos mixtos.
+
+**Nunca se premia:** tiempo en la app, cantidad de explicaciones leídas, clics, días de uso sin actividad de aprendizaje.
+
+**No hay en el MVP:** rankings competitivos ni monedas canjeables.
+
+La racha se mantiene con un umbral bajo (completar los repasos vencidos o una actividad corta) y admite pausas, para que no se transforme en ansiedad.
+
+## Referencias
+
+- Dunlosky, J., Rawson, K. A., Marsh, E. J., Nathan, M. J., & Willingham, D. T. (2013). *Improving students' learning with effective learning techniques.* Psychological Science in the Public Interest, 14(1).
+- Rohrer, D., Dedrick, R. F., & Burgess, K. (2014). *The benefit of interleaved mathematics practice is not limited to superficially similar kinds of problems.* Psychonomic Bulletin & Review, 21(5).
+- Rohrer, D., Dedrick, R. F., Hartwig, M. K., & Cheung, C.-N. (2020). *A randomized controlled trial of interleaved mathematics practice.* Journal of Educational Psychology, 112(1).
+- Pan, S. C., & Sana, F. (2021). *Pretesting versus posttesting.* Journal of Experimental Psychology: Applied, 27(2).
+- Butterfield, B., & Metcalfe, J. (2001). *Errors committed with high confidence are hypercorrected.* JEP: Learning, Memory, and Cognition, 27(6).
+- Sailer, M., & Homner, L. (2020). *The gamification of learning: a meta-analysis.* Educational Psychology Review, 32.
+- FSRS: https://github.com/open-spaced-repetition
