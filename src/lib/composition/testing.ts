@@ -9,6 +9,7 @@ import {
 	type PublishedTerritory
 } from '#lib/modules/knowledge';
 import { makeMemoryContentSource } from '#lib/modules/knowledge/infrastructure/memory-content-source';
+import { makeGetStreak, makeGetTerritoryView } from '#lib/modules/motivation';
 import { checkAnswer, getNextHint, makePickExercise } from '#lib/modules/practice';
 import { makeKnowledgeExerciseSource } from '#lib/modules/practice/infrastructure/knowledge-exercise-source';
 import {
@@ -147,6 +148,23 @@ export function createTestCore({
 		})
 	};
 
+	const motivation = {
+		getTerritoryView: makeGetTerritoryView({
+			clock,
+			getTerritory: knowledge.getTerritory,
+			getUnlockedObjectives: knowledge.getUnlockedObjectives,
+			getMasteryMap,
+			getFadingObjectives: review.getFadingObjectives,
+			readJournal
+		}),
+		// Los tests usan días UTC: el resultado no depende de la zona horaria de la máquina.
+		getStreak: makeGetStreak({
+			clock,
+			readJournal,
+			localDay: (at) => at.toISOString().slice(0, 10)
+		})
+	};
+
 	return {
 		clock: {
 			now: clock.now,
@@ -158,7 +176,8 @@ export function createTestCore({
 		practice,
 		progress,
 		review,
-		study
+		study,
+		motivation
 	};
 }
 
