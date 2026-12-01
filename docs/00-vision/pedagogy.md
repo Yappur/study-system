@@ -45,11 +45,13 @@ Los errores cometidos con alta confianza se corrigen mejor tras el feedback (But
 
 **Cómo se mide la calibración.** Cada nivel de confianza «promete» una tasa de aciertos:
 
-| Confianza | Significa                | Aciertos esperados |
+| Confianza | Etiqueta en la UI        | Aciertos esperados |
 | --------- | ------------------------ | ------------------ |
-| 1         | «No estoy seguro»        | 40 %               |
+| 1         | «Estoy adivinando»       | 40 %               |
 | 2         | «Creo que sí»            | 70 %               |
 | 3         | «Estoy seguro»           | 95 %               |
+
+**La UI nunca muestra la confianza como número.** El usuario elige entre las tres etiquetas de la tabla, que dicen qué tan probable cree que es acertar; el 1, 2 o 3 existe solo en el diario. Un número invita a usarlo como escala arbitraria («un 2 por las dudas»), mientras que una frase obliga a hacerse la pregunta que la calibración mide: ¿cuánto creo saber esto? Si las etiquetas cambian, tienen que seguir reflejando los aciertos esperados de la tabla (los textos viven en `shared/i18n/es.ts`).
 
 El puntaje es `1 − Σ (nᵢ / N) · |aciertoᵢ − esperadoᵢ|`: para cada nivel, cuánto se aleja lo que acertaste de lo que prometía, ponderado por cuántas respuestas diste con ese nivel. 1 es calibración perfecta. Mide si sabés lo que sabés, no cuánto sabés: dudar (confianza 1) y fallar también está bien calibrado.
 
@@ -61,6 +63,7 @@ Explicar con palabras propias revela huecos de comprensión.
 
 **En el sistema:**
 - Los objetivos de nivel «comprender» o superior incluyen un ejercicio de explicación libre con autoevaluación guiada por checklist.
+- La explicación libre aprobada es requisito de `mastered` **solo si el objetivo tiene `explainChecklist`** (ver «Escalera de dominio»).
 
 ### 7. Errores típicos (misconceptions)
 
@@ -89,7 +92,9 @@ El dominio de un objetivo se calcula **solo a partir de evidencia** (eventos del
 | `introduced`  | Hubo sondeo o se vio la explicación.                                                         |
 | `practicing`  | Al menos un intento de práctica.                                                             |
 | `solid`       | 2 aciertos de aplicación sin pistas en sesiones distintas.                                   |
-| `mastered`    | `solid` + explicación libre autoevaluada aprobada + acierto sin pistas en un repaso ≥ 7 días después del primer `solid`. |
+| `mastered`    | `solid` + explicación libre autoevaluada aprobada (si el objetivo tiene `explainChecklist`) + acierto sin pistas en un repaso ≥ 7 días después del primer `solid`. |
+
+**Cuándo se exige la explicación libre.** Solo cuando el objetivo tiene `explainChecklist`: sin checklist no hay con qué autoevaluar la explicación, y exigirla dejaría el objetivo trabado en `solid` para siempre. La regla 8 de `territory-format.md` obliga a que todo objetivo `understand` tenga checklist; en los `remember`, `apply` y `transfer` es opcional, y si no la tienen, `mastered` se alcanza con el repaso tardío. Aprobada significa todos los ítems marcados. Si al calcular el dominio el contenido no se puede leer, la explicación se exige igual: es preferible demorar un `mastered` que otorgarlo sin evidencia.
 
 Además existe el estado transitorio **`fading`**: un objetivo `solid` o `mastered` cuya retención estimada por FSRS bajó del umbral. No baja el nivel: indica que necesita repaso.
 
