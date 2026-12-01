@@ -45,6 +45,11 @@ export function computeStreak({ studyDays, pauses, today }: StreakInput): Streak
 	return { days, studiedToday: studied.has(today), pausedUntil };
 }
 
+/** Pausa que empieza hoy y dura `days` días, contando hoy. */
+export function pauseRange(today: string, days: number): { from: string; until: string } {
+	return { from: today, until: addDays(today, Math.max(1, Math.floor(days)) - 1) };
+}
+
 /** Suma días a una fecha AAAA-MM-DD sin depender de la zona horaria (cálculo en UTC). */
 export function addDays(day: string, delta: number): string {
 	const [y = 0, m = 1, d = 1] = day.split('-').map(Number);

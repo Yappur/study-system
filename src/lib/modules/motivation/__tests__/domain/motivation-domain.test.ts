@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import type { ObjectiveId } from '#lib/shared/kernel/ids';
 import { COLUMN_GAP, LAYER_GAP, layoutMap } from '../../domain/map-layout';
 import { nodeState } from '../../domain/node-state';
-import { addDays, computeStreak } from '../../domain/streak';
+import { addDays, computeStreak, pauseRange } from '../../domain/streak';
 
 const oid = (id: string) => id as ObjectiveId;
 
@@ -98,6 +98,11 @@ describe('computeStreak', () => {
 			today
 		});
 		expect(streak).toEqual({ days: 1, studiedToday: false, pausedUntil: '2026-12-12' });
+	});
+
+	it('una pausa de tres días incluye hoy', () => {
+		expect(pauseRange(today, 3)).toEqual({ from: '2026-12-10', until: '2026-12-12' });
+		expect(pauseRange(today, 0)).toEqual({ from: today, until: today });
 	});
 
 	it('suma días a una fecha cruzando meses y años', () => {
