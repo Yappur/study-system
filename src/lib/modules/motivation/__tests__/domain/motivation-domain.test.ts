@@ -1,10 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import type { ObjectiveId } from '#lib/shared/kernel/ids';
-import { COLUMN_GAP, LAYER_GAP, layoutMap } from '../../domain/map-layout';
-import { nodeState } from '../../domain/node-state';
+import { HEX_SIZE, layoutHexMap, zoneDepths } from '../../domain/hex-layout';
+import { nodeState, zoneState } from '../../domain/node-state';
 import { addDays, computeStreak, pauseRange } from '../../domain/streak';
-
-const oid = (id: string) => id as ObjectiveId;
 
 describe('nodeState', () => {
 	it('lo bloqueado y sin ver queda en la niebla; lo desbloqueado, disponible', () => {
@@ -24,38 +21,88 @@ describe('nodeState', () => {
 	});
 });
 
-describe('layoutMap', () => {
-	//   a ─► b ─► d
-	//   a ─► c
-	const layout = layoutMap({
-		objectives: [oid('a'), oid('b'), oid('c'), oid('d')],
-		edges: [
-			{ from: oid('a'), to: oid('b'), required: true },
-			{ from: oid('a'), to: oid('c'), required: false },
-			{ from: oid('b'), to: oid('d'), required: true },
-			{ from: oid('externo'), to: oid('a'), required: true }
-		]
+describe('zoneState', () => {
+	it('conquista la zona solo si todos sus objetivos están conquistados', () => {
+		expect(zoneState(['conquered', 'conquered'])).toBe('conquered');
+		expect(zoneState(['conquered', 'progress'])).toBe('progress');
 	});
-	const node = (id: string) => layout.nodes.find((n) => n.objectiveId === id);
 
-	it('ubica cada objetivo en la capa de su profundidad, con las bases arriba', () => {
-		expect(layout.nodes.map((n) => [n.objectiveId, n.layer])).toEqual([
+	it('una zona conquistada con un objetivo que se desvanece se está borrando', () => {
+		expect(zoneState(['conquered', 'eroding'])).toBe('eroding');
+	});
+
+	it('cualquier evidencia la deja en curso; sin evidencia, por explorar o en la niebla', () => {
+		expect(zoneState(['eroding', 'open'])).toBe('progress');
+		expect(zoneState(['open', 'fog'])).toBe('open');
+		expect(zoneState(['fog', 'fog'])).toBe('fog');
+		expect(zoneState([])).toBe('fog');
+	});
+});
+
+describe('zoneDepths', () => {
+	it('toma la profundidad del objetivo menos profundo e ignora los externos', () => {
+		// a1 ─► b1 ─► c1, a1 ─► c2: la zona c queda a profundidad 1 por c2.
+		const zoneOf = new Map([
+			['a1', 'a'],
+			['b1', 'b'],
+			['c1', 'c'],
+			['c2', 'c']
+		]);
+		const depth = zoneDepths({
+			zoneOf,
+			edges: [
+				{ from: 'a1', to: 'b1' },
+				{ from: 'b1', to: 'c1' },
+				{ from: 'a1', to: 'c2' },
+				{ from: 'externo', to: 'a1' }
+			]
+		});
+		expect([...depth]).toEqual([
 			['a', 0],
 			['b', 1],
-			['c', 1],
-			['d', 2]
+			['c', 1]
 		]);
-		expect((node('d')?.y ?? 0) - (node('a')?.y ?? 0)).toBe(2 * LAYER_GAP);
+	});
+});
+
+describe('layoutHexMap', () => {
+	const zones = ['r1', 'r2', 'm1', 'm2', 'm3', 'h1', 'h2'];
+	const depth = new Map([
+		['r1', 0],
+		['r2', 0],
+		['m1', 1],
+		['m2', 1],
+		['m3', 1],
+		['h1', 2],
+		['h2', 2]
+	]);
+	const layout = layoutHexMap({ zones, depth });
+	const at = (id: string) => layout.positions.get(id) ?? { x: Number.NaN, y: Number.NaN };
+	// Distancia a la esquina de abajo a la izquierda, donde van las raíces.
+	const far = (id: string) => Math.hypot(at(id).x, layout.height - at(id).y);
+
+	it('ubica cada zona en un hexágono propio de la grilla', () => {
+		const keys = zones.map((id) => `${at(id).x},${at(id).y}`);
+		expect(new Set(keys).size).toBe(zones.length);
+		const cells = new Set(layout.cells.map((c) => `${c.x},${c.y}`));
+		for (const key of keys) expect(cells.has(key)).toBe(true);
 	});
 
-	it('centra cada capa y separa los objetivos de una misma capa', () => {
-		expect((node('c')?.x ?? 0) - (node('b')?.x ?? 0)).toBe(COLUMN_GAP);
-		expect(node('a')?.x).toBe(layout.width / 2);
+	it('cada nivel de prerrequisitos queda más lejos de las raíces', () => {
+		const maxOf = (ids: string[]) => Math.max(...ids.map(far));
+		const minOf = (ids: string[]) => Math.min(...ids.map(far));
+		expect(maxOf(['r1', 'r2'])).toBeLessThan(minOf(['m1', 'm2', 'm3']));
+		expect(maxOf(['m1', 'm2', 'm3'])).toBeLessThanOrEqual(minOf(['h1', 'h2']));
 	});
 
-	it('anota qué requiere y qué desbloquea cada objetivo, ignorando los externos', () => {
-		expect(node('a')).toMatchObject({ requires: [], unlocks: ['b', 'c'] });
-		expect(node('d')).toMatchObject({ requires: ['b'], unlocks: [] });
+	it('deja mar alrededor y es determinista', () => {
+		expect(layout.cells.length).toBeGreaterThan(zones.length);
+		expect(layoutHexMap({ zones, depth })).toEqual(layout);
+	});
+
+	it('los hexágonos vecinos de una fila están a un ancho de distancia', () => {
+		const row = layout.cells.filter((c) => c.y === layout.cells[0]?.y).map((c) => c.x);
+		expect(row[1]! - row[0]!).toBeCloseTo(Math.sqrt(3) * HEX_SIZE, 1);
 	});
 });
 

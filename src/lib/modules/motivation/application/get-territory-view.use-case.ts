@@ -13,8 +13,8 @@ import type { makeGetFadingObjectives } from '#lib/modules/review';
 import type { Clock } from '#lib/shared/kernel/clock';
 import type { ObjectiveId, TerritoryId } from '#lib/shared/kernel/ids';
 import { ok, type Result } from '#lib/shared/kernel/result';
-import { layoutMap, type PlacedNode } from '../domain/map-layout';
-import { type NodeState, nodeState } from '../domain/node-state';
+import { layoutHexMap, type Point, zoneDepths } from '../domain/hex-layout';
+import { type NodeState, nodeState, zoneState } from '../domain/node-state';
 
 export interface GetTerritoryViewDeps {
 	clock: Clock;
@@ -25,19 +25,34 @@ export interface GetTerritoryViewDeps {
 	readJournal: ReturnType<typeof makeReadJournal>;
 }
 
-export interface MapNode extends PlacedNode {
-	statement: string;
-	conceptTitle: string;
-	level: MasteryLevel;
+/** Un prerrequisito de la zona, con si ya está conquistado (la tarjeta muestra «Necesitás: …»). */
+export interface ZoneNeed {
+	conceptId: string;
+	title: string;
+	done: boolean;
+}
+
+/** Una zona del mapa: un concepto del territorio. */
+export interface MapZone extends Point {
+	conceptId: string;
+	title: string;
 	state: NodeState;
-	isGoal: boolean;
+	objectives: ObjectiveId[];
+	needs: ZoneNeed[];
 }
 
 export interface TerritoryView {
 	territory: { id: TerritoryId; title: string; summary: string };
-	nodes: MapNode[];
+	zones: MapZone[];
+	/** Todos los hexágonos visibles, para la grilla del mar sin cartografiar. */
+	cells: Point[];
 	width: number;
 	height: number;
+	/** Donde se para Lupi: la zona de la meta, si no la primera en curso o por explorar. */
+	currentZone: string | null;
+	/** La bandera: la primera zona conquistada. */
+	flagZone: string | null;
+	count: Record<NodeState, number>;
 }
 
 /** Combina la estructura (knowledge), el dominio (progress) y la retención (review). Solo lee. */
@@ -71,38 +86,73 @@ export function makeGetTerritoryView(deps: GetTerritoryViewDeps) {
 		}
 
 		const objectives = t.objectives.filter((o) => !o.deprecated);
-		const layout = layoutMap({
-			objectives: objectives.map((o) => o.id),
-			edges: t.prerequisites.map((p) => ({
-				from: p.from,
-				to: p.to,
-				required: p.strength === 'required'
-			}))
+		const zoneOf = new Map(objectives.map((o) => [o.id, o.conceptId]));
+		const concepts = t.concepts.filter((c) => objectives.some((o) => o.conceptId === c.id));
+		const layout = layoutHexMap({
+			zones: concepts.map((c) => c.id),
+			depth: zoneDepths({ zoneOf, edges: t.prerequisites })
 		});
-		const byId = new Map(objectives.map((o) => [o.id, o]));
-		const conceptTitle = new Map(t.concepts.map((c) => [c.id, c.title]));
 
-		const nodes = layout.nodes.map((node): MapNode => {
-			const objective = byId.get(node.objectiveId);
+		const objectiveState = (id: ObjectiveId) =>
+			nodeState({ level: level(id), unlocked: open.has(id), fading: eroding.has(id) });
+		const state = new Map(
+			concepts.map((c) => [
+				c.id,
+				zoneState(objectives.filter((o) => o.conceptId === c.id).map((o) => objectiveState(o.id)))
+			])
+		);
+		const title = new Map(concepts.map((c) => [c.id, c.title]));
+
+		const zones = concepts.map((c): MapZone => {
+			const own = objectives.filter((o) => o.conceptId === c.id).map((o) => o.id);
+			const needs = new Set(
+				t.prerequisites
+					.filter((p) => p.strength === 'required' && own.includes(p.to))
+					.map((p) => zoneOf.get(p.from))
+					.filter((z): z is string => z !== undefined && z !== c.id)
+			);
 			return {
-				...node,
-				statement: objective?.statement ?? node.objectiveId,
-				conceptTitle: conceptTitle.get(objective?.conceptId ?? '') ?? '',
-				level: level(node.objectiveId),
-				state: nodeState({
-					level: level(node.objectiveId),
-					unlocked: open.has(node.objectiveId),
-					fading: eroding.has(node.objectiveId)
-				}),
-				isGoal: node.objectiveId === goal
+				...(layout.positions.get(c.id) ?? { x: 0, y: 0 }),
+				conceptId: c.id,
+				title: c.title,
+				state: state.get(c.id) ?? 'fog',
+				objectives: own,
+				needs: [...needs].map((id) => ({
+					conceptId: id,
+					title: title.get(id) ?? id,
+					done: state.get(id) === 'conquered' || state.get(id) === 'eroding'
+				}))
 			};
 		});
 
+		const fromRoots = [...zones].sort((a, b) => b.y - a.y || a.x - b.x);
+		const goalZone = goal ? zoneOf.get(goal) : undefined;
+		const currentZone =
+			goalZone ??
+			fromRoots.find((z) => z.state === 'progress')?.conceptId ??
+			fromRoots.find((z) => z.state === 'open')?.conceptId ??
+			null;
+		const flagZone =
+			fromRoots.find((z) => z.state === 'conquered' || z.state === 'eroding')?.conceptId ?? null;
+
+		const count: Record<NodeState, number> = {
+			fog: 0,
+			open: 0,
+			progress: 0,
+			conquered: 0,
+			eroding: 0
+		};
+		for (const z of zones) count[z.state]++;
+
 		return ok({
 			territory: { id: t.id, title: t.title, summary: t.summary },
-			nodes,
+			zones,
+			cells: layout.cells,
 			width: layout.width,
-			height: layout.height
+			height: layout.height,
+			currentZone,
+			flagZone,
+			count
 		});
 	};
 }

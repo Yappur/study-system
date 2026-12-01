@@ -21,3 +21,17 @@ export function nodeState({ level, unlocked, fading }: Standing): NodeState {
 	// Lo que ya se vio nunca vuelve a la niebla, aunque un prerrequisito cambie.
 	return unlocked ? 'open' : 'fog';
 }
+
+/**
+ * Estado de una zona (un concepto) a partir del de sus objetivos (ux.md → «Estados»): conquistada
+ * si todos están en `solid` o más; se está borrando si además alguno se desvanece; en curso con
+ * cualquier evidencia; por explorar si algún objetivo está desbloqueado; si no, niebla.
+ */
+export function zoneState(objectives: readonly NodeState[]): NodeState {
+	if (objectives.length === 0) return 'fog';
+	const held = (s: NodeState) => s === 'conquered' || s === 'eroding';
+	if (objectives.every(held))
+		return objectives.some((s) => s === 'eroding') ? 'eroding' : 'conquered';
+	if (objectives.some((s) => held(s) || s === 'progress')) return 'progress';
+	return objectives.some((s) => s === 'open') ? 'open' : 'fog';
+}

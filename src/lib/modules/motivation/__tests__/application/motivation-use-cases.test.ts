@@ -27,32 +27,44 @@ async function completeSession(core: TestCore, session: string, steps = 3) {
 	});
 }
 
-const stateOf = async (core: TestCore, id: ObjectiveId) => {
+const viewOf = async (core: TestCore) => {
 	const view = await core.motivation.getTerritoryView(TERRITORY);
 	if (!view.ok) throw new Error(view.error);
-	return view.value.nodes.find((n) => n.objectiveId === id)?.state;
+	return view.value;
 };
+const stateOf = async (core: TestCore, conceptId: string) =>
+	(await viewOf(core)).zones.find((z) => z.conceptId === conceptId)?.state;
 
 describe('getTerritoryView', () => {
 	it('un usuario nuevo ve la base disponible y el resto en la niebla', async () => {
 		const core = createTestCore({ territories: [territory] });
-		const view = await core.motivation.getTerritoryView(TERRITORY);
-		expect(view.ok && view.value.territory.title).toBe('Ángulos');
-		expect(view.ok && view.value.nodes.map((n) => [n.objectiveId, n.state, n.layer])).toEqual([
-			[GRADOS, 'open', 0],
-			[RADIAN, 'fog', 1],
-			[CONVERTIR, 'fog', 2]
+		const view = await viewOf(core);
+		expect(view.territory.title).toBe('Ángulos');
+		expect(view.zones.map((z) => [z.conceptId, z.state, z.objectives])).toEqual([
+			['grados', 'open', [GRADOS]],
+			['radianes', 'fog', [RADIAN, CONVERTIR]]
 		]);
+		expect(view.currentZone).toBe('grados');
+		expect(view.flagZone).toBeNull();
+	});
+
+	it('cada zona dice qué zonas necesita y si ya están conquistadas', async () => {
+		const core = createTestCore({ territories: [territory] });
+		const radianes = (await viewOf(core)).zones.find((z) => z.conceptId === 'radianes');
+		expect(radianes?.needs).toEqual([{ conceptId: 'grados', title: 'grados', done: false }]);
 	});
 
 	it('conquistar la base despeja la niebla del siguiente', async () => {
 		const core = createTestCore({ territories: [territory] });
 		await answer(core, GRADOS, 's1');
-		expect(await stateOf(core, GRADOS)).toBe('progress');
+		expect(await stateOf(core, 'grados')).toBe('progress');
 		core.clock.advanceDays(1);
 		await answer(core, GRADOS, 's2');
-		expect(await stateOf(core, GRADOS)).toBe('conquered');
-		expect(await stateOf(core, RADIAN)).toBe('open');
+		expect(await stateOf(core, 'grados')).toBe('conquered');
+		expect(await stateOf(core, 'radianes')).toBe('open');
+		const view = await viewOf(core);
+		expect([view.flagZone, view.currentZone]).toEqual(['grados', 'radianes']);
+		expect(view.count).toMatchObject({ conquered: 1, open: 1 });
 	});
 
 	it('lo conquistado se erosiona si no se repasa', async () => {
@@ -61,19 +73,16 @@ describe('getTerritoryView', () => {
 		core.clock.advanceDays(1);
 		await answer(core, GRADOS, 's2');
 		core.clock.advanceDays(60);
-		expect(await stateOf(core, GRADOS)).toBe('eroding');
+		expect(await stateOf(core, 'grados')).toBe('eroding');
 	});
 
-	it('marca la meta fijada en el territorio', async () => {
+	it('Lupi se para en la zona de la meta fijada', async () => {
 		const core = createTestCore({ territories: [territory] });
 		await core.progress.record({
 			type: 'GoalSet',
 			payload: { territoryId: TERRITORY, objectiveId: CONVERTIR }
 		});
-		const view = await core.motivation.getTerritoryView(TERRITORY);
-		expect(view.ok && view.value.nodes.filter((n) => n.isGoal).map((n) => n.objectiveId)).toEqual([
-			CONVERTIR
-		]);
+		expect((await viewOf(core)).currentZone).toBe('radianes');
 	});
 
 	it('mirar el mapa no escribe nada en el diario', async () => {
