@@ -10,8 +10,8 @@ Al inicializar el proyecto se usa la **última versión estable** de cada herram
 | -------------------------- | ------------------------------------------ | -------------------------------------------------------------------------------------------- | -------------------------------------------- |
 | Framework                  | **SvelteKit + Svelte 5 (runes)**           | Compila a JS mínimo sin runtime pesado; SSR y prerenderizado; service worker integrado. Ver ADR 0003. | Next.js (más JS en el cliente para una app mayormente local), SPA pura con Vite (perdés prerender y rutas de servidor). |
 | Lenguaje                   | **TypeScript** en modo `strict`            | El dominio es el corazón del sistema y necesita tipos fuertes.                               | —                                            |
-| Persistencia local         | **Dexie** (sobre IndexedDB)                | API simple, índices, transacciones y consultas reactivas; muy liviano.                       | localStorage (sin índices ni capacidad), SQLite en WASM (más pesado de lo necesario). |
-| Repaso espaciado           | **ts-fsrs**                                | Implementación oficial de FSRS en TypeScript.                                                | Implementación propia.                       |
+| Persistencia local         | **Dexie** (sobre IndexedDB)                | API simple, índices, transacciones y consultas reactivas. Pesa 35 KB gzip (ADR 0005).        | localStorage (sin índices ni capacidad), SQLite en WASM (más pesado de lo necesario). |
+| Repaso espaciado           | **ts-fsrs**                                | Implementación oficial de FSRS en TypeScript. Se carga de forma diferida (ADR 0005).         | Implementación propia.                       |
 | Validación de esquemas     | **Valibot**                                | Mismo modelo mental que Zod pero modular: solo se empaqueta lo que se usa.                   | Zod (bundle más grande).                     |
 | Render del mapa            | **SVG** con Svelte                         | Suficiente hasta ~300 nodos visibles; accesible y sencillo.                                  | Canvas o PixiJS (solo si una medición lo justifica). |
 | Offline / PWA              | **Service worker de SvelteKit**            | Integrado, sin librerías extra.                                                              | Workbox (innecesario a esta escala).         |
@@ -87,6 +87,7 @@ Antes de instalar una librería de UI, verificá que tenga soporte para **Svelte
 | **Playwright**         | Tests end-to-end, incluido el modo offline.               |
 | **Biome**              | Formato y lint de TypeScript, JSON y el `<script>` de los `.svelte` (no Markdown ni CSS). Prohíbe `any`. |
 | **svelte-check**       | Tipos en componentes Svelte (falla también ante advertencias). El service worker se chequea aparte con `tsc` porque usa tipos de WebWorker. |
+| **fake-indexeddb**     | IndexedDB en memoria para los tests de contrato de los adaptadores Dexie (solo desarrollo). |
 | **@types/node**        | Tipos de Node para `scripts/` y la configuración. dependency-cruiser impide importar módulos de Node desde el dominio. |
 | **dependency-cruiser** | Regla de dependencias entre capas y módulos.              |
 | **pnpm**               | Gestor de paquetes.                                       |

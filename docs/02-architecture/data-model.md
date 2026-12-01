@@ -53,7 +53,7 @@ interface JournalEvent<TType extends string, TPayload> {
 | Tipo                       | Payload                                                                                                 |
 | -------------------------- | ------------------------------------------------------------------------------------------------------- |
 | `ObjectiveIntroduced`      | `objectiveId`, `via: pretest \| explanation`                                                            |
-| `ExerciseAnswered`         | `exerciseId`, `variantId?`, `objectiveId`, `context`, `correct`, `confidence: 1\|2\|3`, `hintsUsed`, `misconceptionId?`, `durationMs` |
+| `ExerciseAnswered`         | `exerciseId`, `variantId?`, `objectiveId`, `sessionId`, `context`, `correct`, `confidence: 1\|2\|3`, `hintsUsed`, `misconceptionId?`, `durationMs` |
 | `ExplanationSelfChecked`   | `objectiveId`, `checkedItems: number`, `totalItems: number`                                             |
 | `SessionStarted`           | `sessionId`, `plannedMinutes`                                                                           |
 | `SessionCompleted`         | `sessionId`, `completedSteps`                                                                           |
@@ -64,6 +64,8 @@ Reglas:
 - Los eventos **nunca se modifican ni se borran** (salvo cuando el usuario pide borrar sus datos).
 - Cambiar el payload de un tipo exige subir `schemaVersion` y mantener la lectura de las versiones anteriores.
 - No se guarda la respuesta textual del usuario salvo que sea necesaria para mostrarla en el historial.
+- `ExerciseAnswered` lleva `sessionId` desde su versión 1: la escalera de dominio cuenta aciertos «en sesiones distintas», y deducir la sesión por el orden del diario falla con sesiones abandonadas o diarios fusionados de dos dispositivos.
+- Los ids de objetivos y ejercicios se guardan sin territorio. Es seguro porque son únicos en todo el catálogo (regla 14 de `territory-format.md`).
 
 ### Proyecciones (cachés derivadas)
 
@@ -72,11 +74,19 @@ Reglas:
 | `ObjectiveMastery`     | `progress`   | todos los eventos del objetivo              |
 | `Calibration`          | `progress`   | `confidence` vs `correct`                   |
 | `ActiveMisconception`  | `progress`   | `misconceptionId` recientes                 |
+| `PendingMirage`        | `progress`   | errores con confianza 3 sin corregir        |
 | `ReviewCard` (FSRS)    | `review`     | `ExerciseAnswered` del objetivo             |
 | `TerritoryView`        | `motivation` | contenido + `ObjectiveMastery` + `ReviewCard` |
 | `Streak`               | `motivation` | `SessionCompleted`, `StreakPaused`          |
 
-**Mapeo de respuestas a calificación FSRS** (en el dominio de `review`):
+Reglas de las proyecciones de `progress` (constantes con nombre en su dominio):
+
+- `ActiveMisconception`: un error típico detectado queda activo hasta un acierto posterior sin pistas del mismo objetivo.
+- `PendingMirage` (espejismo): error con confianza 3; se corrige con un acierto posterior sin pistas del mismo objetivo.
+- `Calibration`: tasa de aciertos por nivel de confianza y un puntaje `1 − Σ (nᵢ/N)·|aciertoᵢ − esperadoᵢ|` (error de calibración esperado), con aciertos esperados 1 → 40 %, 2 → 70 %, 3 → 95 %. Mide cuánto sabés lo que sabés, no cuánto sabés.
+- `fading` no se guarda: lo calcula `review` combinando el nivel de `progress` con su retención FSRS y el umbral que define `progress` (`FADING_RETRIEVABILITY_THRESHOLD = 0,9`, igual a la retención objetivo de FSRS).
+
+**Mapeo de respuestas a calificación FSRS** (en el dominio de `review`). Solo alimentan la tarjeta las respuestas en contexto `practice` o `review`:
 
 | Resultado                                       | Calificación FSRS |
 | ----------------------------------------------- | ----------------- |
@@ -87,12 +97,18 @@ Reglas:
 
 ### Tablas de IndexedDB (Dexie)
 
-| Tabla          | Clave                 | Índices                          |
-| -------------- | --------------------- | -------------------------------- |
-| `journal`      | `id`                  | `type`, `occurredAt`, `[payload.objectiveId]`, `synced` |
-| `mastery`      | `objectiveId`         | `level`                          |
-| `reviewCards`  | `objectiveId`         | `due`                            |
-| `meta`         | `key`                 | —                                |
+Una base por módulo: un módulo no puede usar la infraestructura de otro, y como las proyecciones se recalculan desde el diario no hace falta una transacción que cruce bases.
+
+| Base             | Tabla          | Clave                 | Índices                          |
+| ---------------- | -------------- | --------------------- | -------------------------------- |
+| `atlas-progress` | `journal`      | `id`                  | `type`, `occurredAt`, `payload.objectiveId`, `synced` |
+| `atlas-progress` | `mastery`      | `objectiveId`         | `level`                          |
+| `atlas-progress` | `meta`         | `key`                 | —                                |
+| `atlas-review`   | `reviewCards`  | `objectiveId`         | `due`                            |
+
+- `synced` se guarda como `0` o `1`: IndexedDB no indexa booleanos.
+- `reviewCards.state` es el estado interno de FSRS como JSON; el dominio de `review` lo trata como opaco.
+- Cambiar el esquema de una base exige una versión nueva de Dexie, nunca editar una existente.
 
 ## Servidor (fase 2)
 

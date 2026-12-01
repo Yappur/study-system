@@ -34,29 +34,33 @@ Las flechas indican «puede usar la API pública de». Están prohibidos los cic
 
 - **Responsabilidad:** cargar y consultar el contenido publicado: territorios, conceptos, objetivos, prerrequisitos y relaciones.
 - **Es dueño de:** el grafo de prerrequisitos y sus consultas (objetivos desbloqueados, camino hasta un objetivo, vecindario de un concepto).
-- **Expone:** `getTerritory`, `listTerritories`, `getObjective`, `getUnlockedObjectives(mastery)`, `getPathTo(objectiveId)`, `getNeighborhood(conceptId, depth)`.
-- **No hace:** guardar progreso ni saber qué sabe el usuario. Recibe el dominio como parámetro cuando lo necesita.
+- **Expone:** `getTerritory`, `listTerritories`, `getObjective(objectiveId)` (con su concepto, ejercicios y errores típicos), `getUnlockedObjectives(territoryId, solid)`, `getPathTo(objectiveId)`, `getNeighborhood(territoryId, conceptId, depth)`.
+- **Visibilidad:** la raíz de composición decide qué estados de territorio se ven (`published` en producción; todos en desarrollo).
+- **No hace:** guardar progreso ni saber qué sabe el usuario. Recibe el dominio como parámetro cuando lo necesita (el conjunto de objetivos que están al menos en `solid`).
 - **Es de solo lectura.**
 
 ### `practice` — los ejercicios
 
 - **Responsabilidad:** presentar y corregir ejercicios de forma determinista, entregar pistas y diagnosticar errores típicos.
 - **Es dueño de:** los tipos de ejercicio y sus correctores (uno por tipo, registrados en un mapa: agregar un tipo no modifica los existentes).
-- **Expone:** `checkAnswer(exercise, answer) → { correct, misconceptionId?, feedback }`, `getNextHint(exercise, hintsUsed)`, `pickExercise(objectiveId, { exclude, context })`.
+- **Expone:** `pickExercise(objectiveId, { exclude, context }) → PracticeItem`, `checkAnswer(item, answer) → { correct, misconceptionId?, feedback }`, `getNextHint(item, hintsUsed)`. `checkAnswer` y `getNextHint` son funciones puras y síncronas.
+- **Tipos propios:** su dominio declara la forma de los ejercicios que corrige; el adaptador que los lee de `knowledge` garantiza en compilación que coincide con el contenido publicado.
 - **No hace:** decidir qué ejercicio toca en la sesión (eso es `study`) ni registrar el resultado (eso es `progress`).
 
 ### `progress` — el diario del usuario
 
 - **Responsabilidad:** ser la **única fuente de verdad** del usuario. Guarda eventos inmutables y calcula proyecciones.
 - **Es dueño de:** el diario de eventos y las proyecciones de dominio por objetivo, calibración y errores típicos detectados.
-- **Expone:** `record(event)`, `getMastery(objectiveId)`, `getMasteryMap()`, `getCalibration()`, `getActiveMisconceptions()`, `readJournal(since)`.
+- **Expone:** `record(event)`, `subscribe(listener)`, `getMastery(objectiveId)`, `getMasteryMap()`, `getCalibration(range?)`, `getActiveMisconceptions()`, `getPendingMirages()`, `readJournal(since)`, `rebuildProjections()`, y las reglas puras `isAtLeast(level, min)` e `isFading(level, retrievability)`.
+- **Usa:** `knowledge`, solo para saber si un objetivo exige explicación para llegar a `mastered` (si tiene `explainChecklist`).
 - **No hace:** agendar repasos ni nada visual.
 
 ### `review` — el repaso espaciado
 
 - **Responsabilidad:** decidir qué objetivos repasar y cuándo, usando FSRS.
 - **Es dueño de:** el estado FSRS de cada objetivo, derivado de los eventos `ExerciseAnswered` en contexto de repaso o práctica.
-- **Expone:** `getDueObjectives(now)`, `getRetrievability(objectiveId, now)`, `getForecast(days)`.
+- **Expone:** `getDueObjectives(now)`, `getRetrievability(objectiveId, now)`, `getForecast(now, days)`, `getFadingObjectives(now)`, `applyAnswer(event)` (suscriptor del diario) y `rebuildCards()`.
+- **`fading`:** lo calcula `review` porque combina el nivel de `progress` con su retención; la regla y el umbral son de `progress` (`isFading`).
 - **No hace:** elegir el ejercicio concreto ni mostrar nada.
 - **Detalle:** FSRS queda envuelto detrás de un puerto `Scheduler`; el dominio no conoce la librería.
 

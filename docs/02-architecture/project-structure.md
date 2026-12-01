@@ -36,7 +36,7 @@ atlas-one/
 │   └── content/
 │       ├── validate.ts           # pnpm content:validate (solo E/S: lee, imprime, sale)
 │       ├── build.ts              # pnpm content:build (solo E/S: escribe static/content)
-│       ├── validate-catalog.ts   # aplica el esquema y las 13 reglas a todos los territorios
+│       ├── validate-catalog.ts   # aplica el esquema y las 14 reglas a todos los territorios
 │       ├── rules/                # una regla o familia de reglas por archivo
 │       ├── numeric-variants.ts   # variantes de ejercicios numéricos (mathjs)
 │       ├── publish-territory.ts  # formato publicado + control del presupuesto
