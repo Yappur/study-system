@@ -44,3 +44,6 @@ export {
 	type SessionPlan
 } from './domain/session-plan';
 export type { AnswerTally, ConfidenceTally, LevelChange } from './domain/session-summary';
+// Componente de la sesión completa, para la ruta /study.
+export { default as StudySessionView } from './ui/StudySession.svelte';
+export type { StudyApi } from './ui/session-state.svelte';
