@@ -1,0 +1,12 @@
+{
+	"name": "ATLAS ONE",
+	"short_name": "ATLAS ONE",
+	"description": "Aprendé disciplinas con un mapa de conocimiento, práctica activa y repaso espaciado.",
+	"lang": "es",
+	"start_url": "/",
+	"scope": "/",
+	"display": "standalone",
+	"background_color": "#fbfcfe",
+	"theme_color": "#2563c9",
+	"icons": [{ "src": "/icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

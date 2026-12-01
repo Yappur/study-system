@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+	<title>ATLAS ONE</title>
+	<rect width="512" height="512" rx="96" fill="#2563c9"/>
+	<path d="M120 376 L224 176 L288 288 L320 240 L392 376 Z" fill="#ffffff"/>
+	<circle cx="352" cy="152" r="36" fill="#ffd166"/>
+</svg>

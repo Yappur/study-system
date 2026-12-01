@@ -9,5 +9,6 @@
 			"#lib/*": ["./src/lib/*"]
 		}
 	},
-	"include": ["src", "scripts", "tests", "vite.config.ts"]
+	"include": ["src", "scripts", "tests", "vite.config.ts"],
+	"exclude": ["src/service-worker"]
 }

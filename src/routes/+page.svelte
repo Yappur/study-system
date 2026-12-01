@@ -1,2 +1,8 @@
-<h1>Welcome to SvelteKit</h1>
-<p>Visit <a href="https://svelte.dev/docs/kit">svelte.dev/docs/kit</a> to read the documentation</p>
+<svelte:head>
+	<title>ATLAS ONE</title>
+</svelte:head>
+
+<main class="mx-auto max-w-xl p-6">
+	<h1 class="text-3xl font-bold text-accent">ATLAS ONE</h1>
+	<p class="mt-2 text-muted">Fase 0: fundaciones. El estudio llega en la fase 1.</p>
+</main>
