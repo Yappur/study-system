@@ -1,3 +1,4 @@
+import type { Answer } from './answer';
 import type { PracticeItem } from './exercise';
 
 /**
@@ -23,4 +24,22 @@ export function correctAnswerText(item: PracticeItem): string | null {
 		case 'explain':
 			return null;
 	}
+}
+
+/** Lo que respondió el usuario, en texto, para mostrarlo tachado junto a la correcta. */
+export function givenAnswerText(item: PracticeItem, answer: Answer): string | null {
+	const { exercise } = item;
+	if (answer.type === 'single_choice' && exercise.type === 'single_choice') {
+		return exercise.options.find((o) => o.id === answer.optionId)?.text ?? null;
+	}
+	if (answer.type === 'numeric') {
+		const unit = exercise.type === 'numeric' ? exercise.unit : undefined;
+		return unit ? `${answer.value.trim()} ${unit}` : answer.value.trim();
+	}
+	if (answer.type === 'short_text') return answer.text.trim();
+	if (answer.type === 'ordering' && exercise.type === 'ordering') {
+		const text = new Map(exercise.items.map((i) => [i.id, i.text]));
+		return answer.order.map((id) => text.get(id) ?? id).join(' → ');
+	}
+	return null;
 }

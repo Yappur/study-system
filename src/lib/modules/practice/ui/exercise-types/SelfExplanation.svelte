@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { es } from '#lib/shared/i18n/es';
 	import Button from '#lib/shared/ui/Button.svelte';
+	import MathText from '#lib/shared/ui/MathText.svelte';
 
 	// Explicación libre (pedagogy.md, principio 6): primero se escribe sin ver la checklist, así
 	// la lista no dicta la respuesta; después se autoevalúa ítem por ítem. El texto no se guarda.
@@ -27,7 +28,7 @@
 	<label for="explain-{id}" class="text-sm text-muted">{es.selfExplanation.write}</label>
 	<textarea
 		id="explain-{id}"
-		class="min-h-32 rounded-card border border-line bg-card p-3 focus-visible:outline-2 focus-visible:outline-accent"
+		class="min-h-32 rounded-field border border-line bg-surface p-3 text-text focus-visible:outline-2 focus-visible:outline-primary"
 		bind:value={text}
 		readonly={checking}
 	></textarea>
@@ -38,9 +39,12 @@
 		<fieldset class="flex flex-col gap-2" disabled={locked}>
 			<legend class="mb-2 text-sm text-muted">{es.selfExplanation.check}</legend>
 			{#each checklist as item, index (index)}
-				<label class="flex min-h-11 items-start gap-3 rounded-card border border-line bg-card px-4 py-2">
-					<input class="mt-1" type="checkbox" bind:checked={checked[index]} />
-					<span>{item}</span>
+				<!-- biome-ignore lint/a11y/noLabelWithoutControl: el texto llega por MathText, que Biome no ve. -->
+				<label
+					class="flex min-h-12 items-start gap-3 rounded-field border border-line bg-surface px-4 py-3"
+				>
+					<input class="mt-1 accent-primary" type="checkbox" bind:checked={checked[index]} />
+					<span><MathText text={item} /></span>
 				</label>
 			{/each}
 		</fieldset>

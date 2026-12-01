@@ -1,40 +1,81 @@
 <script lang="ts">
+	import { CircleCheck, TriangleAlert } from '@lucide/svelte';
 	import { es } from '#lib/shared/i18n/es';
-	import Card from '#lib/shared/ui/Card.svelte';
-	import type { CheckResult } from '../domain/answer';
-	import { correctAnswerText } from '../domain/correct-answer';
+	import Lupi from '#lib/shared/ui/Lupi.svelte';
+	import MathText from '#lib/shared/ui/MathText.svelte';
+	import type { Answer, CheckResult } from '../domain/answer';
+	import { correctAnswerText, givenAnswerText } from '../domain/correct-answer';
 	import type { PracticeItem } from '../domain/exercise';
 
+	// Pantalla de respuesta (ux.md → «4. Respuesta»): acierto, error o espejismo.
 	interface Props {
 		item: PracticeItem;
 		check: CheckResult;
-		/** Error con confianza 3: se destaca para que el feedback pegue más fuerte. */
+		/** Lo que respondió el usuario, para mostrarlo tachado si falló. */
+		given?: Answer | undefined;
+		/** Error con «Estoy seguro»: se destaca para que el feedback pegue más fuerte. */
 		mirage: boolean;
 	}
 
-	let { item, check, mirage }: Props = $props();
+	let { item, check, given, mirage }: Props = $props();
 
-	const answer = $derived(check.correct ? null : correctAnswerText(item));
+	const correct = $derived(check.correct ? null : correctAnswerText(item));
+	const yours = $derived(given && !check.correct ? givenAnswerText(item, given) : null);
+	const misconception = $derived(
+		check.feedback.kind === 'misconception' ? check.feedback.misconception : null
+	);
 </script>
 
-<div role="status" class="flex flex-col gap-2">
+<div role="status" class="flex flex-col gap-4">
 	{#if check.correct}
-		<Card tone="success"><p class="font-medium">{es.feedback.correct}</p></Card>
+		<div class="flex items-center gap-3 rounded-card border border-progress bg-progress-fill/50 p-5">
+			<CircleCheck size={28} class="shrink-0 text-progress" aria-hidden="true" />
+			<p class="font-display text-2xl font-extrabold">{es.feedback.correct}</p>
+		</div>
 	{:else}
-		{#if mirage}
-			<Card tone="warn">
-				<p class="font-semibold">⚠ {es.feedback.mirageTitle}</p>
-				<p>{es.feedback.mirage}</p>
-			</Card>
+		<div
+			class="flex flex-col gap-4 rounded-card border p-5 {mirage
+				? 'border-mirage bg-mirage/10'
+				: 'border-line bg-surface'}"
+		>
+			{#if mirage}
+				<p class="inline-flex items-center gap-1.5 text-xs font-bold tracking-wide text-mirage uppercase">
+					<TriangleAlert size={14} aria-hidden="true" />{es.feedback.mirageTitle}
+				</p>
+			{/if}
+			<p class="font-display text-2xl leading-tight font-extrabold">
+				{mirage ? es.feedback.mirage : es.feedback.incorrect}
+			</p>
+			{#if yours || correct}
+				<div class="grid grid-cols-2 gap-2">
+					{#if yours}
+						<div class="rounded-field bg-surface-2 p-3">
+							<p class="text-xs text-muted">Tu respuesta</p>
+							<p class="text-lg font-semibold text-muted line-through"><MathText text={yours} /></p>
+						</div>
+					{/if}
+					{#if correct}
+						<div class="rounded-field border border-primary p-3 {yours ? '' : 'col-span-2'}">
+							<p class="text-xs text-muted">Correcta</p>
+							<p class="text-lg font-semibold text-primary"><MathText text={correct} /></p>
+						</div>
+					{/if}
+				</div>
+			{/if}
+		</div>
+
+		{#if misconception}
+			<div class="rounded-card border border-line bg-surface p-5">
+				<p class="font-display text-lg font-bold"><MathText text={misconception.description} /></p>
+				<p class="mt-2 text-text-soft"><MathText text={misconception.correction} /></p>
+			</div>
 		{/if}
-		<Card tone="danger">
-			<p class="font-medium">{es.feedback.incorrect}</p>
-			{#if check.feedback.kind === 'misconception'}
-				<p class="mt-1">{check.feedback.misconception.correction}</p>
-			{/if}
-			{#if answer}
-				<p class="mt-1">La respuesta correcta es: {answer}</p>
-			{/if}
-		</Card>
+
+		{#if mirage}
+			<div class="flex items-center gap-3">
+				<Lupi size={56} mood="sad" class="shrink-0" />
+				<p class="text-sm text-text-soft">{es.feedback.mirageLupi}</p>
+			</div>
+		{/if}
 	{/if}
 </div>

@@ -1,16 +1,18 @@
 <script lang="ts">
+	import { Lightbulb } from '@lucide/svelte';
 	import type { Snippet } from 'svelte';
 	import { es } from '#lib/shared/i18n/es';
 	import Button from '#lib/shared/ui/Button.svelte';
+	import MathText from '#lib/shared/ui/MathText.svelte';
 	import type { Answer } from '../domain/answer';
 	import type { PracticeItem } from '../domain/exercise';
+	import { getNextHint } from '../domain/hint-ladder';
 	import { startingOrder } from '../domain/starting-order';
 	import ConfidenceBet from './ConfidenceBet.svelte';
 	import Ordering from './exercise-types/Ordering.svelte';
 	import SelfExplanation from './exercise-types/SelfExplanation.svelte';
 	import SingleChoice from './exercise-types/SingleChoice.svelte';
 	import TextAnswer from './exercise-types/TextAnswer.svelte';
-	import HintButton from './HintButton.svelte';
 
 	type Confidence = 1 | 2 | 3;
 
@@ -22,11 +24,11 @@
 		locked: boolean;
 		onAnswer: (input: { answer: Answer; confidence: Confidence; hintsUsed: number }) => void;
 		onSelfCheck: (checkedItems: number) => void;
-		/** Algo extra junto a las pistas, por ejemplo «Seguir con tu IA». */
-		aside?: Snippet;
+		/** Algo que va entre el enunciado y la respuesta, por ejemplo el aviso del sondeo. */
+		notice?: Snippet;
 	}
 
-	let { item, locked, onAnswer, onSelfCheck, aside }: Props = $props();
+	let { item, locked, onAnswer, onSelfCheck, notice }: Props = $props();
 
 	const exercise = $derived(item.exercise);
 	const prompt = $derived(item.variant?.prompt ?? item.exercise.prompt);
@@ -38,6 +40,13 @@
 	let order = $derived(exercise.type === 'ordering' ? startingOrder(exercise) : []);
 	let confidence = $state<Confidence | null>(null);
 	let hintsUsed = $state(0);
+
+	const hints = $derived(
+		Array.from({ length: hintsUsed }, (_, i) => getNextHint(item, i)).filter(
+			(hint): hint is string => hint !== null
+		)
+	);
+	const moreHints = $derived(getNextHint(item, hintsUsed) !== null);
 
 	const answer = $derived.by((): Answer | null => {
 		switch (exercise.type) {
@@ -61,7 +70,13 @@
 </script>
 
 <article class="flex flex-col gap-4" data-exercise-type={exercise.type}>
-	<h2 class="text-lg font-semibold whitespace-pre-line">{prompt}</h2>
+	<div class="rounded-card border border-line bg-surface p-5">
+		<h2 class="font-display text-xl leading-snug font-bold whitespace-pre-line">
+			<MathText text={prompt} />
+		</h2>
+	</div>
+
+	{@render notice?.()}
 
 	{#if exercise.type === 'explain'}
 		<SelfExplanation
@@ -70,9 +85,8 @@
 			{locked}
 			onSubmit={onSelfCheck}
 		/>
-		{@render aside?.()}
 	{:else}
-		<form class="flex flex-col gap-4" onsubmit={submit}>
+		<form class="flex flex-col gap-5" onsubmit={submit}>
 			{#if exercise.type === 'single_choice'}
 				<SingleChoice {exercise} bind:value={choice} disabled={locked} />
 			{:else if exercise.type === 'numeric'}
@@ -83,15 +97,32 @@
 				<Ordering {exercise} bind:order disabled={locked} />
 			{/if}
 
-			<div class="flex flex-col gap-2">
-				<HintButton {item} bind:hintsUsed disabled={locked} />
-				{@render aside?.()}
-			</div>
+			{#if hints.length > 0}
+				<ul class="flex flex-col gap-2" aria-live="polite">
+					{#each hints as hint, index (index)}
+						<li
+							class="flex gap-2 rounded-field border border-primary/50 bg-primary/10 px-4 py-3 text-sm text-text-soft"
+						>
+							<Lightbulb size={18} class="mt-0.5 shrink-0 text-primary" aria-hidden="true" />
+							<span><MathText text={hint} /></span>
+						</li>
+					{/each}
+				</ul>
+			{/if}
 
 			<ConfidenceBet id={exercise.id} bind:value={confidence} disabled={locked} />
 
 			{#if !locked}
-				<Button type="submit" disabled={!answer || confidence === null}>{es.exercise.answer}</Button>
+				<div class="flex flex-col gap-2">
+					{#if moreHints}
+						<Button variant="ghost" onclick={() => hintsUsed++}>
+							<Lightbulb size={18} aria-hidden="true" />{es.exercise.hint}
+						</Button>
+					{:else if hintsUsed > 0}
+						<p class="text-center text-sm text-muted">{es.exercise.noMoreHints}</p>
+					{/if}
+					<Button type="submit" disabled={!answer || confidence === null}>{es.exercise.answer}</Button>
+				</div>
 			{/if}
 		</form>
 	{/if}

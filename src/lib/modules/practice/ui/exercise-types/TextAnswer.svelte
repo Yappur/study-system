@@ -14,12 +14,14 @@
 	let { id, value = $bindable(), disabled, numeric = false, unit }: Props = $props();
 </script>
 
-<div class="flex flex-col gap-1">
-	<label for="answer-{id}" class="text-sm text-muted">{es.exercise.answerLabel}</label>
-	<div class="flex items-center gap-2">
+<div class="flex flex-col gap-2">
+	<label for="answer-{id}" class="text-sm font-semibold text-muted">{es.exercise.answerLabel}</label>
+	<div
+		class="flex min-h-14 items-center gap-2 rounded-field border border-line bg-surface px-4 focus-within:border-primary"
+	>
 		<input
 			id="answer-{id}"
-			class="min-h-11 w-full rounded-card border border-line bg-card px-4 py-2 focus-visible:outline-2 focus-visible:outline-accent"
+			class="w-full bg-transparent py-3 text-lg text-text outline-none placeholder:text-muted/70"
 			type="text"
 			inputmode={numeric ? 'decimal' : 'text'}
 			autocomplete="off"
