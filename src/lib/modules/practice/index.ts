@@ -20,8 +20,13 @@ export type {
 	ExerciseType,
 	Misconception,
 	NumericVariant,
+	OrderingExercise,
 	PracticeItem
 } from './domain/exercise';
 export type { PickOptions } from './domain/exercise-picker';
 export { getNextHint } from './domain/hint-ladder';
 export { parseNumber } from './domain/parse-number';
+export { startingOrder } from './domain/starting-order';
+// Componentes pensados para que otros módulos (study) presenten ejercicios.
+export { default as ExerciseView } from './ui/ExerciseView.svelte';
+export { default as FeedbackPanel } from './ui/FeedbackPanel.svelte';
