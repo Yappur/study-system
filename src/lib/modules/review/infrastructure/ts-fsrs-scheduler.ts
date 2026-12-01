@@ -1,6 +1,5 @@
-import { DefaultScheduler, Rating } from 'ts-fsrs';
 import type { Scheduler } from '../application/ports/scheduler.port';
-import type { Rating as ReviewRating } from '../domain/rating';
+import type { Rating } from '../domain/rating';
 import type { SchedulerState } from '../domain/review-card';
 
 /**
@@ -9,21 +8,25 @@ import type { SchedulerState } from '../domain/review-card';
  */
 export const DESIRED_RETENTION = 0.9;
 
-const GRADES = {
-	again: Rating.Again,
-	hard: Rating.Hard,
-	good: Rating.Good,
-	easy: Rating.Easy
-} as const satisfies Record<ReviewRating, Rating>;
-
 /**
  * Scheduler con ts-fsrs (FSRS-7, parámetros por defecto). El fuzz queda apagado: agrega azar
  * interno a los intervalos y haría que reconstruir las tarjetas desde el diario diera otro
  * resultado. Crear el planificador es asíncrono; usarlo, no.
+ *
+ * ts-fsrs se importa de forma diferida (~17 KB gzip, ADR 0005): queda en su propio chunk y no
+ * suma al JS inicial de la ruta de estudio.
  */
 export async function createTsFsrsScheduler(): Promise<Scheduler> {
+	const { DefaultScheduler, Rating: FsrsRating } = await import('ts-fsrs');
 	const fsrs = await DefaultScheduler({ desiredRetention: DESIRED_RETENTION, enableFuzz: false });
 	type FsrsCard = ReturnType<typeof fsrs.newCard>;
+
+	const grades = {
+		again: FsrsRating.Again,
+		hard: FsrsRating.Hard,
+		good: FsrsRating.Good,
+		easy: FsrsRating.Easy
+	} as const satisfies Record<Rating, number>;
 
 	// El estado se guarda como JSON (IndexedDB, sincronización): las fechas viajan como texto.
 	const toState = (card: FsrsCard): SchedulerState => ({
@@ -42,7 +45,7 @@ export async function createTsFsrsScheduler(): Promise<Scheduler> {
 		next(state, rating, at) {
 			// Un id fijo: ts-fsrs genera uno al azar, y la proyección tiene que ser determinista.
 			const card = state ? fromState(state) : fsrs.newCard({ now: at, cardId: 0 });
-			const { card: next } = fsrs.review({ card, grade: GRADES[rating], now: at });
+			const { card: next } = fsrs.review({ card, grade: grades[rating], now: at });
 			return { state: toState(next), due: next.dueAt };
 		},
 		retrievability(state, at) {
