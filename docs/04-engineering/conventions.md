@@ -8,6 +8,7 @@
 - Funciones del dominio puras: sin `Date.now()`, sin `Math.random()`, sin I/O. El tiempo y el azar entran por los puertos `Clock` y `RandomSource`.
 - Errores esperables se devuelven con `Result<T, E>`; las excepciones quedan para errores de programación.
 - Preferir funciones y objetos planos. Las clases se usan solo cuando hay estado encapsulado con invariantes reales.
+- Para importar desde `src/lib` se usa el alias `#lib/...` (SvelteKit 3 usa los *subpath imports* de Node, declarados en `imports` de `package.json`; ya no existe `$lib`). Se escribe sin extensión: `#lib/shared/kernel/result`. El mismo alias está en `paths` de `tsconfig.json` porque TypeScript no completa extensiones en los subpath imports.
 
 ## SOLID aplicado a este proyecto
 
@@ -23,7 +24,7 @@
 
 ```ts
 // modules/practice/application/check-answer.use-case.ts
-import type { Result } from '$lib/shared/kernel/result';
+import type { Result } from '#lib/shared/kernel/result';
 import type { ExerciseSource } from './ports/exercise-source.port';
 import { checkerFor } from '../domain/checkers';
 import type { Answer, CheckResult } from '../domain/answer';

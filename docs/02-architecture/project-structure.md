@@ -9,13 +9,15 @@ atlas-one/
 ├── AGENTS.md                     # entrada para agentes de IA
 ├── CLAUDE.md                     # importa AGENTS.md + notas de Claude Code
 ├── README.md                     # entrada para personas
-├── package.json                  # ┐
-├── svelte.config.js              # │ archivos de configuración: viven en la raíz
-├── vite.config.ts                # │ porque las herramientas los buscan ahí.
-├── tsconfig.json                 # │ No se agrega ningún otro archivo en la raíz.
-├── biome.json                    # │
-├── drizzle.config.ts             # │
-├── .dependency-cruiser.cjs       # ┘
+├── package.json                  # ┐ archivos de configuración: viven en la raíz
+├── pnpm-workspace.yaml           # │ porque las herramientas los buscan ahí.
+├── vite.config.ts                # │ No se agrega ningún otro archivo en la raíz.
+├── tsconfig.json                 # │ En SvelteKit 3 la configuración del framework
+├── biome.json                    # │ va dentro de vite.config.ts (no hay svelte.config.js).
+├── drizzle.config.ts             # │ (fase 2)
+├── .dependency-cruiser.cjs       # │
+├── .gitignore                    # │
+├── .gitattributes                # ┘ fuerza finales de línea LF
 │
 ├── .claude/
 │   └── skills/
@@ -32,22 +34,30 @@ atlas-one/
 │
 ├── scripts/
 │   └── content/
-│       ├── validate.ts           # pnpm content:validate
-│       └── build.ts              # pnpm content:build
+│       ├── validate.ts           # pnpm content:validate (solo E/S: lee, imprime, sale)
+│       ├── build.ts              # pnpm content:build (solo E/S: escribe static/content)
+│       ├── validate-catalog.ts   # aplica el esquema y las 13 reglas a todos los territorios
+│       ├── rules/                # una regla o familia de reglas por archivo
+│       ├── numeric-variants.ts   # variantes de ejercicios numéricos (mathjs)
+│       ├── publish-territory.ts  # formato publicado + control del presupuesto
+│       └── __tests__/
 │
 ├── database/
 │   └── migrations/               # migraciones generadas por Drizzle (fase 2)
 │
-├── static/                       # íconos, manifest, fuentes
+├── static/                       # manifest.webmanifest, icons/, fuentes
+│   └── content/                  # generado por content:build (ignorado por git)
 │
 ├── tests/
 │   └── e2e/                      # Playwright; un archivo por flujo
+│       └── playwright.config.ts  # acá y no en la raíz
 │
 └── src/
     ├── app.html                  # ┐ requeridos por SvelteKit
     ├── app.d.ts                  # │
-    ├── hooks.server.ts           # │
-    ├── service-worker.ts         # ┘
+    ├── hooks.server.ts           # │ (fase 2)
+    ├── service-worker/           # │ index.ts + tsconfig.json propio: corre en otro
+    │                             # ┘ contexto (WebWorker), con otros tipos globales
     │
     ├── routes/                   # rutas delgadas: solo componen UI
     │   ├── +layout.svelte
