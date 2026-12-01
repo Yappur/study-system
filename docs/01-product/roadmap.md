@@ -20,11 +20,15 @@ Cada fase termina con algo **usable**. No se arranca una fase sin cerrar la ante
 - [x] `progress`: diario en IndexedDB y proyecciones (núcleo sin UI).
 - [x] `review`: FSRS por objetivo (núcleo sin UI).
 
-  El núcleo de aprendizaje (bloque B) quedó terminado el 2026-12-01: dominio, casos de uso, adaptadores reales con tests de contrato y API pública de los cuatro módulos. Guía de lectura: `docs/05-learning/fase-1-nucleo.md`. Falta la UI de `practice` y la raíz de composición del navegador (bloque C).
+  El núcleo de aprendizaje (bloque B) quedó terminado el 2026-12-01. Guía de lectura: `docs/05-learning/fase-1-nucleo.md`.
 
-- [ ] `study`: planificador y flujo de sesión.
-- [ ] `motivation`: mapa con niebla, conquista y erosión, y racha.
-- [ ] `assist`: «Seguir con tu IA».
+- [x] `study`: planificador y flujo de sesión, con su UI.
+- [x] `motivation`: mapa con niebla, conquista y erosión, vista en lista y racha.
+- [x] `assist`: «Seguir con tu IA».
+- [x] App usable: rutas `/`, `/study` y `/map/[territoryId]`, offline completo y e2e de una sesión sin red.
+
+  La app (bloque C) quedó terminada el 2026-12-01. Las páginas no se renderizan en el servidor: son un cascarón que el service worker guarda. JS de `/study`: 110,6 KB gzip en total, con ts-fsrs diferido incluido (presupuesto: 100 KB de JS inicial). Pendiente: poner `modules.md` al día con las APIs de `study`, `motivation` y `assist`.
+
 - [ ] Territorio completo: trigonometría y vectores.
 
 **Terminado cuando:** se cumplen los criterios de `mvp-scope.md` con al menos un usuario real durante 4 semanas.
