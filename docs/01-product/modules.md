@@ -68,14 +68,14 @@ Las flechas indican «puede usar la API pública de». Están prohibidos los cic
 
 - **Responsabilidad:** orquestar una sesión: qué se repasa, qué se aprende y en qué orden. Es el módulo central de la experiencia, pero casi todo su código es de capa `application`.
 - **Es dueño de:** el planificador de sesiones (determinista) y el flujo paso a paso.
-- **Expone:** `planSession({ minutes, goal })`, `startSession`, `submitStep`, `finishSession`.
+- **Expone:** `planSession({ minutes, goal })`, `startSession`, `prepareStep`, `submitStep`, `finishSession` y el componente `StudySessionView` (recibe de la ruta lo que es de otros módulos: «Preguntar a tu IA» y el mapa del resumen).
 - **Usa:** `knowledge`, `practice`, `progress`, `review`.
 
 ### `motivation` — la capa de juego
 
 - **Responsabilidad:** traducir el progreso real a una experiencia de exploración: el mapa con niebla, conquista y erosión, la racha y los logros.
 - **Es dueño de:** las reglas visuales y de racha. **Nada de lo que hace modifica el aprendizaje.**
-- **Expone:** `getTerritoryView(territoryId)`, `getStreak()`, `getAchievements()`.
+- **Expone:** `getTerritoryView(territoryId)` (zonas por concepto, en una grilla hexagonal), `getStreak()` y los componentes `Welcome`, `TerritoryExplorer`, `HexMap`, `ExpeditionPanel` y `StreakBadge`. Los logros llegan más adelante.
 - **Usa (solo lectura):** `knowledge`, `progress`, `review`.
 - **Regla de oro:** si borrás este módulo, el sistema de aprendizaje sigue funcionando completo.
 
@@ -97,23 +97,24 @@ Las flechas indican «puede usar la API pública de». Están prohibidos los cic
 
 ### Sesión diaria (flujo central)
 
-1. El usuario elige la duración (10, 20 o 30 min) o usa la predeterminada.
+1. El usuario toca «Explorar hoy»: la sesión usa la duración predeterminada y el territorio elegido en la bienvenida (el último `GoalSet`), sin nada para configurar (ux.md).
 2. `study.planSession` arma el plan:
    1. **Reclamar:** objetivos vencidos según `review`, con los espejismos primero. Tope del 50 % del tiempo.
    2. **Sondear:** si hay tiempo, el próximo objetivo desbloqueado de la ruta activa recibe 2 o 3 preguntas de pretest.
    3. **Aprender:** explicación por niveles, práctica guiada con pistas y explicación libre si corresponde.
+   Ninguna pregunta se repite en la sesión: si un objetivo no tiene más ejercicios, el paso se saltea.
    4. **Desafío mixto:** 3 a 5 ejercicios intercalados de objetivos ya practicados.
 3. Cada respuesta pasa por `practice.checkAnswer` y se registra con `progress.record`.
 4. Al terminar se muestra un resumen: qué cambió en el mapa, calibración de la sesión y próximo repaso.
 
 ### Explorar el mapa
 
-1. El usuario abre un territorio.
+1. El inicio muestra el mapa del territorio elegido; cada concepto es una zona.
 2. `motivation.getTerritoryView` combina la estructura de `knowledge` con el dominio de `progress` y la retención de `review`.
-3. Al tocar un concepto se ve qué es, para qué sirve, qué requiere y qué desbloquea, y se puede fijar como objetivo de la ruta.
+3. Al tocar una zona se ve su nombre, su estado y qué zonas necesita. Fijar una zona como destino («Ir hacia acá») queda para más adelante.
 
 ### Seguir con tu IA (opcional)
 
-1. En cualquier ejercicio o explicación, el usuario toca «Seguir con tu IA».
+1. En cualquier respuesta o explicación, el usuario toca «Preguntar a tu IA».
 2. `assist.buildHandoffPrompt` arma un prompt con el objetivo, el error detectado y la instrucción de guiar sin dar la respuesta.
 3. El prompt se copia y se abre el chat elegido. Nada vuelve automáticamente a la app.

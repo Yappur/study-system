@@ -29,7 +29,10 @@ Cada fase termina con algo **usable**. No se arranca una fase sin cerrar la ante
 
   La app (bloque C) quedó terminada el 2026-12-01. Las páginas no se renderizan en el servidor: son un cascarón que el service worker guarda. JS de `/study`: 110,6 KB gzip en total, con ts-fsrs diferido incluido (presupuesto: 100 KB de JS inicial). Pendiente: poner `modules.md` al día con las APIs de `study`, `motivation` y `assist`.
 
+- [x] Diseño de `ux.md` aplicado: bienvenida, mapa hexagonal por concepto con niebla, pregunta, respuesta y fin de la expedición, con Lupi. Fuentes dentro de la app.
 - [ ] Territorio completo: trigonometría y vectores.
+
+  Contenido generado y validado (32 conceptos, 68 objetivos, 251 ejercicios), en `draft` hasta la revisión humana. Los objetivos `understand` tienen 2 ejercicios para responder: como las preguntas no se repiten, esas expediciones quedan cortas. JS inicial de `/study`: 109,2 KB gzip (presupuesto: 100 KB); KaTeX (75 KB) se carga diferido con la primera fórmula.
 
 **Terminado cuando:** se cumplen los criterios de `mvp-scope.md` con al menos un usuario real durante 4 semanas.
 
