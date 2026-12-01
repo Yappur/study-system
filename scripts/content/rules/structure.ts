@@ -134,6 +134,32 @@ export function referencesExist(territory: Territory, catalog: Catalog): Issue[]
 	return issues;
 }
 
+/**
+ * Regla 14: los ids de objetivos y ejercicios son únicos en todo el catálogo. El diario del
+ * usuario los guarda sin territorio, así que una repetición mezclaría el progreso de dos objetivos.
+ */
+export function uniqueAcrossCatalog(territory: Territory, catalog: Catalog): Issue[] {
+	const issue = issueFactory(territory.id, 14);
+	const owners = new Map<string, string>();
+	for (const other of catalog.values()) {
+		if (other.id === territory.id) continue;
+		for (const element of [...other.objectives, ...other.exercises])
+			owners.set(element.id, other.id);
+	}
+
+	const issues: Issue[] = [];
+	const check = (group: string, elements: { id: string }[]) => {
+		elements.forEach((element, index) => {
+			const owner = owners.get(element.id);
+			if (owner)
+				issues.push(issue(`${group}[${index}].id`, `«${element.id}» ya se usa en «${owner}».`));
+		});
+	};
+	check('objectives', territory.objectives);
+	check('exercises', territory.exercises);
+	return issues;
+}
+
 function checkObjectiveRef(
 	ref: string,
 	ownTerritoryId: string,

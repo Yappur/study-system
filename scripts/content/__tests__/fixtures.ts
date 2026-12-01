@@ -1,7 +1,7 @@
 import type { SourceFile } from '../validate-catalog';
 
 /**
- * Territorio mínimo que cumple las 13 reglas. Cada test lo copia y rompe una sola cosa,
+ * Territorio mínimo que cumple las 14 reglas. Cada test lo copia y rompe una sola cosa,
  * así un fallo apunta a la regla que se quiere probar y no a otra.
  */
 export function validTerritory() {
@@ -108,6 +108,19 @@ export function validTerritory() {
 }
 
 export type FixtureTerritory = ReturnType<typeof validTerritory>;
+
+/**
+ * Otro territorio válido para tests que cruzan territorios. Renombra los ids de objetivos y
+ * ejercicios porque deben ser únicos en todo el catálogo (regla 14).
+ */
+export function otherTerritory(id: string): FixtureTerritory {
+	const base = validTerritory();
+	let json = JSON.stringify({ ...base, id });
+	for (const element of [...base.objectives, ...base.exercises]) {
+		json = json.replaceAll(`"${element.id}"`, `"${element.id}-${id}"`);
+	}
+	return JSON.parse(json);
+}
 
 function concept(id: string) {
 	return {

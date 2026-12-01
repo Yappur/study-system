@@ -4,14 +4,14 @@ export type Severity = 'error' | 'warning';
 
 export interface Issue {
 	territoryId: string;
-	/** Número de regla de territory-format.md (1 a 13). 0 = presupuesto de performance. */
+	/** Número de regla de territory-format.md (1 a 14). 0 = presupuesto de performance. */
 	rule: number;
 	path: string;
 	message: string;
 	severity: Severity;
 }
 
-/** Todos los territorios del repo, indexados por id: las reglas 3 y 4 cruzan territorios. */
+/** Todos los territorios del repo, indexados por id: las reglas 3, 4 y 14 cruzan territorios. */
 export type Catalog = ReadonlyMap<string, Territory>;
 
 export type Rule = (territory: Territory, catalog: Catalog) => Issue[];

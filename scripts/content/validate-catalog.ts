@@ -9,7 +9,7 @@ import {
 	hintLadder,
 	objectiveCoverage
 } from './rules/pedagogy';
-import { referencesExist, uniqueIds } from './rules/structure';
+import { referencesExist, uniqueAcrossCatalog, uniqueIds } from './rules/structure';
 
 export interface SourceFile {
 	/** Carpeta del territorio: debe coincidir con su id. */
@@ -25,6 +25,7 @@ export interface CatalogValidation {
 const RULES: Rule[] = [
 	uniqueIds,
 	referencesExist,
+	uniqueAcrossCatalog,
 	acyclicPrerequisites,
 	noIsolatedObjectives,
 	objectiveCoverage,
@@ -35,8 +36,8 @@ const RULES: Rule[] = [
 ];
 
 /**
- * Valida todos los territorios juntos: las reglas 3 y 4 necesitan ver los demás territorios.
- * Las reglas 2 a 13 solo corren sobre los que cumplen el esquema (regla 1).
+ * Valida todos los territorios juntos: las reglas 3, 4 y 14 necesitan ver los demás territorios.
+ * Las reglas 2 a 14 solo corren sobre los que cumplen el esquema (regla 1).
  */
 export function validateCatalog(files: SourceFile[]): CatalogValidation {
 	const issues: Issue[] = [];

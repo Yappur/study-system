@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { Issue } from '../issues';
 import { hasErrors, validateCatalog } from '../validate-catalog';
-import { type FixtureTerritory, source, validTerritory } from './fixtures';
+import { type FixtureTerritory, otherTerritory, source, validTerritory } from './fixtures';
 
 function issuesFor(change: (t: FixtureTerritory) => void): Issue[] {
 	const territory = validTerritory();
@@ -96,9 +96,37 @@ describe('validateCatalog', () => {
 				strength: 'required',
 				reason: 'Base.'
 			});
-			const other = { ...validTerritory(), id: 'otro' };
+			const other = otherTerritory('otro');
 			const { issues } = validateCatalog([source(main), source(other, 'otro')]);
 			expect(rules(issues)).toEqual([3]);
+		});
+
+		it('regla 14: rechaza objetivos o ejercicios con el mismo id en otro territorio', () => {
+			const other = otherTerritory('otro');
+			const objective = other.objectives[0]!;
+			const exercise = other.exercises[0]!;
+			objective.id = 'recordar-uno';
+			exercise.id = 'elegir-uno';
+			for (const e of other.exercises)
+				if (e.objectiveId === 'recordar-uno-otro') e.objectiveId = 'recordar-uno';
+			for (const m of other.misconceptions)
+				if (m.objectiveId === 'recordar-uno-otro') m.objectiveId = 'recordar-uno';
+			for (const p of other.prerequisites)
+				if (p.from === 'recordar-uno-otro') p.from = 'recordar-uno';
+			const { issues } = validateCatalog([source(validTerritory()), source(other, 'otro')]);
+			expect(rules(issues)).toEqual([14]);
+			expect(issues.filter((i) => i.territoryId === 'otro').map((i) => i.path)).toEqual([
+				'objectives[0].id',
+				'exercises[0].id'
+			]);
+		});
+
+		it('regla 14: acepta territorios distintos con ids distintos', () => {
+			const { issues } = validateCatalog([
+				source(validTerritory()),
+				source(otherTerritory('otro'), 'otro')
+			]);
+			expect(issues).toEqual([]);
 		});
 	});
 
@@ -118,15 +146,15 @@ describe('validateCatalog', () => {
 		it('regla 4: detecta ciclos que cruzan territorios', () => {
 			const a = validTerritory();
 			a.prerequisites.push({
-				from: 'otro:aplicar-dos',
+				from: 'otro:aplicar-dos-otro',
 				to: 'recordar-uno',
 				strength: 'required',
 				reason: 'x'
 			});
-			const b = { ...validTerritory(), id: 'otro' };
+			const b = otherTerritory('otro');
 			b.prerequisites.push({
 				from: 'fixture:aplicar-dos',
-				to: 'recordar-uno',
+				to: 'recordar-uno-otro',
 				strength: 'required',
 				reason: 'x'
 			});
