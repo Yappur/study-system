@@ -46,6 +46,18 @@ Las **rutas** de SvelteKit (`src/routes`) son delgadas: solo componen componente
 
 `src/lib/composition/` es el **único lugar** donde se crean los adaptadores y se inyectan en los casos de uso. No se usa contenedor de inyección de dependencias: es una función que arma objetos a mano. Para tests se arma otra composición con adaptadores en memoria.
 
+### Excepciones a la regla de dependencias
+
+Son las únicas, y `.dependency-cruiser.cjs` las aplica tal cual. Agregar otra requiere un ADR.
+
+| Excepción | Qué permite | Por qué |
+| --------- | ----------- | ------- |
+| **Valibot en `knowledge/domain`** | El dominio de `knowledge` (y solo ese) puede importar `valibot`. | El esquema del territorio es la definición de las entidades de contenido; con Valibot los tipos se infieren del esquema y no se escriben dos veces. Valibot es puro (sin efectos ni I/O) y modular. El resto de los dominios sigue sin dependencias externas. |
+| **`src/lib/composition/`** | Puede importar archivos internos de los módulos (`application/`, `infrastructure/`). | Es la raíz de composición: su trabajo es instanciar adaptadores e inyectarlos en los casos de uso, y los adaptadores no forman parte de la API pública del módulo. |
+| **`scripts/content/`** | Puede importar `modules/knowledge/domain/` directamente. | Los scripts de contenido corren en build (no en la app) y validan contra el mismo esquema que usa la app (`territory-format.md`). Solo pueden leer ese dominio; cualquier otro módulo, por su `index.ts`. |
+
+Además, solo las rutas, `hooks` y los tests pueden importar desde `composition/`.
+
 ## Comunicación entre módulos
 
 1. **Por API pública:** un módulo llama funciones exportadas en el `index.ts` de otro. Ese `index.ts` solo exporta casos de uso, tipos públicos y componentes de UI pensados para uso externo.
