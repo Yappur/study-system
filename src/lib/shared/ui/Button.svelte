@@ -3,25 +3,36 @@
 	import type { HTMLButtonAttributes } from 'svelte/elements';
 
 	interface Props extends HTMLButtonAttributes {
+		/** `primary` es la única acción principal de la pantalla (ux.md, principio 1). */
 		variant?: 'primary' | 'secondary' | 'ghost';
+		/** Con `href` se dibuja como enlace: navegar no es lo mismo que actuar. */
+		href?: string;
 		children: Snippet;
 	}
 
-	let { variant = 'primary', type = 'button', children, class: extra = '', ...rest }: Props = $props();
+	let {
+		variant = 'primary',
+		type = 'button',
+		href,
+		children,
+		class: extra = '',
+		...rest
+	}: Props = $props();
 
 	const styles = {
-		primary: 'bg-accent text-white hover:opacity-90',
-		secondary: 'border border-line bg-card text-ink hover:bg-accent-soft',
-		ghost: 'text-accent hover:bg-accent-soft'
+		primary:
+			'min-h-14 w-full bg-primary font-display text-[17px] font-bold text-primary-ink hover:bg-primary-soft',
+		secondary: 'min-h-11 border border-line bg-surface-2 font-semibold text-text hover:border-muted',
+		ghost: 'min-h-11 font-semibold text-muted hover:text-text'
 	};
+	const base =
+		'inline-flex items-center justify-center gap-2 rounded-field px-4 py-2 transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-50';
 </script>
 
-<button
-	{type}
-	class="inline-flex min-h-11 items-center justify-center gap-2 rounded-card px-4 py-2 font-medium transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-50 {styles[
-		variant
-	]} {extra}"
-	{...rest}
->
-	{@render children()}
-</button>
+{#if href}
+	<a {href} class="{base} {styles[variant]} {extra}">{@render children()}</a>
+{:else}
+	<button {type} class="{base} {styles[variant]} {extra}" {...rest}>
+		{@render children()}
+	</button>
+{/if}

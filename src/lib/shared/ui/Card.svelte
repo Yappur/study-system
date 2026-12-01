@@ -2,7 +2,7 @@
 	import type { Snippet } from 'svelte';
 
 	interface Props {
-		tone?: 'plain' | 'success' | 'danger' | 'warn' | 'accent';
+		tone?: 'plain' | 'progress' | 'mirage' | 'primary';
 		children: Snippet;
 		class?: string;
 	}
@@ -10,11 +10,10 @@
 	let { tone = 'plain', children, class: extra = '' }: Props = $props();
 
 	const tones = {
-		plain: 'border-line bg-card',
-		success: 'border-success bg-success-soft',
-		danger: 'border-danger bg-danger-soft',
-		warn: 'border-warn bg-warn-soft',
-		accent: 'border-accent bg-accent-soft'
+		plain: 'border-line bg-surface',
+		progress: 'border-progress bg-progress-fill/40',
+		mirage: 'border-mirage bg-mirage/10',
+		primary: 'border-primary bg-primary/10'
 	};
 </script>
 

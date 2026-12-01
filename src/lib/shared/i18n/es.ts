@@ -13,26 +13,33 @@ export const es = {
 			'No se pudo abrir el almacenamiento del dispositivo. Revisá que el navegador permita guardar datos (el modo privado puede impedirlo) y recargá.'
 	},
 	home: {
-		study: 'Estudiar',
-		territories: 'Territorios',
-		openMap: 'Ver mapa',
-		noMap: 'No se encontró ese territorio.'
+		yourTerritory: 'Tu territorio',
+		explore: 'Explorar hoy',
+		toRecover: 'para recuperar',
+		newZones: 'zonas nuevas',
+		minutes: 'aprox.',
+		todayTitle: 'En la expedición de hoy'
 	},
 	session: {
-		chooseDuration: '¿Cuánto tiempo tenés hoy?',
-		start: 'Empezar',
-		planning: 'Armando tu sesión…',
-		emptyPlan: 'No hay nada para estudiar ahora. Volvé más tarde para tus repasos.',
-		phase: {
-			claim: 'Repaso',
-			probe: 'Sondeo: intentá antes de estudiar',
+		planning: 'Armando tu expedición…',
+		emptyPlan: 'No hay nada para explorar ahora. Volvé más tarde para tus repasos.',
+		stage: {
+			claim: 'Recuperar',
+			probe: 'Explorar',
 			learn: 'Aprender',
-			challenge: 'Desafío mixto'
+			challenge: 'Desafío'
 		},
-		probeNote: 'Fallar acá no resta nada: intentar antes ayuda a aprender después.',
+		newZone: 'Zona nueva',
+		recovering: 'Recuperando',
+		probeLupi:
+			'Todavía no viste este tema. Intentalo igual: equivocarte ahora te ayuda a recordarlo después.',
+		reinforceLupi: 'Venís trabado con un tema. Antes reforzamos su base:',
 		next: 'Seguir',
-		finish: 'Ver resumen',
-		quit: 'Terminar ahora'
+		understood: 'Entendido',
+		quit: 'Salir',
+		quitConfirm: '¿Salir de la expedición? Lo que respondiste queda guardado.',
+		quitYes: 'Salir',
+		quitNo: 'Seguir explorando'
 	},
 	explanation: {
 		levels: {
@@ -46,10 +53,10 @@ export const es = {
 		whyItMatters: 'Para qué sirve'
 	},
 	exercise: {
-		answer: 'Responder',
+		answer: 'Comprobar',
 		answerLabel: 'Tu respuesta',
-		numericPlaceholder: 'Escribí un número (coma o punto decimal)',
-		hint: 'Pedir una pista',
+		numericPlaceholder: 'Escribí un número',
+		hint: 'Necesito una pista',
 		noMoreHints: 'No hay más pistas.'
 	},
 	confidence: {
@@ -64,19 +71,25 @@ export const es = {
 		approved: 'Tu explicación cubre todo lo esencial.'
 	},
 	feedback: {
-		correct: '¡Correcto!',
-		incorrect: 'No es correcto.',
+		correct: '¡Bien!',
+		incorrect: 'No era esa.',
 		mirageTitle: 'Espejismo',
-		mirage:
-			'Estabas seguro y no era así. Estos errores son los que más conviene corregir: vuelve en tu próximo repaso.'
+		mirage: 'Estabas seguro, pero no era así',
+		mirageLupi:
+			'Tranqui: los errores que cometés muy seguro son los que mejor se aprenden. Te lo vuelvo a preguntar en unos días.'
 	},
 	summary: {
-		title: 'Sesión terminada',
-		changes: 'Qué cambió en tu mapa',
-		noChanges: 'Ningún objetivo cambió de nivel esta vez. El repaso igual cuenta.',
-		calibration: 'Tu apuesta de confianza',
-		again: 'Otra sesión',
-		map: 'Ver el mapa'
+		title: '¡Expedición completada!',
+		conquered: 'zonas conquistadas',
+		recovered: 'recuperadas',
+		correct: 'respuestas correctas',
+		streak: 'de racha',
+		calibrationGood: 'Sabés lo que sabés',
+		calibrationOver: 'Te tenés más confianza de la que conviene',
+		calibrationUnder: 'Sabés más de lo que creés',
+		calibrationPending: 'Necesitamos más respuestas para medirlo',
+		next: 'Próxima expedición',
+		map: 'Ver mi mapa'
 	},
 	mastery: {
 		unseen: 'Sin ver',
@@ -86,28 +99,18 @@ export const es = {
 		mastered: 'Dominado'
 	},
 	map: {
-		title: 'Mapa',
+		title: 'Tu territorio',
 		viewMap: 'Mapa',
 		viewList: 'Lista',
 		state: {
-			fog: 'Niebla',
-			open: 'Disponible',
-			progress: 'En progreso',
-			conquered: 'Conquistado',
-			eroding: 'Erosionándose'
+			fog: 'Bajo la niebla',
+			open: 'Por explorar',
+			progress: 'En curso',
+			conquered: 'Conquistada',
+			eroding: 'Se está borrando'
 		},
-		legend: {
-			fog: 'En la niebla: todavía bloqueado',
-			open: 'Disponible',
-			progress: 'En progreso',
-			conquered: 'Conquistado',
-			eroding: 'Erosionándose: necesita repaso'
-		},
-		requires: 'Requiere',
-		unlocks: 'Desbloquea',
-		nothing: 'Nada',
-		setGoal: 'Fijar como meta',
-		goalSet: 'Es tu meta actual',
+		needs: 'Necesitás',
+		nothing: 'Nada: podés empezar acá.',
 		close: 'Cerrar'
 	},
 	streak: {
@@ -119,7 +122,7 @@ export const es = {
 		confirmPause: 'Pausar'
 	},
 	assist: {
-		button: 'Seguir con tu IA',
+		button: 'Preguntar a tu IA',
 		explain:
 			'Copiamos un pedido para tu chat de IA: te va a guiar sin darte la respuesta. Nada vuelve a la app.',
 		copied: 'Copiado. Pegalo en el chat que prefieras:',

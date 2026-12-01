@@ -19,6 +19,7 @@ Al inicializar el proyecto se usa la **última versión estable** de cada herram
 | Estilos                    | **Tailwind CSS v4** (plugin de Vite) con tokens en `@theme` | Cero runtime (genera CSS en build), conocido por el autor y por la IA. Se agrega con `npx sv add tailwindcss`. | CSS puro con variables (válido, pero más lento de escribir para el autor). |
 | Componentes base           | **Bits UI / shadcn-svelte** (solo los componentes que se usen, copiados al proyecto) | Accesibles, sin estilos impuestos, se integran con Tailwind. | Librerías de componentes completas (peso y estilos ajenos). |
 | Íconos                     | **@lucide/svelte**                          | Mismos íconos que lucide-react; se importan de a uno.                                         | —                                            |
+| Fuentes                    | **@fontsource-variable** (Inter y Bricolage Grotesque), solo el subconjunto latino | Los archivos van dentro de la app y el service worker los guarda: se ven sin red y sin pedirle nada a Google. | Google Fonts (sin red se pierden y suman un tercero). |
 
 ## Servidor (fase 2)
 
