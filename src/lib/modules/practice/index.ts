@@ -13,6 +13,7 @@ export type {
 } from './application/ports/exercise-source.port';
 export type { Answer, CheckResult, Feedback } from './domain/answer';
 export { checkAnswer } from './domain/check-answer';
+export { correctAnswerText } from './domain/correct-answer';
 export type {
 	Exercise,
 	ExerciseContext,
