@@ -6,6 +6,12 @@ import type { Confidence, ExerciseAnswered } from './journal-event';
  */
 export const EXPECTED_ACCURACY: Readonly<Record<Confidence, number>> = { 1: 0.4, 2: 0.7, 3: 0.95 };
 
+/**
+ * Respuestas necesarias para que el puntaje signifique algo. Con menos, una sola respuesta mueve
+ * la tasa de un nivel en decenas de puntos y la métrica mostraría ruido como si fuera un dato.
+ */
+export const MIN_CALIBRATION_ANSWERS = 20;
+
 const CONFIDENCES: readonly Confidence[] = [1, 2, 3];
 
 export interface ConfidenceBucket {
@@ -17,16 +23,26 @@ export interface ConfidenceBucket {
 	expected: number;
 }
 
-export interface Calibration {
-	answers: number;
-	buckets: ConfidenceBucket[];
-	/**
-	 * 1 − desvío medio entre lo que promete cada confianza y lo que acierta, ponderado por la
-	 * cantidad de respuestas (error de calibración esperado). 1 = calibración perfecta. Mide
-	 * cuánto sabés lo que sabés, no cuánto sabés: dudar y fallar también está bien calibrado.
-	 */
-	score: number | null;
-}
+/** Los conteos por confianza siempre están: son hechos. El puntaje, solo con datos suficientes. */
+export type Calibration =
+	| {
+			status: 'insufficient-data';
+			answers: number;
+			/** Respuestas que faltan sumar hasta llegar al mínimo. */
+			missing: number;
+			buckets: ConfidenceBucket[];
+	  }
+	| {
+			status: 'ok';
+			answers: number;
+			buckets: ConfidenceBucket[];
+			/**
+			 * 1 − desvío medio entre lo que promete cada confianza y lo que acierta, ponderado por la
+			 * cantidad de respuestas (error de calibración esperado). 1 = calibración perfecta. Mide
+			 * cuánto sabés lo que sabés, no cuánto sabés: dudar y fallar también está bien calibrado.
+			 */
+			score: number;
+	  };
 
 export function computeCalibration(answers: readonly ExerciseAnswered[]): Calibration {
 	const buckets = CONFIDENCES.map((confidence): ConfidenceBucket => {
@@ -41,7 +57,14 @@ export function computeCalibration(answers: readonly ExerciseAnswered[]): Calibr
 		};
 	});
 
-	if (answers.length === 0) return { answers: 0, buckets, score: null };
+	if (answers.length < MIN_CALIBRATION_ANSWERS) {
+		return {
+			status: 'insufficient-data',
+			answers: answers.length,
+			missing: MIN_CALIBRATION_ANSWERS - answers.length,
+			buckets
+		};
+	}
 	const error = buckets.reduce(
 		(sum, b) =>
 			b.accuracy === null
@@ -49,5 +72,5 @@ export function computeCalibration(answers: readonly ExerciseAnswered[]): Calibr
 				: sum + (b.answers / answers.length) * Math.abs(b.accuracy - b.expected),
 		0
 	);
-	return { answers: answers.length, buckets, score: 1 - error };
+	return { status: 'ok', answers: answers.length, buckets, score: 1 - error };
 }

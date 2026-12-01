@@ -1,6 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import { activeMisconceptions } from '../../domain/active-misconceptions';
-import { computeCalibration, EXPECTED_ACCURACY } from '../../domain/calibration';
+import {
+	computeCalibration,
+	EXPECTED_ACCURACY,
+	MIN_CALIBRATION_ANSWERS
+} from '../../domain/calibration';
 import { isMirage, pendingMirages } from '../../domain/mirage';
 import { answered, mid, oid } from '../fixtures';
 
@@ -72,8 +76,19 @@ describe('activeMisconceptions', () => {
 });
 
 describe('computeCalibration', () => {
-	it('sin respuestas no hay puntaje', () => {
-		expect(computeCalibration([]).score).toBeNull();
+	/** `total` respuestas con la misma confianza, de las cuales `correct` son aciertos. */
+	const many = (total: number, correct: number, confidence: 1 | 2 | 3 = 2) =>
+		Array.from({ length: total }, (_, i) => answered({ confidence, correct: i < correct }));
+
+	it('con menos de 20 respuestas informa datos insuficientes y cuántas faltan', () => {
+		expect(computeCalibration([])).toMatchObject({ status: 'insufficient-data', missing: 20 });
+		const result = computeCalibration(many(MIN_CALIBRATION_ANSWERS - 1, 10));
+		expect(result).toMatchObject({ status: 'insufficient-data', answers: 19, missing: 1 });
+		expect('score' in result).toBe(false);
+	});
+
+	it('desde 20 respuestas calcula el puntaje', () => {
+		expect(computeCalibration(many(MIN_CALIBRATION_ANSWERS, 14)).status).toBe('ok');
 	});
 
 	it('agrupa las respuestas por confianza con su tasa de aciertos', () => {
@@ -90,17 +105,27 @@ describe('computeCalibration', () => {
 		]);
 	});
 
+	it('agrupa por confianza aunque todavía no haya datos suficientes para el puntaje', () => {
+		expect(computeCalibration([answered({ confidence: 1 })]).buckets[0]).toMatchObject({
+			answers: 1,
+			correct: 1
+		});
+	});
+
+	const scoreOf = (answers: ReturnType<typeof many>) => {
+		const result = computeCalibration(answers);
+		return result.status === 'ok' ? result.score : null;
+	};
+
 	it('da puntaje 1 cuando cada nivel de confianza acierta lo que promete', () => {
-		// Confianza 2 promete 70 %: 7 de 10.
-		const answers = Array.from({ length: 10 }, (_, i) =>
-			answered({ confidence: 2, correct: i < 7 })
-		);
-		expect(computeCalibration(answers).score).toBeCloseTo(1);
+		// Confianza 2 promete 70 %: 14 de 20.
+		expect(scoreOf(many(20, 14))).toBeCloseTo(1);
 	});
 
 	it('baja el puntaje según cuánto se aleja cada nivel de lo que promete, ponderado', () => {
 		// Confianza 3 promete 95 % y acierta 50 %: desvío 0,45 en todas las respuestas.
-		const answers = [answered({ confidence: 3 }), answered({ confidence: 3, correct: false })];
-		expect(computeCalibration(answers).score).toBeCloseTo(0.55);
+		expect(scoreOf(many(20, 10, 3))).toBeCloseTo(0.55);
+		// 20 con confianza 3 (desvío 0,45) y 20 con confianza 2 bien calibradas (desvío 0).
+		expect(scoreOf([...many(20, 10, 3), ...many(20, 14, 2)])).toBeCloseTo(1 - 0.45 / 2);
 	});
 });

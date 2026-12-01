@@ -149,7 +149,7 @@ describe('núcleo de aprendizaje (knowledge → practice → progress → review
 		expect(forecast.reduce((sum, day) => sum + day.count, 0)).toBe(1);
 	});
 
-	it('un espejismo queda diagnosticado, prioriza el repaso y afecta la calibración', async () => {
+	it('un espejismo queda diagnosticado, prioriza el repaso y se cuenta en la calibración', async () => {
 		const core = createTestCore({ territories: [territory] });
 
 		const result = await study(core, { optionId: 'coseno', confidence: 3, session: 's1' });
@@ -159,7 +159,10 @@ describe('núcleo de aprendizaje (knowledge → practice → progress → review
 		expect(await core.progress.getActiveMisconceptions()).toEqual([
 			expect.objectContaining({ misconceptionId: SENO_ADYACENTE, mirage: true })
 		]);
-		expect((await core.progress.getCalibration()).score).toBeCloseTo(0.05);
+		// Con una sola respuesta no hay puntaje todavía, pero el error con confianza 3 ya cuenta.
+		const calibration = await core.progress.getCalibration();
+		expect(calibration).toMatchObject({ status: 'insufficient-data', missing: 19 });
+		expect(calibration.buckets[2]).toMatchObject({ confidence: 3, answers: 1, correct: 0 });
 
 		core.clock.advanceDays(0.01);
 		expect(
