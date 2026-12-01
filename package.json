@@ -41,6 +41,7 @@
 	},
 	"dependencies": {
 		"dexie": "^4.4.7",
+		"ts-fsrs": "^6.0.1",
 		"valibot": "^1.5.0"
 	}
 }
