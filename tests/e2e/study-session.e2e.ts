@@ -50,7 +50,7 @@ test('una sesión completa funciona sin red y el progreso queda guardado', async
 	for (; answeredSteps < 30; answeredSteps++) {
 		await expect(page.locator('article').or(summary).first()).toBeVisible();
 		if (await summary.isVisible()) break;
-		const counter = await page.getByText(/^Paso \d+ de \d+$/).innerText();
+		const counter = (await page.getByText(/^Paso \d+ de \d+$/).textContent())?.trim() ?? '';
 		await completeStep(page);
 		await expect(page.getByText(counter, { exact: true })).toBeHidden();
 	}
@@ -60,7 +60,7 @@ test('una sesión completa funciona sin red y el progreso queda guardado', async
 
 	// Recarga sin red: la racha sale del diario guardado en el dispositivo.
 	await page.goto('/');
-	await expect(page.getByText('1 día de racha')).toBeVisible();
+	await expect(page.getByText('Días de racha: 1')).toBeVisible();
 
 	// Una página nunca visitada con red también abre.
 	await page.goto('/map/ejemplo-angulos');

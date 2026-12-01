@@ -8,7 +8,7 @@
 	let { data }: PageProps = $props();
 
 	const view = $derived(data.map?.view);
-	const title = $derived(view?.ok ? es.map.title(view.value.territory.title) : es.app.name);
+	const title = $derived(view?.ok ? `${es.map.title}: ${view.value.territory.title}` : es.app.name);
 </script>
 
 <svelte:head>

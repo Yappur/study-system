@@ -19,10 +19,10 @@
 <Card>
 	<div class="flex flex-col gap-2">
 		<p class="text-lg font-semibold">
-			🔥 {streak.days > 0 ? es.streak.days(streak.days) : es.streak.none}
+			🔥 {streak.days > 0 ? `Días de racha: ${streak.days}` : es.streak.none}
 		</p>
 		{#if streak.pausedUntil}
-			<p class="text-sm text-muted">{es.streak.paused(streak.pausedUntil)}</p>
+			<p class="text-sm text-muted">Racha en pausa hasta el {streak.pausedUntil}.</p>
 		{:else}
 			<p class="text-sm text-muted">
 				{streak.studiedToday ? es.streak.todayDone : es.streak.todayPending}

@@ -39,7 +39,7 @@
 </script>
 
 <svg class="h-auto w-full" viewBox="0 0 {view.width} {view.height}">
-	<title>{es.map.title(view.territory.title)}</title>
+	<title>{es.map.title}: {view.territory.title}</title>
 	{#each edges as edge (edge.key)}
 		<line
 			class="stroke-line"

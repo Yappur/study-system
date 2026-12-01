@@ -26,7 +26,7 @@
 			await invalidateAll();
 		}}
 	/>
-	<p>{es.home.dueToday(home.dueCount)}</p>
+	<p>Repasos vencidos: {home.dueCount}</p>
 	<a class="rounded-card bg-accent px-4 py-3 text-center font-medium text-white" href="/study">
 		{es.home.study}
 	</a>

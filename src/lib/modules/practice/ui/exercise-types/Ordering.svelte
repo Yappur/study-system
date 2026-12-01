@@ -1,5 +1,4 @@
 <script lang="ts">
-	import { es } from '#lib/shared/i18n/es';
 	import type { OrderingExercise } from '../../domain/exercise';
 
 	// Botones para subir y bajar en lugar de arrastrar: funciona con teclado y lector de pantalla.
@@ -30,14 +29,14 @@
 			<button
 				type="button"
 				class="min-h-11 min-w-11 rounded-card text-accent hover:bg-accent-soft disabled:opacity-30"
-				aria-label={es.exercise.moveUp(text)}
+				aria-label="Subir «{text}»"
 				disabled={disabled || index === 0}
 				onclick={() => move(index, -1)}>↑</button
 			>
 			<button
 				type="button"
 				class="min-h-11 min-w-11 rounded-card text-accent hover:bg-accent-soft disabled:opacity-30"
-				aria-label={es.exercise.moveDown(text)}
+				aria-label="Bajar «{text}»"
 				disabled={disabled || index === order.length - 1}
 				onclick={() => move(index, 1)}>↓</button
 			>

@@ -33,7 +33,7 @@
 				<p class="mt-1">{check.feedback.misconception.correction}</p>
 			{/if}
 			{#if answer}
-				<p class="mt-1">{es.feedback.correctAnswer(answer)}</p>
+				<p class="mt-1">La respuesta correcta es: {answer}</p>
 			{/if}
 		</Card>
 	{/if}

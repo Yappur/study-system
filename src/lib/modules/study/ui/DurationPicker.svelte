@@ -27,7 +27,7 @@
 					class="flex min-h-11 cursor-pointer items-center justify-center rounded-card border border-line bg-card px-3 py-2 has-checked:border-accent has-checked:bg-accent-soft"
 				>
 					<input class="sr-only" type="radio" name="minutes" value={option} bind:group={minutes} />
-					{es.session.minutes(option)}
+					{option} min
 				</label>
 			{/each}
 		</div>

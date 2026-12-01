@@ -49,7 +49,7 @@
 		{@const step = view.prepared.step}
 		<header class="flex flex-col gap-1">
 			<div class="flex items-center justify-between text-sm text-muted">
-				<span>{es.session.progress(progress.current, progress.total)}</span>
+				<span>Paso {progress.current} de {progress.total}</span>
 				<Button variant="ghost" onclick={() => flow.quit()}>{es.session.quit}</Button>
 			</div>
 			<progress class="h-2 w-full accent-accent" max={progress.total} value={progress.current - 1}
@@ -59,7 +59,7 @@
 				<p class="text-sm text-muted">{es.session.probeNote}</p>
 			{/if}
 			{#if planned?.reinforcement && planned.target && step.phase === 'learn'}
-				<p class="text-sm text-warn">{es.session.reinforcement(planned.target.statement)}</p>
+				<p class="text-sm text-warn">Venís fallando un objetivo seguido. Antes, reforzamos su base: {planned.target.statement}</p>
 			{/if}
 		</header>
 
@@ -90,7 +90,7 @@
 								{#if checked}
 									{es.selfExplanation.approved}
 								{:else}
-									{es.selfExplanation.incomplete(total - lastChecked)}
+									Puntos que te faltaron: {total - lastChecked}. La próxima vez incluilos.
 								{/if}
 							</p>
 						</Card>

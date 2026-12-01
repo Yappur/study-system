@@ -21,10 +21,10 @@
 	{#if summary.answers.answered > 0}
 		<Card>
 			<p class="text-lg font-medium">
-				{es.summary.answered(summary.answers.correct, summary.answers.answered)}
+				Respuestas correctas: {summary.answers.correct} de {summary.answers.answered}
 			</p>
 			{#if summary.answers.mirages > 0}
-				<p class="text-warn">{es.summary.mirages(summary.answers.mirages)}</p>
+				<p class="text-warn">Espejismos detectados: {summary.answers.mirages}</p>
 			{/if}
 		</Card>
 	{/if}
@@ -53,21 +53,29 @@
 			<ul class="flex flex-col gap-1">
 				{#each bets as bet (bet.confidence)}
 					<li>
-						{es.summary.calibrationRow(es.confidence.labels[bet.confidence], bet.correct, bet.answers)}
+						{es.confidence.labels[bet.confidence]}: {bet.correct} de {bet.answers} correctas
 					</li>
 				{/each}
 			</ul>
 			<p class="mt-2 text-sm text-muted">
 				{#if summary.calibration.status === 'ok'}
-					{es.summary.calibrationScore(Math.round(summary.calibration.score * 100))}
+					Calibración acumulada: {Math.round(summary.calibration.score * 100)} %
 				{:else}
-					{es.summary.calibrationMissing(summary.calibration.missing)}
+					La calibración aparece con 20 respuestas: faltan {summary.calibration.missing}.
 				{/if}
 			</p>
 		</Card>
 	{/if}
 
-	<p>{es.summary.nextReview(summary.nextReviewInDays)}</p>
+	<p>
+		{#if summary.nextReviewInDays === null}
+			No hay repasos agendados.
+		{:else if summary.nextReviewInDays === 0}
+			Tu próximo repaso es hoy.
+		{:else}
+			Días hasta tu próximo repaso: {summary.nextReviewInDays}
+		{/if}
+	</p>
 
 	<div class="flex flex-wrap gap-2">
 		<Button onclick={onAgain}>{es.summary.again}</Button>
