@@ -172,6 +172,9 @@ describe('sesión de estudio (study con el núcleo en memoria)', () => {
 		core.clock.advanceDays(1);
 		await runSession(core, 10);
 		core.clock.advanceDays(1);
+		// Las preguntas no se repiten en una sesión: con pocos ejercicios, los fallos llegan en dos.
+		await runSession(core, 20, { wrongOn: [RADIAN] });
+		core.clock.advanceDays(1);
 		await runSession(core, 20, { wrongOn: [RADIAN] });
 
 		const next = await core.study.planSession({ minutes: 10 });

@@ -66,6 +66,22 @@ export function completedSteps(session: StudySession): number {
 	return session.outcomes.filter((o) => o.kind !== 'skipped').length;
 }
 
+/** Las explicaciones no son preguntas: no cuentan en «Pregunta N de T». */
+const isQuestion = (step: PlannedStep) => step.kind !== 'explanation';
+
+/**
+ * Preguntas respondidas y total real de la sesión (ux.md → «Comportamiento»): si un paso se
+ * saltea por falta de ejercicios, el total se ajusta.
+ */
+export function questionProgress(session: StudySession): { done: number; total: number } {
+	const asked = session.outcomes.filter((o) => isQuestion(o.step));
+	const skipped = asked.filter((o) => o.kind === 'skipped').length;
+	return {
+		done: asked.length - skipped,
+		total: session.plan.steps.filter(isQuestion).length - skipped
+	};
+}
+
 export function touchedObjectives(session: StudySession): ObjectiveId[] {
 	return [...new Set(session.outcomes.map((o) => o.step.objectiveId))];
 }

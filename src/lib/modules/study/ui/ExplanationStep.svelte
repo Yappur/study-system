@@ -2,7 +2,7 @@
 	import type { ObjectiveDetails } from '#lib/modules/knowledge';
 	import { es } from '#lib/shared/i18n/es';
 	import Button from '#lib/shared/ui/Button.svelte';
-	import Card from '#lib/shared/ui/Card.svelte';
+	import MathText from '#lib/shared/ui/MathText.svelte';
 
 	// Explicación por niveles: de la intuición a lo formal, de a uno y a pedido. Llega después
 	// del sondeo, así nunca es lectura sin un intento previo (pedagogy.md, principio 1).
@@ -25,24 +25,31 @@
 </script>
 
 <article class="flex flex-col gap-4">
-	<header>
-		<h2 class="text-xl font-semibold">{details.concept.title}</h2>
-		<p class="text-muted">{details.objective.statement}</p>
+	<header class="flex flex-col gap-1">
+		<p class="self-start rounded-chip bg-progress-fill px-3 py-1 text-xs font-bold text-progress">
+			{es.session.newZone} · {details.concept.title}
+		</p>
+		<h2 class="mt-2 font-display text-2xl font-extrabold">{details.concept.title}</h2>
+		<p class="text-text-soft"><MathText text={details.objective.statement} /></p>
 	</header>
 
-	<Card tone="accent">
-		<h3 class="text-sm font-semibold text-muted">{es.explanation.whyItMatters}</h3>
-		<p>{details.concept.whyItMatters}</p>
-	</Card>
+	<div class="rounded-card border border-primary/40 bg-primary/10 p-4">
+		<h3 class="text-xs font-bold tracking-wide text-primary uppercase">
+			{es.explanation.whyItMatters}
+		</h3>
+		<p class="mt-1"><MathText text={details.concept.whyItMatters} /></p>
+	</div>
 
 	{#each levels.slice(0, visible) as level (level.key)}
-		<section class="flex flex-col gap-1">
-			<h3 class="text-sm font-semibold text-muted">{es.explanation.levels[level.key]}</h3>
-			<p class="whitespace-pre-line">{level.text}</p>
+		<section class="flex flex-col gap-1 rounded-card border border-line bg-surface p-4">
+			<h3 class="text-xs font-bold tracking-wide text-muted uppercase">
+				{es.explanation.levels[level.key]}
+			</h3>
+			<p class="leading-relaxed whitespace-pre-line"><MathText text={level.text} /></p>
 		</section>
 	{/each}
 
-	<div class="flex flex-wrap gap-2">
+	<div class="flex flex-col gap-2">
 		{#if visible < levels.length}
 			<Button variant="secondary" onclick={() => visible++}>{es.explanation.another}</Button>
 		{/if}

@@ -52,10 +52,10 @@ export function makePrepareStep({ getObjective, pickExercise }: PrepareStepDeps)
 		const exclude = seenExercises(session);
 		for (const context of contexts) {
 			const picked = await pickExercise(step.objectiveId, { context, exclude, types });
-			// Repetir una pregunta del sondeo no aporta nada: si ya se usaron todas, se saltea.
-			const repeatedProbe =
-				step.phase === 'probe' && picked.ok && exclude.includes(picked.value.exercise.id);
-			if (picked.ok && !repeatedProbe) {
+			// Ninguna pregunta se repite en la sesión, ni con otra variante (ux.md → «Comportamiento»):
+			// si ya se usaron todas, se prueba el contexto siguiente y, si no, el paso se saltea.
+			const repeated = picked.ok && exclude.includes(picked.value.exercise.id);
+			if (picked.ok && !repeated) {
 				return ok({ kind: 'exercise', step, details: details.value, item: picked.value });
 			}
 			if (!picked.ok && picked.error === 'unavailable') return err('unavailable');

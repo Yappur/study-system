@@ -1,89 +1,96 @@
 <script lang="ts">
+	import { CalendarClock } from '@lucide/svelte';
+	import type { Snippet } from 'svelte';
 	import { es } from '#lib/shared/i18n/es';
 	import Button from '#lib/shared/ui/Button.svelte';
-	import Card from '#lib/shared/ui/Card.svelte';
+	import Lupi from '#lib/shared/ui/Lupi.svelte';
 	import type { SessionSummary } from '../application/finish-session.use-case';
+	import { calibrationVerdict } from '../domain/session-summary';
 
+	// Fin de la expedición (ux.md → «5. Fin de la expedición»).
 	interface Props {
 		summary: SessionSummary;
-		mapHref: string | null;
-		onAgain: () => void;
+		exitHref: string;
+		/** El mapa chico y los datos de motivation, que llegan desde la ruta. */
+		top?: Snippet;
 	}
 
-	let { summary, mapHref, onAgain }: Props = $props();
+	let { summary, exitHref, top }: Props = $props();
 
-	const bets = $derived(summary.answers.byConfidence.filter((b) => b.answers > 0));
+	const verdict = $derived(calibrationVerdict(summary.calibration));
+	const verdictText = $derived(
+		{
+			pending: es.summary.calibrationPending,
+			calibrated: es.summary.calibrationGood,
+			overconfident: es.summary.calibrationOver,
+			underconfident: es.summary.calibrationUnder
+		}[verdict]
+	);
+	const score = $derived(summary.calibration.status === 'ok' ? summary.calibration.score : null);
+	const answered = $derived(summary.calibration.answers);
+	const needed = $derived(
+		summary.calibration.status === 'insufficient-data'
+			? answered + summary.calibration.missing
+			: answered
+	);
 </script>
 
-<section class="flex flex-col gap-4" aria-labelledby="summary-title">
-	<h2 id="summary-title" class="text-2xl font-bold">{es.summary.title}</h2>
+<section class="flex flex-col gap-5" aria-labelledby="summary-title">
+	<div class="flex items-center gap-3">
+		<Lupi size={64} class="shrink-0" />
+		<h1 id="summary-title" class="font-display text-3xl leading-tight font-extrabold">
+			{es.summary.title}
+		</h1>
+	</div>
 
-	{#if summary.answers.answered > 0}
-		<Card>
-			<p class="text-lg font-medium">
-				Respuestas correctas: {summary.answers.correct} de {summary.answers.answered}
-			</p>
-			{#if summary.answers.mirages > 0}
-				<p class="text-warn">Espejismos detectados: {summary.answers.mirages}</p>
+	{@render top?.()}
+
+	<div class="grid grid-cols-2 gap-2">
+		<p class="flex flex-col rounded-field bg-surface p-4">
+			<span class="font-display text-2xl font-extrabold">{summary.answers.recovered}</span>
+			<span class="text-xs text-muted">{es.summary.recovered}</span>
+		</p>
+		<p class="flex flex-col rounded-field bg-surface p-4">
+			<span class="font-display text-2xl font-extrabold">
+				{summary.answers.correct} de {summary.answers.answered}
+			</span>
+			<span class="text-xs text-muted">{es.summary.correct}</span>
+		</p>
+	</div>
+
+	<div class="flex flex-col gap-2 rounded-card border border-line bg-surface p-4">
+		<p class="flex items-baseline justify-between gap-2">
+			<span class="font-display font-bold">{verdictText}</span>
+		</p>
+		<div class="h-2 overflow-hidden rounded-chip bg-surface-2">
+			<div
+				class="h-full rounded-chip bg-progress"
+				style:width="{score !== null ? score * 100 : (answered / Math.max(needed, 1)) * 100}%"
+			></div>
+		</div>
+		<p class="text-xs text-muted">
+			{#if score === null}
+				Llevás {answered} de {needed} respuestas.
+			{:else}
+				Cuando dijiste «{es.confidence.labels[3]}», acertaste {summary.calibration.buckets[2]?.correct ?? 0}
+				de {summary.calibration.buckets[2]?.answers ?? 0}.
 			{/if}
-		</Card>
-	{/if}
+		</p>
+	</div>
 
-	<Card>
-		<h3 class="mb-2 font-semibold">{es.summary.changes}</h3>
-		{#if summary.changes.length === 0}
-			<p class="text-muted">{es.summary.noChanges}</p>
-		{:else}
-			<ul class="flex flex-col gap-1">
-				{#each summary.changes as change (change.objectiveId)}
-					<li>
-						{change.statement}
-						<span class="text-muted">
-							{es.mastery[change.before]} → <strong class="text-success">{es.mastery[change.after]}</strong>
-						</span>
-					</li>
-				{/each}
-			</ul>
-		{/if}
-	</Card>
-
-	{#if bets.length > 0}
-		<Card>
-			<h3 class="mb-2 font-semibold">{es.summary.calibration}</h3>
-			<ul class="flex flex-col gap-1">
-				{#each bets as bet (bet.confidence)}
-					<li>
-						{es.confidence.labels[bet.confidence]}: {bet.correct} de {bet.answers} correctas
-					</li>
-				{/each}
-			</ul>
-			<p class="mt-2 text-sm text-muted">
-				{#if summary.calibration.status === 'ok'}
-					Calibración acumulada: {Math.round(summary.calibration.score * 100)} %
-				{:else}
-					La calibración aparece con 20 respuestas: faltan {summary.calibration.missing}.
-				{/if}
-			</p>
-		</Card>
-	{/if}
-
-	<p>
+	<p class="flex items-center gap-2 text-sm text-text-soft">
+		<CalendarClock size={18} class="text-muted" aria-hidden="true" />
+		{es.summary.next}:
 		{#if summary.nextReviewInDays === null}
-			No hay repasos agendados.
+			cuando quieras.
 		{:else if summary.nextReviewInDays === 0}
-			Tu próximo repaso es hoy.
+			hoy.
+		{:else if summary.nextReviewInDays === 1}
+			mañana.
 		{:else}
-			Días hasta tu próximo repaso: {summary.nextReviewInDays}
+			en {summary.nextReviewInDays} días.
 		{/if}
 	</p>
 
-	<div class="flex flex-wrap gap-2">
-		<Button onclick={onAgain}>{es.summary.again}</Button>
-		{#if mapHref}
-			<a
-				class="inline-flex min-h-11 items-center rounded-card px-4 py-2 font-medium text-accent hover:bg-accent-soft"
-				href={mapHref}>{es.summary.map}</a
-			>
-		{/if}
-	</div>
+	<Button href={exitHref}>{es.summary.map}</Button>
 </section>

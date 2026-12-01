@@ -1,113 +1,198 @@
 <script lang="ts">
-	import { type Snippet, untrack } from 'svelte';
+	import { X } from '@lucide/svelte';
+	import { onMount, type Snippet, untrack } from 'svelte';
+	import { fade } from 'svelte/transition';
 	import { type CheckResult, ExerciseView, FeedbackPanel } from '#lib/modules/practice';
 	import { es } from '#lib/shared/i18n/es';
 	import Button from '#lib/shared/ui/Button.svelte';
 	import Card from '#lib/shared/ui/Card.svelte';
-	import DurationPicker from './DurationPicker.svelte';
+	import Lupi from '#lib/shared/ui/Lupi.svelte';
+	import type { SessionSummary as Summary } from '../application/finish-session.use-case';
 	import ExplanationStep from './ExplanationStep.svelte';
 	import SessionSummary from './SessionSummary.svelte';
 	import { type ShownStep, type StudyApi, StudyFlow } from './session-state.svelte';
 
 	interface Props {
 		api: StudyApi;
-		mapHref: (territoryId: string) => string;
+		/** Adónde vuelve al terminar o al salir: el mapa. */
+		exitHref: string;
+		onExit: () => void;
 		/**
-		 * Lo que acompaña a una explicación o a un ejercicio, por ejemplo «Seguir con tu IA». Lo
+		 * Lo que acompaña a una explicación o a una respuesta, por ejemplo «Preguntar a tu IA». Lo
 		 * provee la ruta: study no conoce a assist (modules.md).
 		 */
 		stepAside?: Snippet<[ShownStep, CheckResult | undefined]>;
+		/** Arriba del resumen final: el mapa con lo ganado y la racha, que son de motivation. */
+		summaryTop?: Snippet<[Summary]>;
 	}
 
-	let { api, mapHref, stepAside }: Props = $props();
+	let { api, exitHref, onExit, stepAside, summaryTop }: Props = $props();
 
-	// La sesión vive mientras viva el componente: se arma una vez con la API recibida.
+	// La sesión vive mientras viva el componente: se arma una vez con la API recibida y arranca
+	// sola, sin nada para configurar (ux.md, principio 3).
 	const flow = new StudyFlow(untrack(() => api));
+	onMount(() => {
+		flow.start();
+	});
 
 	const view = $derived(flow.view);
 	const planned = $derived(flow.planned);
 	const progress = $derived(flow.progress);
+	const stages = $derived(flow.stages);
 	// Ítems marcados en la última autoevaluación, para decir cuántos faltaron.
 	const lastChecked = $derived.by(() => {
 		const last = flow.active?.state.outcomes.at(-1);
 		return last?.kind === 'self-checked' ? last.checkedItems : 0;
 	});
+
+	let confirmingQuit = $state(false);
+
+	async function quit() {
+		confirmingQuit = false;
+		await flow.quit();
+		onExit();
+	}
 </script>
 
-<div class="flex flex-col gap-6">
-	{#if view.name === 'choose'}
-		<DurationPicker onStart={(minutes) => flow.start(minutes)} />
-	{:else if view.name === 'loading'}
-		<p class="text-muted" aria-live="polite">{es.session.planning}</p>
+<div class="mx-auto flex w-full max-w-[560px] flex-col gap-5">
+	{#if view.name === 'loading'}
+		<p class="py-10 text-center text-muted" aria-live="polite">{es.session.planning}</p>
 	{:else if view.name === 'empty'}
 		<Card>
 			<p>{view.planned ? es.session.emptyPlan : es.app.noTerritory}</p>
 		</Card>
+		<a class="text-center font-semibold text-primary" href={exitHref}>{es.summary.map}</a>
 	{:else if view.name === 'error'}
-		<Card tone="danger"><p>{es.app.contentUnavailable}</p></Card>
+		<Card tone="mirage"><p>{es.app.contentUnavailable}</p></Card>
 	{:else if view.name === 'step'}
 		{@const step = view.prepared.step}
-		<header class="flex flex-col gap-1">
-			<div class="flex items-center justify-between text-sm text-muted">
-				<span>Paso {progress.current} de {progress.total}</span>
-				<Button variant="ghost" onclick={() => flow.quit()}>{es.session.quit}</Button>
+		{@const current = stages.indexOf(step.phase)}
+		<header class="flex flex-col gap-3">
+			<div class="grid grid-cols-[44px_1fr_44px] items-center">
+				<button
+					type="button"
+					class="grid size-11 place-items-center rounded-full border border-line bg-surface"
+					aria-label={es.session.quit}
+					onclick={() => (confirmingQuit = true)}
+				>
+					<X size={20} />
+				</button>
+				{#if view.prepared.kind === 'exercise'}
+					<p class="text-center text-sm font-semibold text-muted">
+						Pregunta {progress.current} de {progress.total}
+					</p>
+				{/if}
 			</div>
-			<progress class="h-2 w-full accent-accent" max={progress.total} value={progress.current - 1}
-			></progress>
-			<p class="font-semibold text-accent" data-phase={step.phase}>{es.session.phase[step.phase]}</p>
-			{#if step.phase === 'probe'}
-				<p class="text-sm text-muted">{es.session.probeNote}</p>
-			{/if}
-			{#if planned?.reinforcement && planned.target && step.phase === 'learn'}
-				<p class="text-sm text-warn">Venís fallando un objetivo seguido. Antes, reforzamos su base: {planned.target.statement}</p>
-			{/if}
+			<ol class="grid gap-1.5" style:grid-template-columns="repeat({stages.length}, 1fr)">
+				{#each stages as stage, i (stage)}
+					<li
+						class="flex flex-col gap-1 text-xs font-semibold {i === current
+							? 'text-text'
+							: 'text-muted'}"
+						aria-current={i === current ? 'step' : undefined}
+						data-phase={stage}
+					>
+						<span class="h-1.5 rounded-chip {i <= current ? 'bg-primary' : 'bg-surface-2'}"></span>
+						{es.session.stage[stage]}
+					</li>
+				{/each}
+			</ol>
 		</header>
 
-		{#key view.shownAt}
-			{#if view.prepared.kind === 'explanation'}
-				{@const explanation = view.prepared}
-				<ExplanationStep details={explanation.details} busy={view.saving} onDone={() => flow.read()} />
-				{@render stepAside?.(explanation, undefined)}
-			{:else}
-				{@const prepared = view.prepared}
-				<ExerciseView
-					item={prepared.item}
-					locked={view.result !== null}
-					onAnswer={(input) => flow.answer(input)}
-					onSelfCheck={(checked) => flow.selfCheck(checked)}
-				>
-					{#snippet aside()}
-						{@render stepAside?.(prepared, view.name === 'step' ? view.result?.check : undefined)}
-					{/snippet}
-				</ExerciseView>
+		{#if confirmingQuit}
+			<div
+				class="fixed inset-0 z-20 grid place-items-center bg-bg/80 p-4"
+				role="alertdialog"
+				aria-modal="true"
+				aria-labelledby="quit-title"
+			>
+				<div class="flex w-full max-w-sm flex-col gap-4 rounded-card border border-line bg-surface p-5">
+					<p id="quit-title" class="font-display text-lg font-bold">{es.session.quitConfirm}</p>
+					<Button onclick={() => (confirmingQuit = false)}>{es.session.quitNo}</Button>
+					<Button variant="secondary" onclick={quit}>{es.session.quitYes}</Button>
+				</div>
+			</div>
+		{/if}
 
-				{#if view.result}
-					{#if prepared.item.exercise.type === 'explain'}
-						{@const total = prepared.item.checklist?.length ?? 0}
-						{@const checked = view.result.check?.correct ?? false}
-						<Card tone={checked ? 'success' : 'warn'}>
-							<p>
-								{#if checked}
-									{es.selfExplanation.approved}
-								{:else}
-									Puntos que te faltaron: {total - lastChecked}. La próxima vez incluilos.
+		{#key view.shownAt}
+			<div class="flex flex-col gap-5" in:fade={{ duration: 200 }}>
+				{#if view.prepared.kind === 'explanation'}
+					{@const explanation = view.prepared}
+					<ExplanationStep details={explanation.details} busy={view.saving} onDone={() => flow.read()} />
+					{@render stepAside?.(explanation, undefined)}
+				{:else}
+					{@const prepared = view.prepared}
+					{@const recovering = step.phase === 'claim' || step.phase === 'challenge'}
+					{@const explain = prepared.item.exercise.type === 'explain'}
+					{#if !view.result || explain}
+						<p
+							class="self-start rounded-chip px-3 py-1 text-xs font-bold {recovering
+								? 'bg-primary/15 text-primary'
+								: 'bg-progress-fill text-progress'}"
+						>
+							{recovering ? es.session.recovering : es.session.newZone} · {prepared.details.concept.title}
+						</p>
+						<ExerciseView
+							item={prepared.item}
+							locked={view.result !== null}
+							onAnswer={(input) => flow.answer(input)}
+							onSelfCheck={(checked) => flow.selfCheck(checked)}
+						>
+							{#snippet notice()}
+								{#if step.phase === 'probe'}
+									<div class="flex items-center gap-3 rounded-field bg-surface-2 p-3">
+										<Lupi size={44} class="shrink-0" />
+										<p class="text-sm text-text-soft">{es.session.probeLupi}</p>
+									</div>
+								{:else if planned?.reinforcement && planned.target && step.phase === 'learn'}
+									<div class="flex items-center gap-3 rounded-field bg-surface-2 p-3">
+										<Lupi size={44} class="shrink-0" />
+										<p class="text-sm text-text-soft">
+											{es.session.reinforceLupi}
+											{planned.target.statement}
+										</p>
+									</div>
 								{/if}
-							</p>
-						</Card>
-					{:else if view.result.check}
-						<FeedbackPanel item={prepared.item} check={view.result.check} mirage={view.result.mirage} />
+							{/snippet}
+						</ExerciseView>
 					{/if}
-					<Button onclick={() => flow.next()} disabled={view.saving}>
-						{progress.current >= progress.total ? es.session.finish : es.session.next}
-					</Button>
+
+					{#if view.result}
+						{#if explain}
+							{@const total = prepared.item.checklist?.length ?? 0}
+							{@const checked = view.result.check?.correct ?? false}
+							<Card tone={checked ? 'progress' : 'primary'}>
+								<p>
+									{#if checked}
+										{es.selfExplanation.approved}
+									{:else}
+										Puntos que te faltaron: {total - lastChecked}. La próxima vez incluilos.
+									{/if}
+								</p>
+							</Card>
+						{:else if view.result.check}
+							<FeedbackPanel
+								item={prepared.item}
+								check={view.result.check}
+								given={view.result.answer}
+								mirage={view.result.mirage}
+							/>
+						{/if}
+						<div class="flex flex-col gap-2">
+							{@render stepAside?.(prepared, view.result.check)}
+							<Button onclick={() => flow.next()} disabled={view.saving}>
+								{es.session.understood}
+							</Button>
+						</div>
+					{/if}
 				{/if}
-			{/if}
+			</div>
 		{/key}
 	{:else if view.name === 'summary'}
-		<SessionSummary
-			summary={view.summary}
-			mapHref={planned ? mapHref(planned.territoryId) : null}
-			onAgain={() => flow.reset()}
-		/>
+		<SessionSummary summary={view.summary} {exitHref}>
+			{#snippet top()}
+				{@render summaryTop?.(view.summary)}
+			{/snippet}
+		</SessionSummary>
 	{/if}
 </div>

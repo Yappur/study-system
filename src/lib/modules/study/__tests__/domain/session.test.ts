@@ -10,13 +10,14 @@ import {
 	completedSteps,
 	currentStep,
 	isFinished,
+	questionProgress,
 	type StudySession,
 	seenExercises,
 	startSessionState,
 	withOutcome
 } from '../../domain/session';
 import type { SessionPlan } from '../../domain/session-plan';
-import { levelChanges, tallyAnswers } from '../../domain/session-summary';
+import { calibrationVerdict, levelChanges, tallyAnswers } from '../../domain/session-summary';
 
 const oid = (id: string) => id as ObjectiveId;
 const eid = (id: string) => id as ExerciseId;
@@ -44,6 +45,15 @@ function answer(session: StudySession, correct: boolean, confidence: 1 | 2 | 3, 
 }
 
 describe('sesión en curso', () => {
+	it('cuenta solo las preguntas y descuenta las salteadas del total', () => {
+		const start = startSessionState('s1', '2026-12-01T10:00:00.000Z', plan);
+		expect(questionProgress(start)).toEqual({ done: 0, total: 2 });
+		const skipped = withOutcome(start, { kind: 'skipped', step: plan.steps[0]! });
+		const read = withOutcome(skipped, { kind: 'read', step: plan.steps[1]! });
+		expect(questionProgress(read)).toEqual({ done: 0, total: 1 });
+		expect(questionProgress(answer(read, true, 2, 'e1'))).toEqual({ done: 1, total: 1 });
+	});
+
 	it('avanza paso a paso hasta terminar sin modificar la sesión anterior', () => {
 		const start = startSessionState('s1', '2026-12-01T10:00:00.000Z', plan);
 		const first = answer(start, true, 2, 'e1');
@@ -77,12 +87,31 @@ describe('sesión en curso', () => {
 		session = answer(session, true, 1, 'e3');
 
 		const tally = tallyAnswers(session);
-		expect(tally).toMatchObject({ answered: 3, correct: 2, mirages: 1 });
+		expect(tally).toMatchObject({ answered: 3, correct: 2, mirages: 1, recovered: 0 });
 		expect(tally.byConfidence).toEqual([
 			{ confidence: 1, answers: 1, correct: 1 },
 			{ confidence: 2, answers: 0, correct: 0 },
 			{ confidence: 3, answers: 2, correct: 1 }
 		]);
+	});
+});
+
+describe('calibración en palabras', () => {
+	const bucket = (accuracy: number, expected: number) => ({ answers: 10, accuracy, expected });
+
+	it('sin datos suficientes queda pendiente', () => {
+		expect(calibrationVerdict({ status: 'insufficient-data', buckets: [] })).toBe('pending');
+	});
+
+	it('con puntaje alto, sabés lo que sabés', () => {
+		expect(calibrationVerdict({ status: 'ok', score: 0.9, buckets: [] })).toBe('calibrated');
+	});
+
+	it('si acierta menos de lo que promete, es exceso de confianza; si más, falta', () => {
+		const over = [bucket(0.5, 0.95), bucket(0.6, 0.7)];
+		expect(calibrationVerdict({ status: 'ok', score: 0.6, buckets: over })).toBe('overconfident');
+		const under = [bucket(0.9, 0.4), bucket(0.95, 0.7)];
+		expect(calibrationVerdict({ status: 'ok', score: 0.6, buckets: under })).toBe('underconfident');
 	});
 });
 

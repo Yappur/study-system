@@ -14,6 +14,8 @@ export interface AnswerTally {
 	correct: number;
 	/** Errores con confianza 3 en esta sesión. */
 	mirages: number;
+	/** Repasos vencidos respondidos bien: lo que se «recuperó» del mapa. */
+	recovered: number;
 	byConfidence: ConfidenceTally[];
 }
 
@@ -23,6 +25,7 @@ export function tallyAnswers(session: StudySession): AnswerTally {
 		answered: answers.length,
 		correct: answers.filter((a) => a.correct).length,
 		mirages: answers.filter((a) => !a.correct && a.confidence === 3).length,
+		recovered: answers.filter((a) => a.correct && a.step.phase === 'claim').length,
 		byConfidence: ([1, 2, 3] as const).map((confidence) => {
 			const inBucket = answers.filter((a) => a.confidence === confidence);
 			return {
@@ -49,4 +52,29 @@ export function levelChanges<L extends string>(
 	return objectives
 		.map((objectiveId) => ({ objectiveId, before: before(objectiveId), after: after(objectiveId) }))
 		.filter((change) => change.before !== change.after);
+}
+
+/** Desde este puntaje la calibración se lee como buena. */
+export const CALIBRATED_SCORE = 0.85;
+
+export type CalibrationVerdict = 'pending' | 'calibrated' | 'overconfident' | 'underconfident';
+
+interface CalibrationLike {
+	status: 'ok' | 'insufficient-data';
+	score?: number;
+	buckets: readonly { answers: number; accuracy: number | null; expected: number }[];
+}
+
+/**
+ * La calibración en palabras (ux.md → «Fin de la expedición»). Si no es buena, dice para qué lado
+ * se desvía: se acierta menos de lo que se promete (exceso de confianza) o más.
+ */
+export function calibrationVerdict(calibration: CalibrationLike): CalibrationVerdict {
+	if (calibration.status !== 'ok' || calibration.score === undefined) return 'pending';
+	if (calibration.score >= CALIBRATED_SCORE) return 'calibrated';
+	const drift = calibration.buckets.reduce(
+		(sum, b) => sum + (b.accuracy === null ? 0 : (b.accuracy - b.expected) * b.answers),
+		0
+	);
+	return drift < 0 ? 'overconfident' : 'underconfident';
 }
