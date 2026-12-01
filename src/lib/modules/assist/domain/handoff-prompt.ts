@@ -4,7 +4,8 @@
 export interface HandoffContext {
 	conceptTitle: string;
 	objectiveStatement: string;
-	exercisePrompt: string;
+	/** El enunciado en curso; sin él, el pedido parte de la explicación del concepto. */
+	exercisePrompt?: string;
 	/** El error típico detectado, si el usuario ya respondió y se reconoció uno. */
 	misconception?: { description: string; correction: string };
 	/** Ya respondió y falló: el chat parte de ahí en lugar de desde cero. */
@@ -19,9 +20,9 @@ export function buildHandoffPrompt(context: HandoffContext): string {
 	const lines = [
 		`Estoy estudiando «${context.conceptTitle}». Mi objetivo es: ${context.objectiveStatement}`,
 		'',
-		'Este es el ejercicio en el que estoy:',
-		quote(context.exercisePrompt),
-		''
+		...(context.exercisePrompt
+			? ['Este es el ejercicio en el que estoy:', quote(context.exercisePrompt), '']
+			: ['Acabo de leer una explicación y quiero comprobar si la entendí.', ''])
 	];
 	if (context.misconception) {
 		lines.push(`Me equivoqué y el error parece ser este: ${context.misconception.description}`, '');

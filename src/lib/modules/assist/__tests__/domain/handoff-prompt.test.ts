@@ -26,6 +26,13 @@ describe('buildHandoffPrompt', () => {
 		expect(prompt).not.toContain('Es π/180.');
 	});
 
+	it('desde una explicación no inventa un ejercicio', () => {
+		const { exercisePrompt: _, ...withoutExercise } = base;
+		const prompt = buildHandoffPrompt(withoutExercise);
+		expect(prompt).toContain('Acabo de leer una explicación');
+		expect(prompt).not.toContain('Este es el ejercicio');
+	});
+
 	it('si falló sin error reconocido, lo dice sin inventar un diagnóstico', () => {
 		expect(buildHandoffPrompt({ ...base, answeredWrong: true })).toContain('me equivoqué');
 	});
