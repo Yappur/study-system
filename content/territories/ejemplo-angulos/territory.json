@@ -1,0 +1,259 @@
+{
+	"id": "ejemplo-angulos",
+	"title": "Ejemplo: grados y radianes",
+	"summary": "Territorio chico de ejemplo: medir ángulos en grados y pasarlos a radianes.",
+	"version": 1,
+	"status": "draft",
+	"concepts": [
+		{
+			"id": "angulos-en-grados",
+			"title": "Ángulos en grados",
+			"summary": "El grado divide una vuelta completa en 360 partes iguales.",
+			"whyItMatters": "Es la unidad de ángulo de la vida cotidiana: giros, pendientes, mapas y herramientas de dibujo.",
+			"explanations": {
+				"intuition": "Un ángulo mide cuánto gira una línea alrededor de un punto. Si dividís una vuelta entera en 360 partes iguales, cada parte es un grado. Algunos ángulos aparecen tanto que tienen nombre: el recto es un cuarto de vuelta y el llano, media vuelta.",
+				"analogy": "Es como las agujas de un reloj: la vuelta completa es la hora entera y cada grado es una porción fija de ese recorrido. La analogía falla en que el reloj divide la vuelta en 60 minutos, no en 360.",
+				"example": "Una puerta abierta hasta formar una esquina con la pared giró 90°: un ángulo recto. Si la abrís hasta quedar pegada a la pared del otro lado, giró 180°: un ángulo llano.",
+				"formal": "Un grado ($1^\\circ$) es $\\frac{1}{360}$ de una vuelta completa. Ángulo recto: $90^\\circ$. Ángulo llano: $180^\\circ$. Vuelta completa: $360^\\circ$.",
+				"limits": "El número 360 es una convención histórica, no sale de ninguna propiedad del círculo. Por eso en matemática avanzada y en física se prefiere el radián."
+			}
+		},
+		{
+			"id": "radianes",
+			"title": "Radianes",
+			"summary": "El radián mide un ángulo comparando el arco que abarca con el radio.",
+			"whyItMatters": "Es la unidad que usan el cálculo, la física y casi todas las funciones trigonométricas de los lenguajes de programación.",
+			"explanations": {
+				"intuition": "En lugar de dividir la vuelta en partes arbitrarias, el radián mira el círculo: un ángulo mide un radián cuando el arco que abarca es tan largo como el radio. Una vuelta completa tiene 2π radianes, porque la circunferencia mide 2π radios.",
+				"analogy": "Es como medir un recorrido curvo con la misma cuerda que va del centro al borde: cuántas «cuerdas» entran en el arco. La analogía falla en que el ángulo no depende de la cuerda elegida: con un círculo más grande la cuerda y el arco crecen juntos.",
+				"example": "Si una rueda de 30 cm de radio avanza girando hasta que el punto de contacto recorre 30 cm de borde, giró exactamente 1 radián, unos 57,3°.",
+				"formal": "$\\theta = \\frac{s}{r}$, donde $s$ es la longitud del arco y $r$ el radio. Como $360^\\circ = 2\\pi$ rad, vale $180^\\circ = \\pi$ rad y para convertir: $\\theta_{\\text{rad}} = \\theta_{\\text{grados}} \\cdot \\frac{\\pi}{180}$.",
+				"limits": "La relación $\\theta = s / r$ solo vale si el ángulo está en radianes; con grados hay que convertir antes. Además, π es irracional: en decimales cualquier conversión es aproximada."
+			}
+		}
+	],
+	"objectives": [
+		{
+			"id": "identificar-angulos-notables",
+			"conceptId": "angulos-en-grados",
+			"statement": "Identifica cuántos grados miden el ángulo recto, el llano y la vuelta completa.",
+			"level": "remember"
+		},
+		{
+			"id": "explicar-radian",
+			"conceptId": "radianes",
+			"statement": "Explica qué es un radián.",
+			"level": "understand",
+			"explainChecklist": [
+				"Dice que compara la longitud del arco con la del radio.",
+				"Aclara que un radián es el ángulo cuyo arco mide lo mismo que el radio.",
+				"Menciona que no depende del tamaño del círculo."
+			]
+		},
+		{
+			"id": "convertir-grados-a-radianes",
+			"conceptId": "radianes",
+			"statement": "Convierte un ángulo de grados a radianes.",
+			"level": "apply"
+		}
+	],
+	"prerequisites": [
+		{
+			"from": "identificar-angulos-notables",
+			"to": "convertir-grados-a-radianes",
+			"strength": "required",
+			"reason": "La conversión parte de que 180° es media vuelta."
+		},
+		{
+			"from": "identificar-angulos-notables",
+			"to": "explicar-radian",
+			"strength": "recommended",
+			"reason": "Ayuda comparar el radián con la vuelta de 360° ya conocida."
+		}
+	],
+	"relations": [{ "from": "radianes", "to": "angulos-en-grados", "type": "related_to" }],
+	"misconceptions": [
+		{
+			"id": "llano-como-recto",
+			"objectiveId": "identificar-angulos-notables",
+			"description": "Cree que el ángulo llano mide 90°, como el recto.",
+			"correction": "El recto es un cuarto de vuelta (90°). El llano es media vuelta y forma una línea recta: 180°."
+		},
+		{
+			"id": "llano-como-vuelta",
+			"objectiveId": "identificar-angulos-notables",
+			"description": "Le asigna al ángulo llano los 360° de la vuelta completa.",
+			"correction": "360° es la vuelta entera. El llano es la mitad: 180°."
+		},
+		{
+			"id": "radian-como-division-de-vuelta",
+			"objectiveId": "explicar-radian",
+			"description": "Piensa el radián como otra división de la vuelta en partes iguales, igual que el grado.",
+			"correction": "El radián no sale de dividir la vuelta: es el ángulo cuyo arco mide lo mismo que el radio. Por eso una vuelta tiene 2π radianes y no un número redondo."
+		},
+		{
+			"id": "radian-depende-del-radio",
+			"objectiveId": "explicar-radian",
+			"description": "Cree que un radián mide distinto según el tamaño del círculo.",
+			"correction": "Si el círculo crece, el arco y el radio crecen en la misma proporción: el ángulo de un radián es siempre el mismo."
+		},
+		{
+			"id": "invierte-factor-de-conversion",
+			"objectiveId": "convertir-grados-a-radianes",
+			"description": "Multiplica por 180/π en lugar de π/180.",
+			"correction": "Pasar a radianes da un número menor que los grados (180° son solo π ≈ 3,14 rad), así que se multiplica por π/180."
+		},
+		{
+			"id": "usa-dos-pi-como-factor",
+			"objectiveId": "convertir-grados-a-radianes",
+			"description": "Multiplica los grados por 2π porque recuerda que una vuelta son 2π radianes.",
+			"correction": "2π rad equivale a 360°, no a 1°. El factor es lo que vale un grado en radianes: π/180."
+		}
+	],
+	"exercises": [
+		{
+			"id": "medida-angulo-llano",
+			"objectiveId": "identificar-angulos-notables",
+			"type": "single_choice",
+			"contexts": ["pretest", "practice", "review"],
+			"prompt": "¿Cuántos grados mide un ángulo llano?",
+			"options": [
+				{ "id": "noventa", "text": "90°", "misconceptionId": "llano-como-recto" },
+				{ "id": "ciento-ochenta", "text": "180°" },
+				{ "id": "trescientos-sesenta", "text": "360°", "misconceptionId": "llano-como-vuelta" }
+			],
+			"correctOptionId": "ciento-ochenta",
+			"hints": ["Un ángulo llano forma una línea recta.", "Es la mitad de una vuelta completa."]
+		},
+		{
+			"id": "grados-vuelta-completa",
+			"objectiveId": "identificar-angulos-notables",
+			"type": "short_text",
+			"contexts": ["practice", "challenge"],
+			"prompt": "¿Cuántos grados mide una vuelta completa? Escribí solo el número.",
+			"acceptedAnswers": ["360"],
+			"normalize": { "case": true, "accents": true, "spaces": true },
+			"hints": [
+				"Pensá cuántos ángulos rectos entran en una vuelta.",
+				"Una vuelta son 4 ángulos rectos de 90°."
+			]
+		},
+		{
+			"id": "que-es-un-radian",
+			"objectiveId": "explicar-radian",
+			"type": "single_choice",
+			"contexts": ["pretest", "practice"],
+			"prompt": "Un ángulo mide 1 radián cuando…",
+			"options": [
+				{ "id": "arco-igual-radio", "text": "el arco que abarca es tan largo como el radio" },
+				{
+					"id": "fraccion-de-vuelta",
+					"text": "es una de las partes iguales en que se divide la vuelta",
+					"misconceptionId": "radian-como-division-de-vuelta"
+				},
+				{
+					"id": "depende-del-circulo",
+					"text": "su tamaño cambia según qué tan grande sea el círculo",
+					"misconceptionId": "radian-depende-del-radio"
+				}
+			],
+			"correctOptionId": "arco-igual-radio",
+			"hints": ["Pensá qué dos longitudes del círculo compara un radián."]
+		},
+		{
+			"id": "explicar-radian-libre",
+			"objectiveId": "explicar-radian",
+			"type": "explain",
+			"contexts": ["practice", "review"],
+			"prompt": "Explicale con tus palabras a alguien que solo conoce los grados qué es un radián.",
+			"hints": [
+				"Empezá por qué dos longitudes compara.",
+				"Contá qué pasa con el ángulo si el círculo es más grande."
+			]
+		},
+		{
+			"id": "convertir-angulo-notable",
+			"objectiveId": "convertir-grados-a-radianes",
+			"type": "numeric",
+			"contexts": ["pretest", "practice", "review"],
+			"prompt": "Convertí {g}° a radianes.",
+			"params": { "g": { "values": [30, 45, 60, 90, 120, 135, 150, 270] } },
+			"answer": "g * pi / 180",
+			"tolerance": 0.01,
+			"unit": "rad",
+			"variants": 6,
+			"hints": [
+				"¿Cuántos radianes equivalen a media vuelta?",
+				"Media vuelta son 180° y también π rad: multiplicá los grados por π/180.",
+				"rad = {g} × π / 180"
+			],
+			"commonWrongAnswers": [
+				{ "answer": "g * 180 / pi", "misconceptionId": "invierte-factor-de-conversion" },
+				{ "answer": "g * 2 * pi", "misconceptionId": "usa-dos-pi-como-factor" }
+			]
+		},
+		{
+			"id": "giro-de-rueda",
+			"objectiveId": "convertir-grados-a-radianes",
+			"type": "numeric",
+			"contexts": ["practice", "review", "challenge"],
+			"prompt": "Una rueda gira {g}° hasta frenar. ¿Cuántos radianes giró?",
+			"params": { "g": { "min": 10, "max": 350, "step": 10 } },
+			"answer": "g * pi / 180",
+			"tolerance": 0.01,
+			"unit": "rad",
+			"variants": 8,
+			"hints": [
+				"Es una conversión de grados a radianes como cualquier otra.",
+				"Multiplicá los grados por π/180."
+			],
+			"commonWrongAnswers": [
+				{ "answer": "g * 180 / pi", "misconceptionId": "invierte-factor-de-conversion" }
+			]
+		},
+		{
+			"id": "factor-de-conversion",
+			"objectiveId": "convertir-grados-a-radianes",
+			"type": "single_choice",
+			"contexts": ["practice", "review"],
+			"prompt": "¿Por qué número multiplicás un ángulo en grados para pasarlo a radianes?",
+			"options": [
+				{ "id": "pi-sobre-180", "text": "π/180" },
+				{
+					"id": "180-sobre-pi",
+					"text": "180/π",
+					"misconceptionId": "invierte-factor-de-conversion"
+				},
+				{ "id": "dos-pi", "text": "2π", "misconceptionId": "usa-dos-pi-como-factor" }
+			],
+			"correctOptionId": "pi-sobre-180",
+			"hints": [
+				"¿Cuántos radianes hay en media vuelta?",
+				"Media vuelta son 180° y también π rad: ¿cuántos radianes vale 1°?"
+			]
+		},
+		{
+			"id": "ordenar-angulos",
+			"objectiveId": "convertir-grados-a-radianes",
+			"type": "ordering",
+			"contexts": ["practice", "challenge"],
+			"prompt": "Ordená estos ángulos de menor a mayor.",
+			"items": [
+				{ "id": "pi-medios", "text": "π/2 rad" },
+				{ "id": "cien-grados", "text": "100°" },
+				{ "id": "pi-sextos", "text": "π/6 rad" },
+				{ "id": "un-radian", "text": "1 rad" }
+			],
+			"correctOrder": ["pi-sextos", "un-radian", "pi-medios", "cien-grados"],
+			"hints": ["Pasá todos a la misma unidad antes de comparar.", "1 rad son unos 57,3°."]
+		}
+	],
+	"sources": [
+		{
+			"id": "stewart-precalculo",
+			"title": "Precálculo: matemáticas para el cálculo",
+			"author": "James Stewart, Lothar Redlin, Saleem Watson",
+			"kind": "book"
+		}
+	]
+}
