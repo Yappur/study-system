@@ -35,6 +35,13 @@ import {
 } from '#lib/modules/review';
 import { makeMemoryReviewCardStore } from '#lib/modules/review/infrastructure/memory-review-card-store';
 import { makeMemoryScheduler } from '#lib/modules/review/infrastructure/memory-scheduler';
+import {
+	makeFinishSession,
+	makePlanSession,
+	makePrepareStep,
+	makeStartSession,
+	makeSubmitStep
+} from '#lib/modules/study';
 import type { Clock } from '#lib/shared/kernel/clock';
 import { uuidV7Generator } from '#lib/shared/kernel/id-generator';
 import { seededRandomSource } from '#lib/shared/kernel/random-source';
@@ -114,6 +121,32 @@ export function createTestCore({
 	};
 	feed.subscribe(makeApplyAnswer({ cards, scheduler }));
 
+	const study = {
+		planSession: makePlanSession({
+			clock,
+			random,
+			listTerritories: knowledge.listTerritories,
+			getObjective,
+			getUnlockedObjectives: knowledge.getUnlockedObjectives,
+			getPathTo: knowledge.getPathTo,
+			readJournal,
+			getMasteryMap,
+			getPendingMirages: progress.getPendingMirages,
+			getDueObjectives: review.getDueObjectives
+		}),
+		startSession: makeStartSession({ record: progress.record, getMasteryMap, ids, clock }),
+		prepareStep: makePrepareStep({ getObjective, pickExercise: practice.pickExercise }),
+		submitStep: makeSubmitStep({ record: progress.record }),
+		finishSession: makeFinishSession({
+			record: progress.record,
+			getMasteryMap,
+			getCalibration: progress.getCalibration,
+			getForecast: review.getForecast,
+			getObjective,
+			clock
+		})
+	};
+
 	return {
 		clock: {
 			now: clock.now,
@@ -124,7 +157,8 @@ export function createTestCore({
 		knowledge,
 		practice,
 		progress,
-		review
+		review,
+		study
 	};
 }
 
