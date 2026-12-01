@@ -84,6 +84,23 @@ describe('pickExercise', () => {
 		expect(picked?.exercise.id).toBe('a');
 	});
 
+	it('filtra por tipo cuando se piden tipos concretos', () => {
+		for (let seed = 0; seed < 20; seed++) {
+			const onlyExplain = pickExercise(
+				exercises,
+				{ context: 'practice', types: ['explain'] },
+				seededRandomSource(seed)
+			);
+			expect(onlyExplain?.exercise.id).toBe('d');
+			const noExplain = pickExercise(
+				exercises,
+				{ context: 'practice', types: ['single_choice', 'ordering'] },
+				seededRandomSource(seed)
+			);
+			expect(['a', 'b']).toContain(noExplain?.exercise.id);
+		}
+	});
+
 	it('devuelve null si no hay ejercicios para el contexto', () => {
 		expect(pickExercise(exercises, { context: 'challenge' }, random())).toBeNull();
 	});
