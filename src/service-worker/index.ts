@@ -13,9 +13,8 @@ const CACHE = `atlas-${version}`;
 const toPathname = (path: string) => new URL(path, self.registration.scope).pathname;
 const HOME = toPathname('');
 
-// Todo lo que la app necesita para arrancar sin red, incluido el contenido publicado
-// (static/content), que forma parte de `assets`. La página de inicio se agrega a mano porque
-// hoy se renderiza en el servidor y no aparece en `prerendered`.
+// Todo lo que la app necesita para arrancar sin red: el código, el contenido publicado
+// (static/content, que forma parte de `assets`) y los cascarones prerenderizados de cada página.
 const PRECACHE = [
 	...new Set([
 		HOME,
@@ -64,6 +63,12 @@ async function respond(request: Request, url: URL): Promise<Response> {
 	} catch (error) {
 		const cached = await cache.match(request);
 		if (cached) return cached;
+		// Las páginas no se renderizan en el servidor: todas arrancan del mismo cascarón y el
+		// router del cliente decide qué mostrar según la URL (por ejemplo, /map/<territorio>).
+		if (request.mode === 'navigate') {
+			const shell = await cache.match(HOME);
+			if (shell) return shell;
+		}
 		throw error;
 	}
 }

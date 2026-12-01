@@ -12,7 +12,10 @@ export default defineConfig({
 				runes: ({ filename }) =>
 					filename.split(/[/\\]/).includes('node_modules') ? undefined : true
 			},
-			adapter: adapter()
+			adapter: adapter(),
+			// Rutas de assets absolutas: sin red, el service worker responde cualquier página con
+			// el mismo cascarón, aunque la URL esté en una subcarpeta.
+			paths: { relative: false }
 		})
 	],
 	test: {

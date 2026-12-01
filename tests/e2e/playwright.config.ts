@@ -8,7 +8,9 @@ export default defineConfig({
 	use: { baseURL: 'http://localhost:4173' },
 	projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }],
 	webServer: {
-		command: 'pnpm content:build && pnpm build && pnpm preview --port 4173 --strictPort',
+		// `--mode e2e` muestra también los territorios en borrador (composition/browser.ts).
+		command:
+			'pnpm content:build && pnpm exec vite build --mode e2e && pnpm preview --port 4173 --strictPort',
 		cwd: '../..',
 		port: 4173,
 		reuseExistingServer: !process.env.CI

@@ -9,6 +9,7 @@ import {
 	type TerritoryStatus
 } from '#lib/modules/knowledge';
 import { makeStaticContentSource } from '#lib/modules/knowledge/infrastructure/static-content-source';
+import { makeGetStreak, makeGetTerritoryView } from '#lib/modules/motivation';
 import { checkAnswer, getNextHint, makePickExercise } from '#lib/modules/practice';
 import { makeKnowledgeExerciseSource } from '#lib/modules/practice/infrastructure/knowledge-exercise-source';
 import {
@@ -56,6 +57,12 @@ import { dev } from '$app/env';
  */
 const VISIBLE_STATUSES: readonly TerritoryStatus[] =
 	dev || import.meta.env.MODE === 'e2e' ? ['draft', 'reviewed', 'published'] : ['published'];
+
+/** Día de calendario en la zona horaria del dispositivo: la racha se vive en días locales. */
+export function localDay(at: Date): string {
+	const pad = (n: number) => String(n).padStart(2, '0');
+	return `${at.getFullYear()}-${pad(at.getMonth() + 1)}-${pad(at.getDate())}`;
+}
 
 async function createApp() {
 	const clock = systemClock;
@@ -143,7 +150,19 @@ async function createApp() {
 		})
 	};
 
-	return { clock, knowledge, practice, progress, review, study };
+	const motivation = {
+		getTerritoryView: makeGetTerritoryView({
+			clock,
+			getTerritory: knowledge.getTerritory,
+			getUnlockedObjectives: knowledge.getUnlockedObjectives,
+			getMasteryMap,
+			getFadingObjectives: review.getFadingObjectives,
+			readJournal
+		}),
+		getStreak: makeGetStreak({ clock, readJournal, localDay })
+	};
+
+	return { clock, knowledge, practice, progress, review, study, motivation };
 }
 
 export type BrowserApp = Awaited<ReturnType<typeof createApp>>;
