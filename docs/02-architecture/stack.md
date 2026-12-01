@@ -69,6 +69,7 @@ Antes de instalar una librería de UI, verificá que tenga soporte para **Svelte
 | Formato                         | JSON por territorio, validado con Valibot.   |
 | Variantes de ejercicios numéricos | Generadas en build con **mathjs** (solo dependencia de desarrollo). |
 | Creación                        | Claude Code con la skill `crear-territorio`. |
+| Ejecutar los scripts de contenido | **tsx** (solo desarrollo): corre TypeScript en Node sin compilar antes y entiende el alias `#lib`. |
 
 ## IA (opcional, sin costo)
 
@@ -84,8 +85,9 @@ Antes de instalar una librería de UI, verificá que tenga soporte para **Svelte
 | ---------------------- | --------------------------------------------------------- |
 | **Vitest**             | Tests de dominio y casos de uso.                          |
 | **Playwright**         | Tests end-to-end, incluido el modo offline.               |
-| **Biome**              | Formato y lint de TypeScript y JSON.                      |
-| **svelte-check**       | Tipos en componentes Svelte.                              |
+| **Biome**              | Formato y lint de TypeScript, JSON y el `<script>` de los `.svelte` (no Markdown ni CSS). Prohíbe `any`. |
+| **svelte-check**       | Tipos en componentes Svelte (falla también ante advertencias). El service worker se chequea aparte con `tsc` porque usa tipos de WebWorker. |
+| **@types/node**        | Tipos de Node para `scripts/` y la configuración. dependency-cruiser impide importar módulos de Node desde el dominio. |
 | **dependency-cruiser** | Regla de dependencias entre capas y módulos.              |
 | **pnpm**               | Gestor de paquetes.                                       |
 
@@ -94,4 +96,4 @@ Antes de instalar una librería de UI, verificá que tenga soporte para **Svelte
 1. Antes de agregar una dependencia de producción, comprobá que no se resuelve en menos de ~50 líneas propias y claras.
 2. Medí su impacto en el bundle. Si suma más de 10 KB gzip a la ruta de estudio, necesita un ADR.
 3. Registrala en este documento con su motivo.
-4. Las dependencias que tocan el dominio están prohibidas: el dominio es TypeScript puro.
+4. Las dependencias que tocan el dominio están prohibidas: el dominio es TypeScript puro. Única excepción: **Valibot** en `modules/knowledge/domain` para el esquema del territorio (ver `architecture.md` → «Excepciones a la regla de dependencias»).

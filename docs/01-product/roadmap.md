@@ -2,18 +2,18 @@
 
 Cada fase termina con algo **usable**. No se arranca una fase sin cerrar la anterior.
 
-## Fase 0 — Fundaciones ← estado actual
+## Fase 0 — Fundaciones ✔ (terminada el 2026-12-01)
 
-- [ ] Proyecto SvelteKit con TypeScript estricto, Biome, Vitest, Playwright y dependency-cruiser.
-- [ ] Estructura de carpetas de `project-structure.md` con los 8 módulos vacíos y sus `index.ts`.
-- [ ] `shared/kernel`: `Result`, identificadores, `Clock`, `IdGenerator`.
-- [ ] Esquema del territorio (Valibot) y scripts `content:validate` y `content:build`.
-- [ ] Reglas de arquitectura en `pnpm check`.
-- [ ] Service worker básico y manifest PWA.
+- [x] Proyecto SvelteKit con TypeScript estricto, Biome, Vitest, Playwright y dependency-cruiser.
+- [x] Estructura de carpetas de `project-structure.md` con los 8 módulos vacíos y sus `index.ts`.
+- [x] `shared/kernel`: `Result`, identificadores, `Clock`, `IdGenerator`.
+- [x] Esquema del territorio (Valibot) y scripts `content:validate` y `content:build`.
+- [x] Reglas de arquitectura en `pnpm check`.
+- [x] Service worker básico y manifest PWA.
 
 **Terminado cuando:** `pnpm check` y `pnpm test` pasan, y un territorio de ejemplo valida y se publica.
 
-## Fase 1 — MVP de estudio
+## Fase 1 — MVP de estudio ← estado actual
 
 - [ ] `knowledge`: carga del territorio y consultas del grafo.
 - [ ] `practice`: cinco tipos de ejercicio, pistas y errores típicos.

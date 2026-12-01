@@ -21,7 +21,7 @@ Tres decisiones sostienen todo el diseño:
 
 ## Estado actual
 
-**Fase 0 — Fundaciones.** Ver `docs/01-product/roadmap.md`.
+**Fase 1 — MVP de estudio.** La Fase 0 (fundaciones) está terminada. Ver `docs/01-product/roadmap.md`.
 
 ## Qué leer según la tarea
 

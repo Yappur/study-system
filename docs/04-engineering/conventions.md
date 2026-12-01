@@ -113,5 +113,5 @@ Para evitar la sobreingeniería:
 ## Commits y ramas
 
 - Conventional Commits en inglés: `feat(practice): add numeric checker`.
-- El alcance del commit es el módulo (`knowledge`, `practice`, ...), `content`, `docs` o `infra`.
+- El alcance del commit es el módulo (`knowledge`, `practice`, ...), `shared` (todo lo de `src/lib/shared/`), `content`, `docs` o `infra`.
 - Una rama por rebanada vertical. PRs chicos.

@@ -22,5 +22,6 @@ docs/
 ├── 02-architecture/  arquitectura, stack, estructura de carpetas y modelo de datos
 ├── 03-content/       formato de los territorios y cómo se crean
 ├── 04-engineering/   convenciones de código y forma de trabajo
+├── 05-learning/      guías de lectura del código, una por fase
 └── adr/              registro de decisiones de arquitectura
 ```
