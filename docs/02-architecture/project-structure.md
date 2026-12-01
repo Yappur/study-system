@@ -76,7 +76,7 @@ atlas-one/
         │   ├── kernel/           # Result, Id, Clock, IdGenerator, errores base
         │   ├── ui/               # componentes de diseño genéricos (Button, Card, ProgressRing)
         │   ├── styles/           # app.css: @import de Tailwind + tokens en @theme
-        │   └── i18n/             # textos de interfaz (es.ts)
+        │   └── i18n/             # textos de interfaz que se repiten (es.ts)
         │
         └── modules/
             ├── knowledge/
@@ -151,10 +151,10 @@ El sufijo `.server.ts` hace que SvelteKit impida importar ese archivo desde el c
 | Un componente de un módulo                | `modules/<módulo>/ui/`                                    |
 | Un componente visual genérico sin lógica  | `shared/ui/`                                              |
 | Un tipo usado por todos los módulos       | `shared/kernel/` (solo si de verdad lo usan 3 o más)      |
-| Un texto de interfaz                      | `shared/i18n/es.ts`                                       |
+| Un texto de interfaz                      | En el componente; si se repite, `shared/i18n/es.ts`       |
 | Una página nueva                          | `routes/` (delgada) + componentes en el módulo            |
 | Un territorio                             | `content/territories/<id>/territory.json`                 |
-| Una decisión de arquitectura              | `docs/adr/NNNN-titulo.md`                                 |
+| Una decisión que cuesta mucho revertir    | `docs/adr/NNNN-titulo.md`                                 |
 
 ## Prohibido
 

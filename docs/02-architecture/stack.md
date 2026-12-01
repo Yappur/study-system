@@ -95,6 +95,6 @@ Antes de instalar una librería de UI, verificá que tenga soporte para **Svelte
 ## Reglas para agregar dependencias
 
 1. Antes de agregar una dependencia de producción, comprobá que no se resuelve en menos de ~50 líneas propias y claras.
-2. Medí su impacto en el bundle. Si suma más de 10 KB gzip a la ruta de estudio, necesita un ADR.
+2. Medí su impacto en el bundle. Si suma más de 10 KB gzip a la ruta de estudio y cuesta mucho revertirla, necesita un ADR; si no, alcanza con la línea de este documento.
 3. Registrala en este documento con su motivo.
 4. Las dependencias que tocan el dominio están prohibidas: el dominio es TypeScript puro. Única excepción: **Valibot** en `modules/knowledge/domain` para el esquema del territorio (ver `architecture.md` → «Excepciones a la regla de dependencias»).

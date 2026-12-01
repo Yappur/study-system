@@ -16,7 +16,7 @@
 | --------- | ------------------ |
 | **S** — Responsabilidad única | Un caso de uso por archivo. Un corrector por tipo de ejercicio. Un módulo por capacidad del producto. |
 | **O** — Abierto/cerrado | Los tipos de ejercicio se registran en un mapa `type → checker`. Agregar un tipo es agregar un archivo y una línea en el registro, sin tocar los correctores existentes. Lo mismo para los tipos de evento y sus proyecciones. |
-| **L** — Sustitución de Liskov | Cada puerto tiene un test de contrato compartido que corren tanto el adaptador real como el de memoria. |
+| **L** — Sustitución de Liskov | Los adaptadores de un puerto son intercambiables. Los tests de contrato que ya existen se mantienen; para adaptadores nuevos no se exigen. |
 | **I** — Segregación de interfaces | Puertos chicos y específicos: `JournalWriter` y `JournalReader` en lugar de un `JournalRepository` gigante. |
 | **D** — Inversión de dependencias | Los casos de uso reciben puertos por parámetro. Solo la raíz de composición conoce las implementaciones. |
 
@@ -75,7 +75,7 @@ Patrón: una función fábrica `makeX(deps)` que devuelve la función del caso d
 | `window`, `localStorage` o Dexie en el nivel superior del script | dentro de `onMount`, `$effect` o `if (browser)` |
 | estado global en un módulo de servidor                   | estado por request en `event.locals`                |
 
-Herramientas: `svelte-check` (en `pnpm check`) y el MCP oficial de Svelte con `svelte-autofixer`.
+Herramientas: `svelte-check` (en `pnpm check`) y el MCP oficial de Svelte con `svelte-autofixer`, una sola vez al final de cada bloque (no por componente).
 
 ### Tailwind
 
@@ -93,19 +93,34 @@ Para evitar la sobreingeniería:
 
 - **No** crees un puerto para algo que no tiene efectos (cálculos puros van directo al dominio).
 - **No** crees una interfaz con una sola implementación, salvo que sea un puerto hacia infraestructura (IndexedDB, red, IA, reloj, azar).
-- **No** agregues un patrón (factory abstracta, mediator, bus de eventos genérico, CQRS) sin un problema concreto que lo exija y un ADR.
+- **No** agregues un patrón (factory abstracta, mediator, bus de eventos genérico, CQRS) sin un problema concreto que lo exija.
+- **No** construyas un sistema de internacionalización. `shared/i18n/es.ts` es un objeto plano de textos (sin funciones, plurales ni detección de idioma) para los que se repiten; un texto corto de un solo uso va directo en su componente.
 - **No** generalices al segundo caso. Generalizá al tercero.
 - **No** agregues configuración «por si acaso». Las constantes con nombre en el dominio alcanzan.
 - **No** crees un módulo nuevo sin actualizar `docs/01-product/modules.md`.
 
 ## Tests
 
-| Nivel              | Qué se testea                                   | Herramienta        | Cobertura esperada |
-| ------------------ | ----------------------------------------------- | ------------------ | ------------------ |
-| Dominio            | Reglas puras: dominio, correctores, planificador, mapeo FSRS. | Vitest | Alta (es el corazón). |
-| Casos de uso       | Orquestación con adaptadores en memoria.        | Vitest             | Todos los casos de uso. |
-| Contrato de puertos | Que cada adaptador cumpla su puerto.           | Vitest             | Todo adaptador.    |
-| End-to-end         | Flujos críticos: sesión completa, offline, mapa. | Playwright        | Pocos y estables.  |
+Lo justo y necesario para que funcione y no se rompa.
+
+**Obligatorios**
+
+- Reglas del dominio que deciden el aprendizaje: escalera de dominio, calibración, mapeo a FSRS, correctores de ejercicios y planificador de sesión.
+- Reglas de validación de contenido.
+- End-to-end solo de los flujos críticos: sesión completa y funcionamiento offline (Playwright).
+
+**Opcionales**
+
+- Casos de uso simples que solo pasan datos de un lado a otro.
+
+**No se exigen**
+
+- Tests de contrato para adaptadores nuevos (los existentes se quedan).
+- Tests de componentes.
+- Tests de cada capa.
+- Escribir el test antes que el código.
+
+Reglas para los que se escriben:
 
 - Los tests de dominio no usan mocks: si necesitás un mock en el dominio, el dominio tiene una dependencia que no debería tener.
 - Nombres de test en español, describiendo comportamiento: `it('marca espejismo cuando falla con confianza 3')`.
@@ -114,4 +129,5 @@ Para evitar la sobreingeniería:
 
 - Conventional Commits en inglés: `feat(practice): add numeric checker`.
 - El alcance del commit es el módulo (`knowledge`, `practice`, ...), `shared` (todo lo de `src/lib/shared/`), `content`, `docs` o `infra`.
+- Un commit por funcionalidad o módulo, no por capa.
 - Una rama por rebanada vertical. PRs chicos.

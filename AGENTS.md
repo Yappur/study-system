@@ -25,9 +25,10 @@ Tres decisiones sostienen todo el diseño:
 
 ## Qué leer según la tarea
 
+Leé **solo** los documentos relacionados con la tarea, no todos.
+
 | Si vas a...                          | Leé primero                                                         |
 | ------------------------------------ | ------------------------------------------------------------------- |
-| Cualquier tarea                      | `docs/00-vision/vision.md`, `docs/02-architecture/architecture.md`  |
 | Crear, mover o nombrar archivos      | `docs/02-architecture/project-structure.md`                         |
 | Tocar lógica de aprendizaje          | `docs/00-vision/pedagogy.md`, `docs/02-architecture/data-model.md`  |
 | Trabajar dentro de un módulo         | `docs/01-product/modules.md`                                        |
@@ -36,6 +37,12 @@ Tres decisiones sostienen todo el diseño:
 | Escribir código                      | `docs/04-engineering/conventions.md`, `docs/04-engineering/workflow.md` |
 | Entender por qué algo es como es     | `docs/adr/`                                                         |
 | Saber qué entra en la primera versión | `docs/01-product/mvp-scope.md`                                     |
+
+## Principio de trabajo
+
+Ante la duda, la opción más simple que funcione. No se agrega nada que no se necesite para la funcionalidad actual.
+
+El criterio es lo justo y necesario para que funcione y no se rompa. Lo que no se negocia son las reglas de arquitectura de abajo.
 
 ## Reglas no negociables
 
@@ -64,11 +71,16 @@ pnpm db:migrate        # aplica migraciones del servidor de sincronización
 
 ## Definición de terminado
 
-- Los tests del dominio y de los casos de uso pasan, y `pnpm check` queda limpio.
+- Los tests pasan (qué se testea: `conventions.md` → «Tests») y `pnpm check` queda limpio.
 - El funcionamiento offline sigue intacto.
 - Se respeta el presupuesto de performance.
-- Si cambió una decisión, se actualizó el documento correspondiente o se agregó un ADR.
+- Si cambió una decisión, se actualizó el documento correspondiente (ADR solo si cuesta mucho revertirla).
 
 ## Forma de trabajo
 
-Resumen de `docs/04-engineering/workflow.md`: entender → planificar → tests del dominio → implementar en rebanadas verticales chicas → verificar → documentar.
+Resumen de `docs/04-engineering/workflow.md`: entender → planificar corto → implementar en rebanadas verticales chicas → verificar → documentar lo mínimo.
+
+- Un commit por funcionalidad o módulo, no por capa.
+- `svelte-autofixer` una sola vez al final de cada bloque.
+- Las guías de `docs/05-learning/` son opcionales: solo si se piden.
+- Respuestas cortas entre pasos y un resumen final de 10 líneas como máximo.

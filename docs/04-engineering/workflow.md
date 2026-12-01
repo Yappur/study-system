@@ -2,23 +2,18 @@
 
 ## Antes de escribir código
 
-1. **Leé** los documentos que indica la tabla de `AGENTS.md` para tu tarea.
+1. **Leé solo los documentos relacionados con la tarea** (tabla de `AGENTS.md`), no todos.
 2. **Ubicá** la tarea: ¿qué módulo? ¿qué capa? Si toca más de un módulo, listá cuáles y por qué.
 3. **Verificá** que no contradiga `pedagogy.md`, `architecture.md` ni los ADR. Si contradice, detenete y explicá el conflicto.
-4. **Planificá** en voz alta: archivos a crear o modificar, puertos nuevos, tests. Para cambios de más de un módulo, esperá confirmación del plan.
+4. **Planificá** en pocas líneas. Para cambios de más de un módulo, esperá confirmación del plan.
 
 ## Al implementar
 
-Trabajá en **rebanadas verticales**: una capacidad completa y pequeña (dominio → caso de uso → adaptador → UI) en lugar de una capa entera de una vez.
+Trabajá en **rebanadas verticales**: una capacidad completa y pequeña (dominio → caso de uso → adaptador → UI → composición → ruta) en lugar de una capa entera de una vez.
 
-Orden dentro de cada rebanada:
-
-1. **Dominio + tests.** Primero los tests de las reglas, después el código.
-2. **Caso de uso + test** con adaptadores en memoria.
-3. **Adaptador real + test de contrato.**
-4. **UI.**
-5. **Composición:** conectar en `src/lib/composition/`.
-6. **Ruta**, si hace falta.
+- Un commit por funcionalidad o módulo, no por capa.
+- Tests según `conventions.md` → «Tests». No hace falta escribirlos primero.
+- Respuestas cortas entre pasos.
 
 ## Al terminar
 
@@ -29,11 +24,14 @@ pnpm test    # unitarios y casos de uso
 
 Y además:
 
-- Si tocaste la UI de estudio, probá una sesión completa en modo offline.
+- Si tocaste la UI de estudio, corré el e2e de sesión offline (`pnpm test:e2e`).
+- Si escribiste componentes Svelte, pasá `svelte-autofixer` una sola vez al final del bloque.
 - Si agregaste una dependencia, actualizá `stack.md` y medí el bundle.
-- Si tomaste una decisión que alguien podría querer revertir, escribí un ADR en `docs/adr/`.
+- Si tomaste una decisión que cuesta mucho revertir, escribí un ADR en `docs/adr/`. Para el resto, una línea en el documento correspondiente.
 - Si cambiaste el comportamiento de un módulo, actualizá `modules.md`.
 - Marcá el avance en `roadmap.md`.
+- Las guías de `docs/05-learning/` son opcionales: solo si se piden.
+- Cerrá con un resumen de 10 líneas como máximo.
 
 ## Qué hacer ante la duda
 
