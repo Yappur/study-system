@@ -7,7 +7,13 @@
 	},
 	"files": {
 		"ignoreUnknown": true,
-		"includes": ["**", "!pnpm-lock.yaml", "!**/*.css", "!**/*.md"]
+		"includes": [
+			"**",
+			"!pnpm-lock.yaml",
+			"!**/*.css",
+			"!**/*.md",
+			"!docs/01-product/ux/atlas-design.html"
+		]
 	},
 	"formatter": {
 		"enabled": true,
