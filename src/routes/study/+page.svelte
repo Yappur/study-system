@@ -1,10 +1,12 @@
 <script lang="ts">
 	import { getApp } from '#lib/composition/browser';
 	import { ContinueWithAI, type HandoffContext } from '#lib/modules/assist';
+	import { HexMap } from '#lib/modules/motivation';
 	import type { CheckResult } from '#lib/modules/practice';
 	import { type ShownStep, StudySessionView } from '#lib/modules/study';
 	import { es } from '#lib/shared/i18n/es';
 	import Card from '#lib/shared/ui/Card.svelte';
+	import { goto } from '$app/navigation';
 
 	// study no conoce a assist (modules.md): la ruta traduce el paso en curso al pedido de IA.
 	function handoff(shown: ShownStep, check: CheckResult | undefined): HandoffContext {
@@ -21,20 +23,62 @@
 		}
 		return context;
 	}
+
+	type App = Awaited<ReturnType<typeof getApp>>;
+
+	/** Lo que el resumen final muestra de motivation: el mapa con las zonas ganadas y la racha. */
+	async function gains(app: App, conquered: readonly string[]) {
+		const journal = await app.progress.readJournal();
+		const goal = journal.findLast((e) => e.type === 'GoalSet');
+		const [view, streak] = await Promise.all([
+			goal?.type === 'GoalSet' ? app.motivation.getTerritoryView(goal.payload.territoryId) : null,
+			app.motivation.getStreak()
+		]);
+		if (!view?.ok) return { view: null, glow: [], streak };
+		const glow = view.value.zones
+			.filter((z) => z.state === 'conquered' && z.objectives.some((o) => conquered.includes(o)))
+			.map((z) => z.conceptId);
+		return { view: view.value, glow, streak };
+	}
 </script>
 
 <svelte:head>
-	<title>{es.home.study} · {es.app.name}</title>
+	<title>Expedición · {es.app.name}</title>
 </svelte:head>
 
 {#await getApp()}
 	<p class="text-muted">{es.app.loading}</p>
 {:then app}
-	<StudySessionView api={app.study} mapHref={(id) => `/map/${id}`}>
+	<StudySessionView api={app.study} exitHref="/" onExit={() => goto('/')}>
 		{#snippet stepAside(shown, check)}
 			<ContinueWithAI context={handoff(shown, check)} />
 		{/snippet}
+		{#snippet summaryTop(summary)}
+			{@const conquered = summary.changes
+				.filter((c) => (c.after === 'solid' || c.after === 'mastered') && c.before !== 'solid')
+				.map((c) => c.objectiveId)}
+			{#await gains(app, conquered) then gained}
+				{#if gained.view}
+					<div class="overflow-hidden rounded-card border border-line bg-bg-deep">
+						<HexMap view={gained.view} glow={gained.glow} />
+					</div>
+				{/if}
+				<div class="grid grid-cols-2 gap-2">
+					<p class="flex flex-col rounded-field bg-surface p-4">
+						<span class="font-display text-2xl font-extrabold text-primary">+{gained.glow.length}</span>
+						<span class="text-xs text-muted">{es.summary.conquered}</span>
+					</p>
+					<p class="flex flex-col rounded-field bg-surface p-4">
+						<span class="font-display text-2xl font-extrabold">
+							{gained.streak.days}
+							{gained.streak.days === 1 ? 'día' : 'días'}
+						</span>
+						<span class="text-xs text-muted">{es.summary.streak}</span>
+					</p>
+				</div>
+			{/await}
+		{/snippet}
 	</StudySessionView>
 {:catch}
-	<Card tone="danger"><p>{es.app.storageUnavailable}</p></Card>
+	<Card tone="mirage"><p>{es.app.storageUnavailable}</p></Card>
 {/await}

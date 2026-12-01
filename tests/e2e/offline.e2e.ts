@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test';
 test('la página de inicio carga', async ({ page }) => {
 	await page.goto('/');
 
-	await expect(page.getByRole('heading', { name: 'ATLAS ONE' })).toBeVisible();
+	await expect(page.getByRole('heading', { name: 'Aprendé explorando' })).toBeVisible();
 	await expect(page.locator('link[rel="manifest"]')).toHaveCount(1);
 });
 
@@ -21,7 +21,7 @@ test('la app y el contenido publicado funcionan sin red', async ({ page, context
 	await context.setOffline(true);
 
 	await page.reload();
-	await expect(page.getByRole('heading', { name: 'ATLAS ONE' })).toBeVisible();
+	await expect(page.getByRole('heading', { name: 'Aprendé explorando' })).toBeVisible();
 
 	const catalog = await page.evaluate(async () => {
 		const response = await fetch('/content/index.json');

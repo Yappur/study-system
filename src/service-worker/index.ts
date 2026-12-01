@@ -64,7 +64,7 @@ async function respond(request: Request, url: URL): Promise<Response> {
 		const cached = await cache.match(request);
 		if (cached) return cached;
 		// Las páginas no se renderizan en el servidor: todas arrancan del mismo cascarón y el
-		// router del cliente decide qué mostrar según la URL (por ejemplo, /map/<territorio>).
+		// router del cliente decide qué mostrar según la URL (por ejemplo, /study).
 		if (request.mode === 'navigate') {
 			const shell = await cache.match(HOME);
 			if (shell) return shell;

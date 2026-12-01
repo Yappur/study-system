@@ -3,30 +3,30 @@ import { expect, type Page, test } from '@playwright/test';
 /** Contesta lo que aparezca según su tipo: el test no depende de qué ejercicio toque. */
 async function completeStep(page: Page) {
 	const article = page.locator('article');
-	const next = page.getByRole('button', { name: /^(Seguir|Ver resumen)$/ });
 	const type = await article.getAttribute('data-exercise-type');
+	const button = (name: string) => page.getByRole('button', { name, exact: true });
 
 	if (type === null) {
-		await next.click();
+		await button('Seguir').click();
 		return;
 	}
 	if (type === 'explain') {
 		await article.getByRole('textbox').fill('Mi explicación con mis palabras.');
-		await next.click();
+		await button('Seguir').click();
 		for (const box of await article.getByRole('checkbox').all()) await box.check();
-		await page.getByRole('button', { name: 'Listo' }).click();
+		await button('Listo').click();
 	} else {
 		if (type === 'single_choice') await article.getByRole('radio').first().check();
 		if (type === 'numeric') await article.getByLabel('Tu respuesta').fill('1');
 		if (type === 'short_text') await article.getByLabel('Tu respuesta').fill('prueba');
 		await article.getByText('Creo que sí').click();
-		await page.getByRole('button', { name: 'Responder' }).click();
+		await button('Comprobar').click();
 		await expect(page.getByRole('status')).toBeVisible();
 	}
-	await next.click();
+	await button('Entendido').click();
 }
 
-test('una sesión completa funciona sin red y el progreso queda guardado', async ({
+test('una expedición completa funciona sin red y el progreso queda guardado', async ({
 	page,
 	context
 }) => {
@@ -42,28 +42,30 @@ test('una sesión completa funciona sin red y el progreso queda guardado', async
 
 	await context.setOffline(true);
 
-	await page.goto('/study');
-	await page.getByRole('button', { name: 'Empezar' }).click();
+	// Bienvenida: se elige el territorio y se llega al mapa.
+	await page.getByText('Ejemplo: grados y radianes').click();
+	await page.getByRole('button', { name: 'Empezar a explorar' }).click();
+	await expect(page.getByRole('heading', { level: 1 })).toHaveText('Ejemplo: grados y radianes');
 
-	const summary = page.getByRole('heading', { name: 'Sesión terminada' });
-	let answeredSteps = 0;
-	for (; answeredSteps < 30; answeredSteps++) {
-		await expect(page.locator('article').or(summary).first()).toBeVisible();
+	await page.getByRole('link', { name: 'Explorar hoy' }).click();
+
+	const summary = page.getByRole('heading', { name: '¡Expedición completada!' });
+	let steps = 0;
+	for (; steps < 30; steps++) {
+		const current = page.locator('article').or(summary).first();
+		await expect(current).toBeVisible();
 		if (await summary.isVisible()) break;
-		const counter = (await page.getByText(/^Paso \d+ de \d+$/).textContent())?.trim() ?? '';
+		// Se espera a que el paso anterior salga del DOM: su texto cambia solo cuando carga KaTeX.
+		const before = await current.elementHandle();
 		await completeStep(page);
-		await expect(page.getByText(counter, { exact: true })).toBeHidden();
+		await page.waitForFunction((element) => !element?.isConnected, before);
 	}
 	await expect(summary).toBeVisible();
-	expect(answeredSteps).toBeGreaterThan(3);
-	await expect(page.getByText('Qué cambió en tu mapa')).toBeVisible();
+	// El territorio de ejemplo tiene pocos ejercicios y las preguntas no se repiten: 3 pasos o más.
+	expect(steps).toBeGreaterThanOrEqual(3);
 
-	// Recarga sin red: la racha sale del diario guardado en el dispositivo.
-	await page.goto('/');
-	await expect(page.getByText('Días de racha: 1')).toBeVisible();
-
-	// Una página nunca visitada con red también abre.
-	await page.goto('/map/ejemplo-angulos');
-	await expect(page.getByRole('heading', { level: 1 })).toContainText('Mapa:');
-	await expect(page.locator('[data-state="progress"]').first()).toBeVisible();
+	// Sin red, el mapa y la racha salen del diario guardado en el dispositivo.
+	await page.getByRole('link', { name: 'Ver mi mapa' }).click();
+	await expect(page.getByRole('button', { name: '1 día' })).toBeVisible();
+	await expect(page.getByRole('button', { name: /En curso|Conquistada/ }).first()).toBeVisible();
 });
