@@ -17,7 +17,8 @@
 		"test:watch": "vitest",
 		"format": "biome check --write .",
 		"content:validate": "tsx scripts/content/validate.ts",
-		"content:build": "tsx scripts/content/build.ts"
+		"content:build": "tsx scripts/content/build.ts",
+		"test:e2e": "playwright test -c tests/e2e/playwright.config.ts"
 	},
 	"devDependencies": {
 		"@biomejs/biome": "2.6.9",
