@@ -1,8 +1,9 @@
 import type { Confidence, ExerciseAnswered } from './journal-event';
 
 /**
- * Tasa de aciertos que «promete» cada nivel de confianza. Con 1 («no estoy seguro») se espera
- * acertar menos de la mitad; con 3 («seguro»), casi siempre.
+ * Tasa de aciertos que «promete» cada nivel de confianza. Con 1 («Estoy adivinando») se espera
+ * acertar menos de la mitad; con 3 («Estoy seguro»), casi siempre. La UI muestra esas
+ * etiquetas, nunca el número (pedagogy.md, principio 5).
  */
 export const EXPECTED_ACCURACY: Readonly<Record<Confidence, number>> = { 1: 0.4, 2: 0.7, 3: 0.95 };
 
