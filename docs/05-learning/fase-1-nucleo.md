@@ -136,7 +136,7 @@ index.ts         lo único que otros módulos pueden importar
 - Los umbrales son constantes con nombre: `SOLID_CORRECT_ANSWERS = 2`, `MASTERY_REVIEW_DELAY_DAYS = 7`, `FADING_RETRIEVABILITY_THRESHOLD = 0.9`.
 - Si el objetivo no tiene `explainChecklist`, `mastered` no exige explicación. Si el contenido no se puede leer, se exige igual (`explanation-requirement.ts`): mejor demorar un `mastered` que regalarlo.
 - **Espejismo**: error con confianza 3. Queda pendiente hasta un acierto posterior sin pistas del mismo objetivo.
-- **Calibración**: para cada confianza, cuánto se acierta contra cuánto «promete» (1 → 40 %, 2 → 70 %, 3 → 95 %). El puntaje es 1 menos el desvío medio ponderado. Dudar y fallar está **bien** calibrado.
+- **Calibración**: para cada confianza, cuánto se acierta contra cuánto «promete» (1 → 40 %, 2 → 70 %, 3 → 95 %). El puntaje es 1 menos el desvío medio ponderado, y solo existe desde 20 respuestas: antes la proyección dice «datos insuficientes». Dudar y fallar está **bien** calibrado.
 
 **Concepto — proyección.** Una función pura `eventos → estado`. Se puede guardar como caché (`mastery`) o calcular al vuelo (calibración, espejismos): depende de cuánto cuesta y de cuán seguido se lee.
 

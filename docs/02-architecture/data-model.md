@@ -83,7 +83,7 @@ Reglas de las proyecciones de `progress` (constantes con nombre en su dominio):
 
 - `ActiveMisconception`: un error típico detectado queda activo hasta un acierto posterior sin pistas del mismo objetivo.
 - `PendingMirage` (espejismo): error con confianza 3; se corrige con un acierto posterior sin pistas del mismo objetivo.
-- `Calibration`: tasa de aciertos por nivel de confianza y un puntaje `1 − Σ (nᵢ/N)·|aciertoᵢ − esperadoᵢ|` (error de calibración esperado), con aciertos esperados 1 → 40 %, 2 → 70 %, 3 → 95 %. Mide cuánto sabés lo que sabés, no cuánto sabés.
+- `Calibration`: tasa de aciertos por nivel de confianza y un puntaje `1 − Σ (nᵢ/N)·|aciertoᵢ − esperadoᵢ|` (error de calibración esperado), con aciertos esperados 1 → 40 %, 2 → 70 %, 3 → 95 %. Con menos de 20 respuestas devuelve `insufficient-data` (sin puntaje) y cuántas faltan. Detalle en `pedagogy.md`.
 - `fading` no se guarda: lo calcula `review` combinando el nivel de `progress` con su retención FSRS y el umbral que define `progress` (`FADING_RETRIEVABILITY_THRESHOLD = 0,9`, igual a la retención objetivo de FSRS).
 
 **Mapeo de respuestas a calificación FSRS** (en el dominio de `review`). Solo alimentan la tarjeta las respuestas en contexto `practice` o `review`:

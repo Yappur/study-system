@@ -43,6 +43,18 @@ Los errores cometidos con alta confianza se corrigen mejor tras el feedback (But
 - Un error con confianza 3 es un **espejismo**: se muestra con feedback destacado y tiene prioridad en el próximo repaso.
 - La **calibración** (qué tan bien sabés lo que sabés) es una métrica visible.
 
+**Cómo se mide la calibración.** Cada nivel de confianza «promete» una tasa de aciertos:
+
+| Confianza | Significa                | Aciertos esperados |
+| --------- | ------------------------ | ------------------ |
+| 1         | «No estoy seguro»        | 40 %               |
+| 2         | «Creo que sí»            | 70 %               |
+| 3         | «Estoy seguro»           | 95 %               |
+
+El puntaje es `1 − Σ (nᵢ / N) · |aciertoᵢ − esperadoᵢ|`: para cada nivel, cuánto se aleja lo que acertaste de lo que prometía, ponderado por cuántas respuestas diste con ese nivel. 1 es calibración perfecta. Mide si sabés lo que sabés, no cuánto sabés: dudar (confianza 1) y fallar también está bien calibrado.
+
+**Mínimo de evidencia: 20 respuestas.** Con menos, una sola respuesta mueve la tasa de un nivel en decenas de puntos, y la métrica mostraría ruido como si fuera un dato. Hasta llegar a 20 respuestas (en el período que se mide) la proyección devuelve **«datos insuficientes»** junto con cuántas faltan; los conteos por nivel sí se muestran. El mínimo es la constante `MIN_CALIBRATION_ANSWERS` del dominio de `progress`.
+
 ### 6. Autoexplicación
 
 Explicar con palabras propias revela huecos de comprensión.
