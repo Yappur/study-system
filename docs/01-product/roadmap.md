@@ -15,10 +15,13 @@ Cada fase termina con algo **usable**. No se arranca una fase sin cerrar la ante
 
 ## Fase 1 — MVP de estudio ← estado actual
 
-- [ ] `knowledge`: carga del territorio y consultas del grafo.
-- [ ] `practice`: cinco tipos de ejercicio, pistas y errores típicos.
-- [ ] `progress`: diario en IndexedDB y proyecciones.
-- [ ] `review`: FSRS por objetivo.
+- [x] `knowledge`: carga del territorio y consultas del grafo (núcleo sin UI).
+- [x] `practice`: cinco tipos de ejercicio, pistas y errores típicos (núcleo sin UI).
+- [x] `progress`: diario en IndexedDB y proyecciones (núcleo sin UI).
+- [x] `review`: FSRS por objetivo (núcleo sin UI).
+
+  El núcleo de aprendizaje (bloque B) quedó terminado el 2026-12-01: dominio, casos de uso, adaptadores reales con tests de contrato y API pública de los cuatro módulos. Guía de lectura: `docs/05-learning/fase-1-nucleo.md`. Falta la UI de `practice` y la raíz de composición del navegador (bloque C).
+
 - [ ] `study`: planificador y flujo de sesión.
 - [ ] `motivation`: mapa con niebla, conquista y erosión, y racha.
 - [ ] `assist`: «Seguir con tu IA».
