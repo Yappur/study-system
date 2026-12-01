@@ -10,3 +10,5 @@ export {
 } from './application/get-territory-view.use-case';
 export type { NodeState } from './domain/node-state';
 export type { Streak } from './domain/streak';
+export { default as StreakBadge } from './ui/StreakBadge.svelte';
+export { default as TerritoryExplorer } from './ui/TerritoryExplorer.svelte';

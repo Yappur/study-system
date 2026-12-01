@@ -121,6 +121,13 @@ export const es = {
 		title: (territory: string) => `Mapa: ${territory}`,
 		viewMap: 'Mapa',
 		viewList: 'Lista',
+		state: {
+			fog: 'Niebla',
+			open: 'Disponible',
+			progress: 'En progreso',
+			conquered: 'Conquistado',
+			eroding: 'Erosionándose'
+		},
 		legend: {
 			fog: 'En la niebla: todavía bloqueado',
 			open: 'Disponible',
