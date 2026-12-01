@@ -16,6 +16,11 @@ export const MASTERY_REVIEW_DELAY_DAYS = 7;
  * Coincide con la retención objetivo de FSRS: un objetivo se desvanece cuando le toca repaso.
  */
 export const FADING_RETRIEVABILITY_THRESHOLD = 0.9;
+/**
+ * Confianza mínima para que un acierto del diagnóstico cuente como práctica. Con «Estoy
+ * adivinando» un acierto no dice nada de lo que se sabe (pedagogy.md → «Diagnóstico inicial»).
+ */
+export const DIAGNOSTIC_MIN_CONFIDENCE = 2;
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 
@@ -59,6 +64,13 @@ export function computeMastery(
 				introduced = true;
 				continue;
 			}
+			// El diagnóstico supone, no confirma: como máximo deja el objetivo en `practicing` y no
+			// cuenta para `solid` ni para `mastered`. Lo confirman los repasos posteriores.
+			if (context === 'diagnostic') {
+				if (isDiagnosticPass(event.payload)) practiced = true;
+				else introduced = true;
+				continue;
+			}
 			practiced = true;
 			const clean = correct && hintsUsed === 0;
 			if (
@@ -92,6 +104,15 @@ export function computeMastery(
 		...(solidAt ? { solidAt } : {}),
 		...(masteredAt ? { masteredAt } : {})
 	};
+}
+
+/** Un acierto del diagnóstico que cuenta como evidencia: sin pistas y sin adivinar. */
+export function isDiagnosticPass(answer: {
+	correct: boolean;
+	hintsUsed: number;
+	confidence: number;
+}): boolean {
+	return answer.correct && answer.hintsUsed === 0 && answer.confidence >= DIAGNOSTIC_MIN_CONFIDENCE;
 }
 
 export function isAtLeast(level: MasteryLevel, minimum: MasteryLevel): boolean {

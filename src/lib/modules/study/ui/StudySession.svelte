@@ -3,10 +3,11 @@
 	import { onMount, type Snippet, untrack } from 'svelte';
 	import { fade } from 'svelte/transition';
 	import { type CheckResult, ExerciseView, FeedbackPanel } from '#lib/modules/practice';
+	import Companion from '#lib/shared/companion/Companion.svelte';
+	import { getCompanion } from '#lib/shared/companion/companion-context';
 	import { es } from '#lib/shared/i18n/es';
 	import Button from '#lib/shared/ui/Button.svelte';
 	import Card from '#lib/shared/ui/Card.svelte';
-	import Lupi from '#lib/shared/ui/Lupi.svelte';
 	import type { SessionSummary as Summary } from '../application/finish-session.use-case';
 	import ExplanationStep from './ExplanationStep.svelte';
 	import SessionSummary from './SessionSummary.svelte';
@@ -27,6 +28,8 @@
 	}
 
 	let { api, exitHref, onExit, stepAside, summaryTop }: Props = $props();
+
+	const companion = getCompanion();
 
 	// La sesión vive mientras viva el componente: se arma una vez con la API recibida y arranca
 	// sola, sin nada para configurar (ux.md, principio 3).
@@ -141,14 +144,14 @@
 							{#snippet notice()}
 								{#if step.phase === 'probe'}
 									<div class="flex items-center gap-3 rounded-field bg-surface-2 p-3">
-										<Lupi size={44} class="shrink-0" />
-										<p class="text-sm text-text-soft">{es.session.probeLupi}</p>
+										<Companion size={44} class="shrink-0" />
+										<p class="text-sm text-text-soft">{companion.current.lines.probe}</p>
 									</div>
 								{:else if planned?.reinforcement && planned.target && step.phase === 'learn'}
 									<div class="flex items-center gap-3 rounded-field bg-surface-2 p-3">
-										<Lupi size={44} class="shrink-0" />
+										<Companion size={44} class="shrink-0" />
 										<p class="text-sm text-text-soft">
-											{es.session.reinforceLupi}
+											{companion.current.lines.reinforce}
 											{planned.target.statement}
 										</p>
 									</div>

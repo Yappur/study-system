@@ -1,9 +1,9 @@
 <script lang="ts">
 	import { getApp } from '#lib/composition/browser';
 	import { ContinueWithAI, type HandoffContext } from '#lib/modules/assist';
-	import { HexMap } from '#lib/modules/motivation';
 	import type { CheckResult } from '#lib/modules/practice';
 	import { type ShownStep, StudySessionView } from '#lib/modules/study';
+	import { getCompanion } from '#lib/shared/companion/companion-context';
 	import { es } from '#lib/shared/i18n/es';
 	import Card from '#lib/shared/ui/Card.svelte';
 	import { goto } from '$app/navigation';
@@ -24,21 +24,28 @@
 		return context;
 	}
 
+	const companion = getCompanion();
+
 	type App = Awaited<ReturnType<typeof getApp>>;
 
-	/** Lo que el resumen final muestra de motivation: el mapa con las zonas ganadas y la racha. */
+	/**
+	 * Lo que el resumen final muestra de motivation: el mapa con las zonas ganadas, la racha y el
+	 * compañero. Sus componentes se piden recién al terminar: no suman al JS inicial de la ruta.
+	 */
 	async function gains(app: App, conquered: readonly string[]) {
+		const ui = import('#lib/modules/motivation');
 		const journal = await app.progress.readJournal();
 		const goal = journal.findLast((e) => e.type === 'GoalSet');
 		const [view, streak] = await Promise.all([
 			goal?.type === 'GoalSet' ? app.motivation.getTerritoryView(goal.payload.territoryId) : null,
 			app.motivation.getStreak()
 		]);
-		if (!view?.ok) return { view: null, glow: [], streak };
+		const { CompanionView, HexMap } = await ui;
+		if (!view?.ok) return { view: null, glow: [], streak, CompanionView, HexMap };
 		const glow = view.value.zones
 			.filter((z) => z.state === 'conquered' && z.objectives.some((o) => conquered.includes(o)))
 			.map((z) => z.conceptId);
-		return { view: view.value, glow, streak };
+		return { view: view.value, glow, streak, CompanionView, HexMap };
 	}
 </script>
 
@@ -58,9 +65,11 @@
 				.filter((c) => (c.after === 'solid' || c.after === 'mastered') && c.before !== 'solid')
 				.map((c) => c.objectiveId)}
 			{#await gains(app, conquered) then gained}
+				<!-- El 3D se pide recién acá, con import() dentro de CompanionView (ADR 0006). -->
+				<gained.CompanionView id={companion.current.id} class="mx-auto w-48" />
 				{#if gained.view}
 					<div class="overflow-hidden rounded-card border border-line bg-bg-deep">
-						<HexMap view={gained.view} glow={gained.glow} />
+						<gained.HexMap view={gained.view} glow={gained.glow} />
 					</div>
 				{/if}
 				<div class="grid grid-cols-2 gap-2">

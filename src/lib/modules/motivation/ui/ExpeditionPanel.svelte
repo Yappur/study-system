@@ -1,12 +1,13 @@
 <script lang="ts">
+	import Companion from '#lib/shared/companion/Companion.svelte';
+	import { getCompanion } from '#lib/shared/companion/companion-context';
 	import { es } from '#lib/shared/i18n/es';
 	import Button from '#lib/shared/ui/Button.svelte';
-	import Lupi from '#lib/shared/ui/Lupi.svelte';
 	import type { MapZone } from '../application/get-territory-view.use-case';
-	import { type DayOutlook, lupiMessage } from './lupi-message';
+	import { type DayOutlook, dayMessage } from './day-message';
 	import { ZONE_STYLE } from './zone-style';
 
-	// Hoja de abajo del inicio (ux.md → «2. Mapa»): Lupi, los datos del día y la acción principal.
+	// Hoja de abajo del inicio (ux.md → «2. Mapa»): el compañero, los datos del día y la acción principal.
 	interface Props {
 		outlook: DayOutlook;
 		minutes: number;
@@ -16,6 +17,8 @@
 	}
 
 	let { outlook, minutes, today, href }: Props = $props();
+
+	const companion = getCompanion();
 
 	const stats = $derived([
 		{ value: outlook.toRecover, label: es.home.toRecover },
@@ -27,10 +30,10 @@
 <div class="flex flex-col gap-4">
 	<div class="flex flex-col gap-4 rounded-card border border-line bg-surface p-4">
 		<div class="flex items-center gap-3">
-			<Lupi size={52} class="shrink-0" />
+			<Companion size={52} class="shrink-0" />
 			<p class="text-sm">
-				<span class="block text-xs font-bold text-primary">Lupi</span>
-				{lupiMessage(outlook)}
+				<span class="block text-xs font-bold text-primary">{companion.current.name}</span>
+				{dayMessage(outlook, companion.current)}
 			</p>
 		</div>
 		<div class="grid grid-cols-3 gap-2">

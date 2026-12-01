@@ -17,6 +17,7 @@ export { makeGetMasteryMap } from './application/get-mastery-map.use-case';
 export { makeGetPendingMirages } from './application/get-pending-mirages.use-case';
 export type { JournalReader, JournalWriter } from './application/ports/journal-store.port';
 export type { MasteryStore } from './application/ports/mastery-store.port';
+export type { PreferenceStore } from './application/ports/preference-store.port';
 export { makeReadJournal } from './application/read-journal.use-case';
 export { makeRebuildProjections } from './application/rebuild-projections.use-case';
 export { makeRecordEvent, type RecordEventDeps } from './application/record-event.use-case';
@@ -35,8 +36,10 @@ export type {
 // Reglas de la escalera que otros módulos necesitan sin duplicarlas: knowledge recibe los
 // objetivos en `solid` e isFading combina el nivel con la retención que calcula review.
 export {
+	DIAGNOSTIC_MIN_CONFIDENCE,
 	FADING_RETRIEVABILITY_THRESHOLD,
 	isAtLeast,
+	isDiagnosticPass,
 	isFading,
 	MASTERY_LEVELS,
 	type MasteryLevel,

@@ -12,7 +12,8 @@ import type {
 
 export type SessionId = Brand<string, 'SessionId'>;
 export type Confidence = 1 | 2 | 3;
-export type AnswerContext = 'pretest' | 'practice' | 'review' | 'challenge';
+/** `diagnostic` se agregó en la v2 de ExerciseAnswered: el test adaptativo al empezar un territorio. */
+export type AnswerContext = 'pretest' | 'practice' | 'review' | 'challenge' | 'diagnostic';
 
 export interface JournalEvent<TType extends string, TPayload> {
 	/** UUIDv7: ordenar por id es ordenar por momento de creación. */
@@ -26,7 +27,11 @@ export interface JournalEvent<TType extends string, TPayload> {
 
 export type ObjectiveIntroduced = JournalEvent<
 	'ObjectiveIntroduced',
-	{ objectiveId: ObjectiveId; via: 'pretest' | 'explanation' }
+	{
+		objectiveId: ObjectiveId;
+		/** `diagnostic` (v2): prerrequisito de un objetivo acertado en el diagnóstico. */
+		via: 'pretest' | 'explanation' | 'diagnostic';
+	}
 >;
 
 export type ExerciseAnswered = JournalEvent<
@@ -88,9 +93,15 @@ export type NewJournalEvent = AnyJournalEvent extends infer E
 		: never
 	: never;
 
+/**
+ * Historial de versiones:
+ * - ObjectiveIntroduced v2: `via` suma `diagnostic`.
+ * - ExerciseAnswered v2: `context` suma `diagnostic`.
+ * En ambos casos la v2 solo amplía valores: un payload v1 es un payload v2 válido y se lee tal cual.
+ */
 export const CURRENT_SCHEMA_VERSION: { [T in JournalEventType]: number } = {
-	ObjectiveIntroduced: 1,
-	ExerciseAnswered: 1,
+	ObjectiveIntroduced: 2,
+	ExerciseAnswered: 2,
 	ExplanationSelfChecked: 1,
 	SessionStarted: 1,
 	SessionCompleted: 1,

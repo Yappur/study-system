@@ -7,7 +7,7 @@ Este documento manda sobre cualquier decisión visual o de interacción. La refe
 1. **Una acción principal por pantalla.** Siempre hay un único botón naranja grande. Todo lo demás es secundario.
 2. **Cero jerga interna.** El usuario nunca ve: "objetivo", "meta", "territorio" como configuración, "proyección", "FSRS", "draft", "fases" numeradas. Ve: zonas, mapa, explorar, recuperar, expedición.
 3. **Nada para configurar antes de estudiar.** Abrir la app y tocar "Explorar hoy" alcanza. La ruta se elige sola (ver "Comportamiento").
-4. **Lupi explica el porqué.** Cada vez que el sistema hace algo que puede parecer raro (preguntar antes de enseñar, repetir un error), Lupi lo explica en una frase.
+4. **Tu compañero explica el porqué.** Cada vez que el sistema hace algo que puede parecer raro (preguntar antes de enseñar, repetir un error), el compañero elegido lo explica en una frase.
 5. **El mapa es recompensa, no menú.** Se mira y se celebra; no es el lugar donde se configura nada.
 
 ## Tokens de diseño
@@ -40,14 +40,25 @@ Se definen una sola vez en `shared/styles/app.css` (`@theme` de Tailwind). Prohi
 - **Área táctil mínima:** 44×44px.
 - **Íconos:** SVG de trazo (2px, extremos redondeados), nunca emoji.
 
-## Lupi, la mascota
+## Tu compañero
 
-- Erizo explorador con gafas redondas y pañuelo naranja. Archivos de referencia: `ux/lupi-happy.svg` y `ux/lupi-sad.svg`.
-- Implementarlo como **un componente** `shared/ui/Lupi.svelte` con props `size` y `mood: 'happy' | 'sad'`. Los ids de los gradientes deben ser únicos por instancia (usar `$props.id()` o un contador).
-- Tono de Lupi: cercano, rioplatense, breve (máximo 2 líneas). Nunca culpa al usuario. Ejemplos:
+El usuario elige quién lo acompaña. Por defecto es Lupi. El compañero reemplaza a Lupi en toda la app: renders, frases y el pin del mapa.
+
+| Personaje | Nombre | Rasgo |
+| --------- | ------ | ----- |
+| Erizo explorador con gafas y pañuelo naranja | **Lupi** | curioso, el de siempre |
+| Sapo con boina naranja | **Paco** | sin apuro, "lo que aprendemos despacio, queda" |
+| Carpincho con mandarina | **Mandi** | tranqui, "de a poco y todos los días" |
+
+- Catálogo, nombres y frases: `shared/companion/catalog.ts`. Cada uno tiene su frase de presentación y sus frases para el sondeo, el refuerzo, el espejismo y el mensaje del día.
+- Tono de todos: cercano, rioplatense, breve (máximo 2 líneas). Nunca culpa al usuario. Cambia la personalidad, no el porqué pedagógico. Ejemplos de Lupi:
   - "Dos zonas se están borrando y hay una nueva detrás de la niebla. ¿Vamos?"
   - "Todavía no viste este tema. Intentalo igual: equivocarte ahora te ayuda a recordarlo después."
   - "Tranqui: los errores que cometés muy seguro son los que mejor se aprenden. Te lo vuelvo a preguntar en unos días."
+- **Dos formas de verlo** (ADR 0006):
+  - **Render WebP** (`shared/companion/Companion.svelte`, props `size` y `mood: 'happy' | 'sad'`; triste = inclinado y algo apagado). Se usa en tamaños chicos: mapa, panel del día, avisos de la pregunta, respuesta, barra. Estas pantallas no cargan Three.js.
+  - **3D** (`motivation/ui/CompanionView.svelte`): solo en la elección de compañero y en el fin de la expedición. Se carga diferido y nunca bloquea: primero se ve el render.
+- El compañero elegido es una preferencia local del dispositivo (no un evento del diario): no se sincroniza.
 
 ## El mapa hexagonal
 
@@ -64,7 +75,7 @@ Se definen una sola vez en `shared/styles/app.css` (`@theme` de Tailwind). Prohi
 | Bajo la niebla    | Bloqueada                                      | Relleno `fog-tile` + niebla encima                  |
 
 - **Niebla real:** una capa SVG con `feTurbulence` (`fractalNoise`) + `feColorMatrix` que convierte el ruido en nubes blanco-azuladas, aplicada con una `mask` formada por los hexágonos bloqueados desenfocados (`feGaussianBlur`). Dos capas con distinta frecuencia que se desplazan lento (22s y 30s, `alternate`). Con `prefers-reduced-motion: reduce`, la niebla queda quieta.
-- **Lupi** marca en el mapa la zona en curso actual, con un halo `progress` que pulsa.
+- **El compañero** (su render WebP) marca en el mapa la zona en curso actual, con un halo `progress` que pulsa.
 - La bandera marca la primera zona conquistada.
 - **Leyenda** siempre visible debajo del mapa con los 4 estados.
 - Tocar una zona abre una tarjeta clara (fondo `text`, texto `bg`) con: nombre, estado y "Necesitás: …" con los prerrequisitos y su ✓.
@@ -74,16 +85,18 @@ Se definen una sola vez en `shared/styles/app.css` (`@theme` de Tailwind). Prohi
 ## Pantallas
 
 ### 1. Bienvenida (solo la primera vez)
-Mapa decorativo con niebla arriba, Lupi grande, "Aprendé explorando", 3 pasos (Respondé · Entendé · Conquistá), selector de territorio (los no disponibles como "Próximamente") y "Empezar a explorar". Texto al pie: "Sin cuentas ni configuraciones. Tu progreso se guarda en este dispositivo."
+Mapa decorativo con niebla arriba, el compañero grande ("Hola, soy Lupi"), "Aprendé explorando", 3 pasos (Respondé · Entendé · Conquistá), selector de territorio (los no disponibles como "Próximamente") y "Empezar a explorar". Texto al pie: "Sin cuentas ni configuraciones. Tu progreso se guarda en este dispositivo."
+
+"Empezar a explorar" lleva a **Elegí tu compañero** (pantalla 6) con el botón "Explorar con {nombre}" y "Volver". Recién ahí se guardan el territorio y el compañero.
 
 ### 2. Mapa (inicio)
-Arriba: "Tu territorio", nombre, barra de progreso "N de M zonas" y chip de racha. Centro: el mapa. Abajo: hoja con Lupi + mensaje del día, 3 datos (para recuperar · zonas nuevas · minutos aprox.) y **"Explorar hoy"**. Navegación: por ahora solo existe el Mapa, así que en móvil no hay barra; Progreso y Perfil se agregan cuando tengan contenido definido. La pausa de la racha se abre tocando el chip de racha.
+Arriba: "Tu territorio", nombre, barra de progreso "N de M zonas" y chip de racha. Centro: el mapa. Abajo: hoja con el compañero + su mensaje del día, 3 datos (para recuperar · zonas nuevas · minutos aprox.) y **"Explorar hoy"**. Navegación: Mapa y Perfil. En móvil no hay barra: Perfil se abre desde el avatar del compañero junto al chip de racha. Progreso se agrega cuando tenga contenido definido. La pausa de la racha se abre tocando el chip de racha.
 
 ### 3. Pregunta
 - Arriba: botón salir (X), "Pregunta N de T" y **un indicador de 4 etapas con nombre**: Recuperar · Explorar · Aprender · Desafío. Las etapas que la sesión no tiene ese día se ocultan; nunca se muestran más de 4.
 - Chip de contexto: "Zona nueva · {concepto}" (verde agua) o "Recuperando · {concepto}" (naranja).
 - Tarjeta con el enunciado y, si existe, la imagen del ejercicio. Fórmulas con KaTeX.
-- En el sondeo, el aviso de Lupi sobre intentar sin saber.
+- En el sondeo, el aviso del compañero sobre intentar sin saber.
 - Respuesta según el tipo de ejercicio.
 - "¿Qué tan seguro estás?" con 3 botones: **Estoy adivinando · Creo que sí · Estoy seguro**. Obligatorio antes de comprobar.
 - Abajo: "Necesito una pista" (secundario) y **"Comprobar"**.
@@ -91,11 +104,35 @@ Arriba: "Tu territorio", nombre, barra de progreso "N de M zonas" y chip de rach
 ### 4. Respuesta
 - **Acierto:** tarjeta `progress`, "¡Bien!" + por qué es correcto en una línea. Pendiente: el formato del territorio todavía no tiene ese texto por ejercicio, así que hoy se muestra solo "¡Bien!".
 - **Error:** tarjeta neutra con tu respuesta tachada, la correcta y la explicación del error típico detectado.
-- **Espejismo** (error con "Estoy seguro"): tarjeta `mirage`, "Estabas seguro, pero no era así", explicación del error típico con apoyo visual si existe, y Lupi triste con su frase.
+- **Espejismo** (error con "Estoy seguro"): tarjeta `mirage`, "Estabas seguro, pero no era así", explicación del error típico con apoyo visual si existe, y el compañero triste con su frase.
 - Botones: "Preguntar a tu IA" (secundario, copia el prompt) y **"Entendido"**.
 
 ### 5. Fin de la expedición
-Mapa chico con las zonas ganadas brillando, Lupi, "¡Expedición completada!", 4 datos (zonas conquistadas, recuperadas, respuestas correctas, racha), tarjeta de calibración en palabras ("Sabés lo que sabés" + barra; o "Necesitamos más respuestas para medirlo" si no hay datos suficientes), próxima expedición y **"Ver mi mapa"**.
+El compañero en 3D (diferido; mientras carga, su render), mapa chico con las zonas ganadas brillando, "¡Expedición completada!", 4 datos (zonas conquistadas, recuperadas, respuestas correctas, racha), tarjeta de calibración en palabras ("Sabés lo que sabés" + barra; o "Necesitamos más respuestas para medirlo" si no hay datos suficientes), próxima expedición y **"Ver mi mapa"**.
+
+### 6. Elegí tu compañero
+Se llega desde la bienvenida (después de elegir territorio) y desde **Perfil** (que por ahora solo tiene esto, con el título "Tu compañero").
+- Carrusel de un personaje por vez sobre fondo `bg-deep`: el compañero en 3D girando lento, flechas a los costados (44×44), puntos abajo y flechas del teclado.
+- Arrastrar sobre el modelo lo hace girar; deslizar sobre el nombre y la frase cambia de personaje.
+- Debajo: nombre (Bricolage 800), especie (`progress`, mayúsculas chicas) y su frase de presentación.
+- Iluminación que combina con el azul marino: luz de cielo fría y suelo `bg`, luz principal cálida (`primary-soft`) y contraluz `progress` (`shared/companion/stage.ts`; el render WebP usa la misma).
+- Botón principal: "Elegir a {nombre}" (en Perfil, "Seguir con {nombre}" si ya es el elegido; en la bienvenida, "Explorar con {nombre}").
+- Con `prefers-reduced-motion: reduce` no gira solo; el arrastre sigue funcionando.
+
+### 7. Diagnóstico inicial
+- **Oferta:** en el inicio, mientras el territorio elegido no tiene ninguna evidencia, la hoja del compañero cambia: su frase de oferta, «¿Ya sabés algo de esto?», **«Ya sé algo»** (principal) y «Empiezo de cero» (secundario, va a la expedición). Con la primera respuesta registrada la oferta desaparece sola y vuelve «Explorar hoy».
+- **Preguntas:** igual que la pantalla 3, pero sin indicador de etapas ni pistas; arriba «Diagnóstico · Pregunta N» (no hay total: el test es adaptativo, máximo 15). En la primera pregunta el compañero explica qué pasa («si acertás subo, si no, bajo a la base»).
+- **Respuesta:** igual que la pantalla 4 (incluye el espejismo).
+- **Cierre:** «¡Diagnóstico listo!», el mapa con las zonas que salieron de la niebla brillando, cuántas se despejaron, la frase del compañero (las va a repasar pronto para confirmarlas) y **«Ver mi mapa»**.
+- Salir a mitad pide confirmación; lo respondido queda guardado.
+
+## Cargas y skeletons
+
+- Solo donde algo **realmente carga**: el modelo 3D de un compañero y la **primera** carga del territorio en el inicio. En ningún otro lado (la app es local: lo demás es instantáneo).
+- Solo si la carga **supera 150 ms**: antes no se muestra nada, para que una carga rápida no parpadee (`shared/ui/Skeleton.svelte`).
+- Mientras carga un modelo se ve su **render WebP con un shimmer suave** encima; al estar listo, el 3D aparece con un fundido corto.
+- Al recargar datos del inicio (por ejemplo, después de pausar la racha) se sigue viendo la pantalla anterior: el skeleton es solo para la primera carga.
+- El shimmer se queda quieto con `prefers-reduced-motion`. Un skeleton que representa la carga lleva `role="status"` y una etiqueta; los demás son decorativos.
 
 ## Comportamiento (reglas que la UI debe cumplir)
 
@@ -107,7 +144,7 @@ Mapa chico con las zonas ganadas brillando, Lupi, "¡Expedición completada!", 4
 ## Responsive
 
 - Móvil primero (390px). Hasta 768px: una columna, navegación abajo.
-- Desde 1024px: navegación arriba; el mapa ocupa el área principal y el panel de Lupi, el botón y "En la expedición de hoy" van en una columna lateral de ~360px. Las pantallas de pregunta y respuesta se centran con ancho máximo de 560px.
+- Desde 1024px: navegación arriba; el mapa ocupa el área principal y el panel del compañero, el botón y "En la expedición de hoy" van en una columna lateral de ~360px. Las pantallas de pregunta y respuesta se centran con ancho máximo de 560px.
 
 ## Movimiento
 

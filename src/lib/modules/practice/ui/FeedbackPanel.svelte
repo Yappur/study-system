@@ -1,7 +1,8 @@
 <script lang="ts">
 	import { CircleCheck, TriangleAlert } from '@lucide/svelte';
+	import Companion from '#lib/shared/companion/Companion.svelte';
+	import { getCompanion } from '#lib/shared/companion/companion-context';
 	import { es } from '#lib/shared/i18n/es';
-	import Lupi from '#lib/shared/ui/Lupi.svelte';
 	import MathText from '#lib/shared/ui/MathText.svelte';
 	import type { Answer, CheckResult } from '../domain/answer';
 	import { correctAnswerText, givenAnswerText } from '../domain/correct-answer';
@@ -18,6 +19,8 @@
 	}
 
 	let { item, check, given, mirage }: Props = $props();
+
+	const companion = getCompanion();
 
 	const correct = $derived(check.correct ? null : correctAnswerText(item));
 	const yours = $derived(given && !check.correct ? givenAnswerText(item, given) : null);
@@ -73,8 +76,8 @@
 
 		{#if mirage}
 			<div class="flex items-center gap-3">
-				<Lupi size={56} mood="sad" class="shrink-0" />
-				<p class="text-sm text-text-soft">{es.feedback.mirageLupi}</p>
+				<Companion size={56} mood="sad" class="shrink-0" />
+				<p class="text-sm text-text-soft">{companion.current.lines.mirage}</p>
 			</div>
 		{/if}
 	{/if}

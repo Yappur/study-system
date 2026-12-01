@@ -48,7 +48,7 @@ export interface TerritoryView {
 	cells: Point[];
 	width: number;
 	height: number;
-	/** Donde se para Lupi: la zona de la meta, si no la primera en curso o por explorar. */
+	/** Donde se para el compañero: la zona de la meta, si no la primera en curso o por explorar. */
 	currentZone: string | null;
 	/** La bandera: la primera zona conquistada. */
 	flagZone: string | null;

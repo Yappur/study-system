@@ -34,6 +34,18 @@ Intentar responder antes de recibir la explicación mejora el aprendizaje poster
 **En el sistema:**
 - Antes de un objetivo nuevo hay un «sondeo» de 2 a 3 preguntas. Fallar no penaliza ni resta progreso.
 
+### 4 bis. Diagnóstico inicial
+
+Quien ya sabe parte de un tema no debería recorrerlo desde cero, pero tampoco se le puede creer sin evidencia. El diagnóstico **supone** y los repasos **confirman**.
+
+**En el sistema:**
+- Al empezar un territorio sin evidencia se pregunta «¿Ya sabés algo de esto?». «Empiezo de cero» va directo a la expedición; «Ya sé algo» abre un test adaptativo de **máximo 15 preguntas** (`DIAGNOSTIC_MAX_QUESTIONS`, dominio de `study`).
+- El test recorre el grafo de prerrequisitos obligatorios. Cada pregunta va al objetivo que más resuelve en el peor caso (el intermedio de lo pendiente); después de un acierto se buscan objetivos más avanzados y después de un fallo, sus prerrequisitos. Un acierto supone sabidos los prerrequisitos; un fallo, no sabido lo que depende del objetivo.
+- Se pregunta con ejercicios de repaso o práctica, **sin pistas**, con la apuesta de confianza y el feedback de siempre. Las respuestas se registran con contexto `diagnostic`.
+- **Qué otorga:** un acierto sin pistas con confianza ≥ 2 (`DIAGNOSTIC_MIN_CONFIDENCE`) deja el objetivo en `practicing`, nunca en `solid` ni `mastered`, y no cuenta como uno de los aciertos para `solid`. Con «Estoy adivinando» un acierto no prueba nada: cuenta como fallo para el recorrido y deja el objetivo en `introduced`, igual que un error.
+- Ese acierto agenda el objetivo para un **repaso pronto** (calificación FSRS `Hard`): los repasos posteriores confirman lo que el diagnóstico supuso. Los errores no crean tarjeta: el objetivo se aprende con el flujo normal.
+- Los prerrequisitos obligatorios (directos e indirectos) de un objetivo acertado que no se preguntaron quedan en `introduced` (`ObjectiveIntroduced` con `via: diagnostic`): salen de la niebla, pero sin evidencia propia.
+
 ### 5. Confianza y efecto de hipercorrección
 
 Los errores cometidos con alta confianza se corrigen mejor tras el feedback (Butterfield & Metcalfe, 2001), pero tienden a reaparecer con el tiempo si no se repasan.
@@ -89,9 +101,9 @@ El dominio de un objetivo se calcula **solo a partir de evidencia** (eventos del
 | Nivel         | Condición                                                                                    |
 | ------------- | -------------------------------------------------------------------------------------------- |
 | `unseen`      | Sin eventos.                                                                                 |
-| `introduced`  | Hubo sondeo o se vio la explicación.                                                         |
-| `practicing`  | Al menos un intento de práctica.                                                             |
-| `solid`       | 2 aciertos de aplicación sin pistas en sesiones distintas.                                   |
+| `introduced`  | Hubo sondeo, se vio la explicación o el diagnóstico lo supuso o lo falló.                      |
+| `practicing`  | Al menos un intento de práctica, o un acierto del diagnóstico sin pistas con confianza ≥ 2.  |
+| `solid`       | 2 aciertos de aplicación sin pistas en sesiones distintas (no cuentan sondeo ni diagnóstico). |
 | `mastered`    | `solid` + explicación libre autoevaluada aprobada (si el objetivo tiene `explainChecklist`) + acierto sin pistas en un repaso ≥ 7 días después del primer `solid`. |
 
 **Cuándo se exige la explicación libre.** Solo cuando el objetivo tiene `explainChecklist`: sin checklist no hay con qué autoevaluar la explicación, y exigirla dejaría el objetivo trabado en `solid` para siempre. La regla 8 de `territory-format.md` obliga a que todo objetivo `understand` tenga checklist; en los `remember`, `apply` y `transfer` es opcional, y si no la tienen, `mastered` se alcanza con el repaso tardío. Aprobada significa todos los ítems marcados. Si al calcular el dominio el contenido no se puede leer, la explicación se exige igual: es preferible demorar un `mastered` que otorgarlo sin evidencia.

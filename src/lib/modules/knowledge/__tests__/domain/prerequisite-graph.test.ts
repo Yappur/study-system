@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { parseObjectiveRef } from '../../domain/objective-ref';
-import { pathTo, unlockedObjectives } from '../../domain/prerequisite-graph';
+import { pathTo, requiredGraph, unlockedObjectives } from '../../domain/prerequisite-graph';
 import { oid, sampleTerritory, tid } from '../fixtures';
 
 const ids = (objectives: { id: string }[]) => objectives.map((o) => o.id);
@@ -98,5 +98,17 @@ describe('pathTo', () => {
 
 	it('devuelve null si el objetivo no existe en el territorio', () => {
 		expect(pathTo(sampleTerritory(), oid('inexistente'))).toBeNull();
+	});
+});
+
+describe('requiredGraph', () => {
+	it('lista los objetivos vigentes y sus prerrequisitos obligatorios internos', () => {
+		const graph = requiredGraph(sampleTerritory());
+		expect(graph.objectives).toEqual(['sumar', 'multiplicar', 'potenciar', 'restar']);
+		// Sin el externo de `sumar`, sin el recomendado de `potenciar` y sin el deprecated de `restar`.
+		expect([...graph.requires]).toEqual([
+			['multiplicar', ['sumar']],
+			['potenciar', ['multiplicar']]
+		]);
 	});
 });

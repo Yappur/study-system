@@ -31,7 +31,7 @@ export function answered(
 	return {
 		id: nextId(),
 		type: 'ExerciseAnswered',
-		schemaVersion: 1,
+		schemaVersion: 2,
 		occurredAt: at(day),
 		payload: {
 			exerciseId: 'cateto-seno-01' as ExerciseId,
@@ -49,12 +49,12 @@ export function answered(
 
 export function introduced(
 	day = 0,
-	via: 'pretest' | 'explanation' = 'explanation'
+	via: ObjectiveIntroduced['payload']['via'] = 'explanation'
 ): ObjectiveIntroduced {
 	return {
 		id: nextId(),
 		type: 'ObjectiveIntroduced',
-		schemaVersion: 1,
+		schemaVersion: 2,
 		occurredAt: at(day),
 		payload: { objectiveId: OBJECTIVE, via }
 	};

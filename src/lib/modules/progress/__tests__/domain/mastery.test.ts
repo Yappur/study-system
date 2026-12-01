@@ -113,6 +113,44 @@ describe('escalera de dominio', () => {
 		).toBe(second!.occurredAt);
 	});
 
+	describe('diagnóstico', () => {
+		const diagnostic = (payload: Parameters<typeof answered>[0] = {}) =>
+			answered({ context: 'diagnostic', ...payload });
+
+		it('acierto sin pistas con confianza ≥ 2 → practicing', () => {
+			expect(level([diagnostic({ confidence: 2 })])).toBe('practicing');
+			expect(level([diagnostic({ confidence: 3 })])).toBe('practicing');
+		});
+
+		it('error, acierto adivinando o con pistas → introduced', () => {
+			expect(level([diagnostic({ correct: false })])).toBe('introduced');
+			expect(level([diagnostic({ confidence: 1 })])).toBe('introduced');
+			expect(level([diagnostic({ hintsUsed: 1 })])).toBe('introduced');
+		});
+
+		it('nunca llega a solid, aunque acierte en sesiones distintas', () => {
+			expect(
+				level([diagnostic({ day: 0, confidence: 3 }), diagnostic({ day: 1, confidence: 3 })])
+			).toBe('practicing');
+		});
+
+		it('no cuenta como uno de los aciertos para solid', () => {
+			expect(level([diagnostic({ day: 0 }), answered({ day: 1 })])).toBe('practicing');
+			expect(level([diagnostic({ day: 0 }), answered({ day: 1 }), answered({ day: 2 })])).toBe(
+				'solid'
+			);
+		});
+
+		it('un prerrequisito introducido por el diagnóstico queda en introduced', () => {
+			expect(level([introduced(0, 'diagnostic')])).toBe('introduced');
+		});
+	});
+
+	it('lee eventos v1 igual que antes de la v2', () => {
+		const v1 = { ...answered({ day: 0 }), schemaVersion: 1 };
+		expect(level([v1, answered({ day: 1 })])).toBe('solid');
+	});
+
 	it('ignora eventos de otros objetivos', () => {
 		expect(level([answered({ day: 0 }), answered({ day: 1, objectiveId: 'otro' as never })])).toBe(
 			'practicing'

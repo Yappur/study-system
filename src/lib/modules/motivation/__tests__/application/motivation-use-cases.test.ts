@@ -76,7 +76,7 @@ describe('getTerritoryView', () => {
 		expect(await stateOf(core, 'grados')).toBe('eroding');
 	});
 
-	it('Lupi se para en la zona de la meta fijada', async () => {
+	it('el compañero se para en la zona de la meta fijada', async () => {
 		const core = createTestCore({ territories: [territory] });
 		await core.progress.record({
 			type: 'GoalSet',

@@ -10,6 +10,8 @@ export {
 } from './application/get-territory-view.use-case';
 export type { NodeState } from './domain/node-state';
 export { pauseRange, type Streak } from './domain/streak';
+export { default as CompanionPicker } from './ui/CompanionPicker.svelte';
+export { default as CompanionView } from './ui/CompanionView.svelte';
 export { default as ExpeditionPanel } from './ui/ExpeditionPanel.svelte';
 export { default as HexMap } from './ui/HexMap.svelte';
 export { default as StreakBadge } from './ui/StreakBadge.svelte';

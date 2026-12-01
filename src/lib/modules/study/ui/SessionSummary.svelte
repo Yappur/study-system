@@ -1,9 +1,9 @@
 <script lang="ts">
 	import { CalendarClock } from '@lucide/svelte';
 	import type { Snippet } from 'svelte';
+	import Companion from '#lib/shared/companion/Companion.svelte';
 	import { es } from '#lib/shared/i18n/es';
 	import Button from '#lib/shared/ui/Button.svelte';
-	import Lupi from '#lib/shared/ui/Lupi.svelte';
 	import type { SessionSummary } from '../application/finish-session.use-case';
 	import { calibrationVerdict } from '../domain/session-summary';
 
@@ -37,7 +37,7 @@
 
 <section class="flex flex-col gap-5" aria-labelledby="summary-title">
 	<div class="flex items-center gap-3">
-		<Lupi size={64} class="shrink-0" />
+		<Companion size={64} class="shrink-0" />
 		<h1 id="summary-title" class="font-display text-3xl leading-tight font-extrabold">
 			{es.summary.title}
 		</h1>

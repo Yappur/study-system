@@ -10,11 +10,12 @@ Al inicializar el proyecto se usa la **última versión estable** de cada herram
 | -------------------------- | ------------------------------------------ | -------------------------------------------------------------------------------------------- | -------------------------------------------- |
 | Framework                  | **SvelteKit + Svelte 5 (runes)**           | Compila a JS mínimo sin runtime pesado; SSR y prerenderizado; service worker integrado. Ver ADR 0003. | Next.js (más JS en el cliente para una app mayormente local), SPA pura con Vite (perdés prerender y rutas de servidor). |
 | Lenguaje                   | **TypeScript** en modo `strict`            | El dominio es el corazón del sistema y necesita tipos fuertes.                               | —                                            |
-| Persistencia local         | **Dexie** (sobre IndexedDB)                | API simple, índices, transacciones y consultas reactivas. Pesa 35 KB gzip (ADR 0005).        | localStorage (sin índices ni capacidad), SQLite en WASM (más pesado de lo necesario). |
+| Persistencia local         | **Dexie** (sobre IndexedDB)                | API simple, índices, transacciones y consultas reactivas. Pesa 35 KB gzip y se carga diferido, fuera del JS inicial (ADR 0005).        | localStorage (sin índices ni capacidad), SQLite en WASM (más pesado de lo necesario). |
 | Repaso espaciado           | **ts-fsrs**                                | Implementación oficial de FSRS en TypeScript. Se carga de forma diferida (ADR 0005).         | Implementación propia.                       |
 | Validación de esquemas     | **Valibot**                                | Mismo modelo mental que Zod pero modular: solo se empaqueta lo que se usa.                   | Zod (bundle más grande).                     |
 | Render del mapa            | **SVG** con Svelte                         | Suficiente hasta ~300 nodos visibles; accesible y sencillo.                                  | Canvas o PixiJS (solo si una medición lo justifica). |
 | Offline / PWA              | **Service worker de SvelteKit**            | Integrado, sin librerías extra.                                                              | Workbox (innecesario a esta escala).         |
+| Compañero en 3D            | **Threlte** (`@threlte/core`) sobre **three**, con modelos comprimidos con meshopt | Three.js integrado con Svelte 5. Se carga solo con `import()` en la elección de compañero y el fin de la expedición (ADR 0006). | `<model-viewer>` (trae Three igual y estilos propios), Draco (decodificador más pesado). |
 | Fórmulas                   | **KaTeX**, cargado de forma diferida       | Render rápido de fórmulas; solo se carga en vistas que lo necesitan.                         | MathJax (más pesado).                        |
 | Estilos                    | **Tailwind CSS v4** (plugin de Vite) con tokens en `@theme` | Cero runtime (genera CSS en build), conocido por el autor y por la IA. Se agrega con `npx sv add tailwindcss`. | CSS puro con variables (válido, pero más lento de escribir para el autor). |
 | Componentes base           | **Bits UI / shadcn-svelte** (solo los componentes que se usen, copiados al proyecto) | Accesibles, sin estilos impuestos, se integran con Tailwind. | Librerías de componentes completas (peso y estilos ajenos). |
@@ -69,6 +70,7 @@ Antes de instalar una librería de UI, verificá que tenga soporte para **Svelte
 | ------------------------------- | -------------------------------------------- |
 | Formato                         | JSON por territorio, validado con Valibot.   |
 | Variantes de ejercicios numéricos | Generadas en build con **mathjs** (solo dependencia de desarrollo). |
+| Modelos de los compañeros | **@gltf-transform/cli** (`optimize --compress meshopt`, solo desarrollo) y renders WebP con el Chromium de **Playwright** (`pnpm models:build`). |
 | Creación                        | Claude Code con la skill `crear-territorio`. |
 | Ejecutar los scripts de contenido | **tsx** (solo desarrollo): corre TypeScript en Node sin compilar antes y entiende el alias `#lib`. |
 

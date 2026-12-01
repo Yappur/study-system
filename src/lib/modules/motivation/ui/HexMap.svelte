@@ -1,6 +1,6 @@
 <script lang="ts">
+	import Companion from '#lib/shared/companion/Companion.svelte';
 	import { es } from '#lib/shared/i18n/es';
-	import Lupi from '#lib/shared/ui/Lupi.svelte';
 	import type { TerritoryView } from '../application/get-territory-view.use-case';
 	import { HEX_SIZE, hexPoints } from '../domain/hex-layout';
 	import { ZONE_STYLE } from './zone-style';
@@ -130,7 +130,7 @@
 				cx={current.x}
 				cy={current.y}
 				r={HEX_SIZE * 0.95}
-				class="lupi-halo fill-none stroke-progress"
+				class="companion-halo fill-none stroke-progress"
 				stroke-width="3"
 			/>
 		{/if}
@@ -143,7 +143,7 @@
 			style:top={pct(current.y, view.height)}
 			style:width={pct(HEX_SIZE * 1.5, view.width)}
 		>
-			<Lupi size={120} class="h-auto w-full" />
+			<Companion size={120} class="h-auto w-full" />
 		</div>
 	{/if}
 
@@ -181,7 +181,7 @@
 			transform: translate(-28px, 12px);
 		}
 	}
-	.lupi-halo {
+	.companion-halo {
 		transform-box: fill-box;
 		transform-origin: center;
 		animation: halo 1.8s ease-out infinite;
@@ -208,7 +208,7 @@
 	@media (prefers-reduced-motion: reduce) {
 		.fog-drift-a,
 		.fog-drift-b,
-		.lupi-halo,
+		.companion-halo,
 		.zone-glow {
 			animation: none;
 		}

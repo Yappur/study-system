@@ -1,18 +1,22 @@
 <script lang="ts">
 	import { CircleCheck, CircleHelp, Flag, Hexagon, Sparkles } from '@lucide/svelte';
+	import Companion from '#lib/shared/companion/Companion.svelte';
+	import type { CompanionId } from '#lib/shared/companion/catalog';
+	import { getCompanion } from '#lib/shared/companion/companion-context';
 	import type { TerritoryId } from '#lib/shared/kernel/ids';
 	import Button from '#lib/shared/ui/Button.svelte';
-	import Lupi from '#lib/shared/ui/Lupi.svelte';
 	import type { TerritoryView } from '../application/get-territory-view.use-case';
 	import { layoutHexMap } from '../domain/hex-layout';
 	import type { NodeState } from '../domain/node-state';
+	import CompanionPicker from './CompanionPicker.svelte';
 	import HexMap from './HexMap.svelte';
 
-	// Bienvenida, solo la primera vez (ux.md → «1. Bienvenida»). Elegir el territorio lo escribe
-	// en el diario la ruta, como meta sin objetivo: el planificador sigue esa meta.
+	// Bienvenida, solo la primera vez (ux.md → «1. Bienvenida»): primero el territorio y después
+	// el compañero. Al final la ruta escribe el territorio en el diario (meta sin objetivo, que el
+	// planificador sigue) y el compañero como preferencia local.
 	interface Props {
 		territories: readonly { id: TerritoryId; title: string; summary: string }[];
-		onStart: (territoryId: TerritoryId) => void;
+		onStart: (territoryId: TerritoryId, companion: CompanionId) => void;
 		busy?: boolean;
 	}
 
@@ -20,6 +24,8 @@
 
 	let chosen = $state<TerritoryId | null>(null);
 	const selected = $derived(chosen ?? territories[0]?.id ?? null);
+	let picking = $state(false);
+	const companion = getCompanion();
 
 	// Un mapa de muestra, decorativo: algunas zonas conquistadas y el resto bajo la niebla.
 	const sample: TerritoryView = (() => {
@@ -63,20 +69,35 @@
 
 	const steps = [
 		{ icon: CircleHelp, title: 'Respondé', note: 'sin miedo' },
-		{ icon: Sparkles, title: 'Entendé', note: 'con Lupi' },
+		{ icon: Sparkles, title: 'Entendé', note: 'con tu compañero' },
 		{ icon: Flag, title: 'Conquistá', note: 'y recordá' }
 	];
 </script>
 
+{#if picking && selected}
+	<section class="mx-auto flex w-full max-w-md flex-col gap-4" aria-labelledby="pick-title">
+		<header class="flex flex-col gap-2 text-center">
+			<h1 id="pick-title" class="font-display text-3xl font-extrabold">Elegí tu compañero</h1>
+			<p class="text-text-soft">Te va a acompañar en cada expedición. Lo podés cambiar en Perfil.</p>
+		</header>
+		<CompanionPicker
+			initial={companion.current.id}
+			{busy}
+			action={(name) => `Explorar con ${name}`}
+			onChoose={(id) => onStart(selected, id)}
+		/>
+		<Button variant="ghost" onclick={() => (picking = false)}>Volver</Button>
+	</section>
+{:else}
 <section class="mx-auto flex w-full max-w-md flex-col gap-6" aria-labelledby="welcome-title">
 	<div class="relative" aria-hidden="true">
 		<HexMap view={sample} class="opacity-80" />
 		<div class="absolute inset-0 grid place-items-center">
 			<div class="flex flex-col items-center gap-1">
 				<div class="grid size-32 place-items-center rounded-full bg-bg/80 ring-2 ring-line">
-					<Lupi size={112} />
+					<Companion size={112} />
 				</div>
-				<p class="text-sm font-bold text-primary">Hola, soy Lupi</p>
+				<p class="text-sm font-bold text-primary">Hola, soy {companion.current.name}</p>
 			</div>
 		</div>
 	</div>
@@ -127,10 +148,11 @@
 		{/each}
 	</fieldset>
 
-	<Button disabled={!selected || busy} onclick={() => selected && onStart(selected)}>
+	<Button disabled={!selected || busy} onclick={() => (picking = true)}>
 		Empezar a explorar
 	</Button>
 	<p class="text-center text-xs text-muted">
 		Sin cuentas ni configuraciones. Tu progreso se guarda en este dispositivo.
 	</p>
 </section>
+{/if}

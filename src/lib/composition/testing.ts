@@ -3,6 +3,7 @@ import {
 	makeGetNeighborhood,
 	makeGetObjective,
 	makeGetPathTo,
+	makeGetRequiredGraph,
 	makeGetTerritory,
 	makeGetUnlockedObjectives,
 	makeListTerritories,
@@ -26,6 +27,7 @@ import {
 } from '#lib/modules/progress';
 import { makeMemoryJournalStore } from '#lib/modules/progress/infrastructure/memory-journal-store';
 import { makeMemoryMasteryStore } from '#lib/modules/progress/infrastructure/memory-mastery-store';
+import { makeMemoryPreferenceStore } from '#lib/modules/progress/infrastructure/memory-preference-store';
 import {
 	makeApplyAnswer,
 	makeGetDueObjectives,
@@ -37,6 +39,7 @@ import {
 import { makeMemoryReviewCardStore } from '#lib/modules/review/infrastructure/memory-review-card-store';
 import { makeMemoryScheduler } from '#lib/modules/review/infrastructure/memory-scheduler';
 import {
+	makeDiagnostic,
 	makeFinishSession,
 	makePlanSession,
 	makePrepareStep,
@@ -81,6 +84,7 @@ export function createTestCore({
 		getObjective,
 		getUnlockedObjectives: makeGetUnlockedObjectives({ library }),
 		getPathTo: makeGetPathTo({ library }),
+		getRequiredGraph: makeGetRequiredGraph({ library }),
 		getNeighborhood: makeGetNeighborhood({ library })
 	};
 
@@ -108,7 +112,8 @@ export function createTestCore({
 		getPendingMirages: makeGetPendingMirages({ journal }),
 		readJournal,
 		rebuildProjections: makeRebuildProjections({ journal, mastery, requiresExplanation }),
-		subscribe: feed.subscribe
+		subscribe: feed.subscribe,
+		preferences: makeMemoryPreferenceStore()
 	};
 
 	const cards = makeMemoryReviewCardStore();
@@ -138,6 +143,13 @@ export function createTestCore({
 		startSession: makeStartSession({ record: progress.record, getMasteryMap, ids, clock }),
 		prepareStep: makePrepareStep({ getObjective, pickExercise: practice.pickExercise }),
 		submitStep: makeSubmitStep({ record: progress.record }),
+		diagnostic: makeDiagnostic({
+			getRequiredGraph: knowledge.getRequiredGraph,
+			getObjective,
+			pickExercise: practice.pickExercise,
+			record: progress.record,
+			ids
+		}),
 		finishSession: makeFinishSession({
 			record: progress.record,
 			getMasteryMap,

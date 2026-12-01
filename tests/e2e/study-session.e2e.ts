@@ -45,9 +45,11 @@ test('una expedición completa funciona sin red y el progreso queda guardado', a
 	// Bienvenida: se elige el territorio y se llega al mapa.
 	await page.getByText('Ejemplo: grados y radianes').click();
 	await page.getByRole('button', { name: 'Empezar a explorar' }).click();
+	await page.getByRole('button', { name: 'Explorar con Lupi' }).click();
 	await expect(page.getByRole('heading', { level: 1 })).toHaveText('Ejemplo: grados y radianes');
 
-	await page.getByRole('link', { name: 'Explorar hoy' }).click();
+	// Territorio nuevo: se ofrece el diagnóstico; este test empieza de cero.
+	await page.getByRole('link', { name: 'Empiezo de cero' }).click();
 
 	const summary = page.getByRole('heading', { name: '¡Expedición completada!' });
 	let steps = 0;

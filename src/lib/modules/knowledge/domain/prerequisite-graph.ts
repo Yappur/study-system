@@ -63,6 +63,30 @@ export function pathTo(territory: PrerequisiteGraph, target: ObjectiveId): Objec
 	return path;
 }
 
+/** Prerrequisitos obligatorios dentro de un territorio, sin externos ni objetivos deprecated. */
+export interface RequiredGraph {
+	/** Objetivos vigentes, en el orden del territorio. */
+	objectives: ObjectiveId[];
+	/** Para cada objetivo, sus prerrequisitos obligatorios directos. */
+	requires: ReadonlyMap<ObjectiveId, readonly ObjectiveId[]>;
+}
+
+export function requiredGraph(territory: PrerequisiteGraph): RequiredGraph {
+	const objectives = territory.objectives.filter((o) => !o.deprecated).map((o) => o.id);
+	const current = new Set(objectives);
+	const requires = new Map<ObjectiveId, ObjectiveId[]>();
+	for (const [to, refs] of requiredPrerequisites(territory)) {
+		if (!current.has(to)) continue;
+		const internal = refs
+			.map(parseObjectiveRef)
+			.filter((ref) => ref.territoryId === undefined || ref.territoryId === territory.id)
+			.map((ref) => ref.objectiveId)
+			.filter((id) => current.has(id));
+		if (internal.length > 0) requires.set(to, internal);
+	}
+	return { objectives, requires };
+}
+
 function requiredPrerequisites(territory: PrerequisiteGraph): Map<ObjectiveId, ObjectiveId[]> {
 	const required = new Map<ObjectiveId, ObjectiveId[]>();
 	for (const prerequisite of territory.prerequisites) {

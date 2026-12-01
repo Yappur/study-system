@@ -3,14 +3,21 @@ import {
 	makeGetNeighborhood,
 	makeGetObjective,
 	makeGetPathTo,
+	makeGetRequiredGraph,
 	makeGetTerritory,
 	makeGetUnlockedObjectives,
 	makeListTerritories,
 	type TerritoryStatus
 } from '#lib/modules/knowledge';
 import { makeStaticContentSource } from '#lib/modules/knowledge/infrastructure/static-content-source';
-import { makeGetStreak, makeGetTerritoryView } from '#lib/modules/motivation';
-import { checkAnswer, getNextHint, makePickExercise } from '#lib/modules/practice';
+// motivation, practice y study se importan por sus archivos internos y no por su index.ts: el index
+// también exporta componentes Svelte, que no se pueden descartar del bundle, y así toda su UI
+// entraría en el JS inicial de cada ruta (architecture.md → «Presupuesto de performance»).
+import { makeGetStreak } from '#lib/modules/motivation/application/get-streak.use-case';
+import { makeGetTerritoryView } from '#lib/modules/motivation/application/get-territory-view.use-case';
+import { makePickExercise } from '#lib/modules/practice/application/pick-exercise.use-case';
+import { checkAnswer } from '#lib/modules/practice/domain/check-answer';
+import { getNextHint } from '#lib/modules/practice/domain/hint-ladder';
 import { makeKnowledgeExerciseSource } from '#lib/modules/practice/infrastructure/knowledge-exercise-source';
 import {
 	explanationRequirementFrom,
@@ -23,9 +30,6 @@ import {
 	makeReadJournal,
 	makeRecordEvent
 } from '#lib/modules/progress';
-import { makeDexieJournalStore } from '#lib/modules/progress/infrastructure/dexie-journal-store';
-import { makeDexieMasteryStore } from '#lib/modules/progress/infrastructure/dexie-mastery-store';
-import { openProgressDatabase } from '#lib/modules/progress/infrastructure/dexie-progress-database';
 import {
 	makeApplyAnswer,
 	makeGetDueObjectives,
@@ -33,16 +37,13 @@ import {
 	makeGetForecast,
 	makeGetRetrievability
 } from '#lib/modules/review';
-import { makeDexieReviewCardStore } from '#lib/modules/review/infrastructure/dexie-review-card-store';
-import { openReviewDatabase } from '#lib/modules/review/infrastructure/dexie-review-database';
 import { createTsFsrsScheduler } from '#lib/modules/review/infrastructure/ts-fsrs-scheduler';
-import {
-	makeFinishSession,
-	makePlanSession,
-	makePrepareStep,
-	makeStartSession,
-	makeSubmitStep
-} from '#lib/modules/study';
+import { makeDiagnostic } from '#lib/modules/study/application/diagnostic.use-case';
+import { makeFinishSession } from '#lib/modules/study/application/finish-session.use-case';
+import { makePlanSession } from '#lib/modules/study/application/plan-session.use-case';
+import { makePrepareStep } from '#lib/modules/study/application/prepare-step.use-case';
+import { makeStartSession } from '#lib/modules/study/application/start-session.use-case';
+import { makeSubmitStep } from '#lib/modules/study/application/submit-step.use-case';
 import { systemClock } from '#lib/shared/kernel/clock';
 import { uuidV7Generator } from '#lib/shared/kernel/id-generator';
 import { cryptoRandomSource } from '#lib/shared/kernel/random-source';
@@ -69,7 +70,9 @@ async function createApp() {
 	const random = cryptoRandomSource;
 	const ids = uuidV7Generator(clock, random);
 
-	// ts-fsrs viaja en su propio chunk (ADR 0005): se descarga mientras se abren las bases.
+	// Dexie y ts-fsrs viajan en sus propios chunks (ADR 0005): se descargan en paralelo apenas
+	// arranca la app y no cuentan en el JS inicial de ninguna ruta.
+	const storesLoading = import('./dexie-stores').then((module) => module.openDexieStores());
 	const schedulerLoading = createTsFsrsScheduler();
 
 	const library = makeContentLibrary({
@@ -83,6 +86,7 @@ async function createApp() {
 		getObjective,
 		getUnlockedObjectives: makeGetUnlockedObjectives({ library }),
 		getPathTo: makeGetPathTo({ library }),
+		getRequiredGraph: makeGetRequiredGraph({ library }),
 		getNeighborhood: makeGetNeighborhood({ library })
 	};
 
@@ -95,9 +99,7 @@ async function createApp() {
 		getNextHint
 	};
 
-	const progressDb = openProgressDatabase();
-	const journal = makeDexieJournalStore(progressDb);
-	const mastery = makeDexieMasteryStore(progressDb);
+	const { journal, mastery, preferences, cards } = await storesLoading;
 	const feed = makeEventFeed();
 	const requiresExplanation = explanationRequirementFrom(getObjective);
 	const getMasteryMap = makeGetMasteryMap({ mastery });
@@ -110,10 +112,10 @@ async function createApp() {
 		getActiveMisconceptions: makeGetActiveMisconceptions({ journal }),
 		getPendingMirages: makeGetPendingMirages({ journal }),
 		readJournal,
-		subscribe: feed.subscribe
+		subscribe: feed.subscribe,
+		preferences
 	};
 
-	const cards = makeDexieReviewCardStore(openReviewDatabase());
 	const scheduler = await schedulerLoading;
 	const review = {
 		getDueObjectives: makeGetDueObjectives({ cards }),
@@ -140,6 +142,13 @@ async function createApp() {
 		startSession: makeStartSession({ record: progress.record, getMasteryMap, ids, clock }),
 		prepareStep: makePrepareStep({ getObjective, pickExercise: practice.pickExercise }),
 		submitStep: makeSubmitStep({ record: progress.record }),
+		diagnostic: makeDiagnostic({
+			getRequiredGraph: knowledge.getRequiredGraph,
+			getObjective,
+			pickExercise: practice.pickExercise,
+			record: progress.record,
+			ids
+		}),
 		finishSession: makeFinishSession({
 			record: progress.record,
 			getMasteryMap,

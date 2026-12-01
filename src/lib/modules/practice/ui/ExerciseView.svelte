@@ -26,9 +26,11 @@
 		onSelfCheck: (checkedItems: number) => void;
 		/** Algo que va entre el enunciado y la respuesta, por ejemplo el aviso del sondeo. */
 		notice?: Snippet;
+		/** El diagnóstico mide lo que ya se sabe: ahí no se ofrecen pistas. */
+		hintsAllowed?: boolean;
 	}
 
-	let { item, locked, onAnswer, onSelfCheck, notice }: Props = $props();
+	let { item, locked, onAnswer, onSelfCheck, notice, hintsAllowed = true }: Props = $props();
 
 	const exercise = $derived(item.exercise);
 	const prompt = $derived(item.variant?.prompt ?? item.exercise.prompt);
@@ -46,7 +48,7 @@
 			(hint): hint is string => hint !== null
 		)
 	);
-	const moreHints = $derived(getNextHint(item, hintsUsed) !== null);
+	const moreHints = $derived(hintsAllowed && getNextHint(item, hintsUsed) !== null);
 
 	const answer = $derived.by((): Answer | null => {
 		switch (exercise.type) {

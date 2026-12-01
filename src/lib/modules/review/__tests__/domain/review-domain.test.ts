@@ -1,8 +1,9 @@
 import { describe, expect, it } from 'vitest';
+import { DIAGNOSTIC_MIN_CONFIDENCE as PROGRESS_DIAGNOSTIC_MIN_CONFIDENCE } from '#lib/modules/progress';
 import type { ObjectiveId, Uuid } from '#lib/shared/kernel/ids';
 import { dueObjectives } from '../../domain/due-queue';
 import { forecast } from '../../domain/forecast';
-import { type GradableAnswer, ratingFor } from '../../domain/rating';
+import { DIAGNOSTIC_MIN_CONFIDENCE, type GradableAnswer, ratingFor } from '../../domain/rating';
 import type { ReviewCard } from '../../domain/review-card';
 
 const answer = (
@@ -35,6 +36,23 @@ describe('ratingFor (mapeo de data-model.md)', () => {
 		expect(ratingFor(answer(true, 0, 2, 'practice'))).toBe('good');
 		expect(ratingFor(answer(true, 0, 2, 'pretest'))).toBeNull();
 		expect(ratingFor(answer(true, 0, 2, 'challenge'))).toBeNull();
+	});
+
+	describe('diagnóstico', () => {
+		it('acierto sin pistas con confianza ≥ 2 → Hard, para repasarlo pronto', () => {
+			expect(ratingFor(answer(true, 0, 2, 'diagnostic'))).toBe('hard');
+			expect(ratingFor(answer(true, 0, 3, 'diagnostic'))).toBe('hard');
+		});
+
+		it('errores, aciertos adivinando o con pistas no crean tarjeta', () => {
+			expect(ratingFor(answer(false, 0, 3, 'diagnostic'))).toBeNull();
+			expect(ratingFor(answer(true, 0, 1, 'diagnostic'))).toBeNull();
+			expect(ratingFor(answer(true, 1, 3, 'diagnostic'))).toBeNull();
+		});
+
+		it('usa el mismo umbral de confianza que progress', () => {
+			expect(DIAGNOSTIC_MIN_CONFIDENCE).toBe(PROGRESS_DIAGNOSTIC_MIN_CONFIDENCE);
+		});
 	});
 });
 

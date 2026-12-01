@@ -52,8 +52,8 @@ interface JournalEvent<TType extends string, TPayload> {
 
 | Tipo                       | Payload                                                                                                 |
 | -------------------------- | ------------------------------------------------------------------------------------------------------- |
-| `ObjectiveIntroduced`      | `objectiveId`, `via: pretest \| explanation`                                                            |
-| `ExerciseAnswered`         | `exerciseId`, `variantId?`, `objectiveId`, `sessionId`, `context`, `correct`, `confidence: 1\|2\|3`, `hintsUsed`, `misconceptionId?`, `durationMs` |
+| `ObjectiveIntroduced` v2    | `objectiveId`, `via: pretest \| explanation \| diagnostic`                                                            |
+| `ExerciseAnswered` v2      | `exerciseId`, `variantId?`, `objectiveId`, `sessionId`, `context`, `correct`, `confidence: 1\|2\|3`, `hintsUsed`, `misconceptionId?`, `durationMs` |
 | `ExplanationSelfChecked`   | `objectiveId`, `checkedItems: number`, `totalItems: number`                                             |
 | `SessionStarted`           | `sessionId`, `plannedMinutes`                                                                           |
 | `SessionCompleted`         | `sessionId`, `completedSteps`                                                                           |
@@ -65,6 +65,8 @@ Reglas:
 - Cambiar el payload de un tipo exige subir `schemaVersion` y mantener la lectura de las versiones anteriores.
 - No se guarda la respuesta textual del usuario salvo que sea necesaria para mostrarla en el historial.
 - `ExerciseAnswered` lleva `sessionId` desde su versión 1: la escalera de dominio cuenta aciertos «en sesiones distintas», y deducir la sesión por el orden del diario falla con sesiones abandonadas o diarios fusionados de dos dispositivos.
+- `context` de `ExerciseAnswered`: `pretest | practice | review | challenge | diagnostic`. En el diagnóstico, `sessionId` agrupa sus respuestas (no hay `SessionStarted`) y `hintsUsed` es siempre 0.
+- **Historial de versiones.** `ObjectiveIntroduced` v2 sumó `via: diagnostic` y `ExerciseAnswered` v2 sumó `context: diagnostic`. Las v2 solo amplían valores: un payload v1 se lee tal cual, sin conversión.
 - Los ids de objetivos y ejercicios se guardan sin territorio. Es seguro porque son únicos en todo el catálogo (regla 14 de `territory-format.md`).
 
 ### Proyecciones (cachés derivadas)
@@ -86,7 +88,7 @@ Reglas de las proyecciones de `progress` (constantes con nombre en su dominio):
 - `Calibration`: tasa de aciertos por nivel de confianza y un puntaje `1 − Σ (nᵢ/N)·|aciertoᵢ − esperadoᵢ|` (error de calibración esperado), con aciertos esperados 1 → 40 %, 2 → 70 %, 3 → 95 %. Con menos de 20 respuestas devuelve `insufficient-data` (sin puntaje) y cuántas faltan. Detalle en `pedagogy.md`.
 - `fading` no se guarda: lo calcula `review` combinando el nivel de `progress` con su retención FSRS y el umbral que define `progress` (`FADING_RETRIEVABILITY_THRESHOLD = 0,9`, igual a la retención objetivo de FSRS).
 
-**Mapeo de respuestas a calificación FSRS** (en el dominio de `review`). Solo alimentan la tarjeta las respuestas en contexto `practice` o `review`:
+**Mapeo de respuestas a calificación FSRS** (en el dominio de `review`). Alimentan la tarjeta las respuestas en contexto `practice` o `review` y los aciertos del diagnóstico:
 
 | Resultado                                       | Calificación FSRS |
 | ----------------------------------------------- | ----------------- |
@@ -94,6 +96,7 @@ Reglas de las proyecciones de `progress` (constantes con nombre en su dominio):
 | Correcto con pistas                             | `Hard`            |
 | Correcto sin pistas, confianza 1 o 2            | `Good`            |
 | Correcto sin pistas, confianza 3                | `Easy`            |
+| Diagnóstico: correcto sin pistas, confianza ≥ 2 | `Hard` (repaso pronto); el resto del diagnóstico no crea tarjeta |
 
 ### Tablas de IndexedDB (Dexie)
 

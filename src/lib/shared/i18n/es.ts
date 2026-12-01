@@ -20,6 +20,18 @@ export const es = {
 		minutes: 'aprox.',
 		todayTitle: 'En la expedición de hoy'
 	},
+	diagnostic: {
+		title: 'Diagnóstico',
+		offer: '¿Ya sabés algo de esto?',
+		knowSome: 'Ya sé algo',
+		fromScratch: 'Empiezo de cero',
+		loading: 'Preparando las preguntas…',
+		question: 'Pregunta',
+		done: '¡Diagnóstico listo!',
+		cleared: 'zonas despejadas',
+		quitConfirm: '¿Salir del diagnóstico? Lo que respondiste queda guardado.',
+		quitNo: 'Seguir respondiendo'
+	},
 	session: {
 		planning: 'Armando tu expedición…',
 		emptyPlan: 'No hay nada para explorar ahora. Volvé más tarde para tus repasos.',
@@ -31,9 +43,6 @@ export const es = {
 		},
 		newZone: 'Zona nueva',
 		recovering: 'Recuperando',
-		probeLupi:
-			'Todavía no viste este tema. Intentalo igual: equivocarte ahora te ayuda a recordarlo después.',
-		reinforceLupi: 'Venís trabado con un tema. Antes reforzamos su base:',
 		next: 'Seguir',
 		understood: 'Entendido',
 		quit: 'Salir',
@@ -74,9 +83,7 @@ export const es = {
 		correct: '¡Bien!',
 		incorrect: 'No era esa.',
 		mirageTitle: 'Espejismo',
-		mirage: 'Estabas seguro, pero no era así',
-		mirageLupi:
-			'Tranqui: los errores que cometés muy seguro son los que mejor se aprenden. Te lo vuelvo a preguntar en unos días.'
+		mirage: 'Estabas seguro, pero no era así'
 	},
 	summary: {
 		title: '¡Expedición completada!',

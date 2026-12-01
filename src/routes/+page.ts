@@ -3,8 +3,13 @@ import { pauseRange } from '#lib/modules/motivation';
 import { DEFAULT_SESSION_MINUTES } from '#lib/modules/study';
 import type { TerritoryId } from '#lib/shared/kernel/ids';
 
-// Inicio: la bienvenida la primera vez y, después, el mapa del territorio elegido.
-export async function load() {
+// Inicio: la bienvenida la primera vez y, después, el mapa del territorio elegido. La promesa no
+// se espera acá: la página muestra un skeleton si la primera carga tarda (ux.md → «Cargas»).
+export function load() {
+	return { home: loadHome().then((loaded) => loaded.home) };
+}
+
+async function loadHome() {
 	try {
 		const app = await getApp();
 		const [journal, catalog] = await Promise.all([

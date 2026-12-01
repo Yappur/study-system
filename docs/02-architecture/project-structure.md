@@ -27,26 +27,30 @@ atlas-one/
 ├── docs/                         # ver README.md
 │
 ├── content/
-│   └── territories/
-│       └── <territory-id>/
-│           ├── territory.json    # el territorio completo
-│           └── assets/           # imágenes SVG del territorio
+│   ├── territories/
+│   │   └── <territory-id>/
+│   │       ├── territory.json    # el territorio completo
+│   │       └── assets/           # imágenes SVG del territorio
+│   └── companions/               # modelos .glb originales de los compañeros (ADR 0006)
 │
 ├── scripts/
-│   └── content/
-│       ├── validate.ts           # pnpm content:validate (solo E/S: lee, imprime, sale)
-│       ├── build.ts              # pnpm content:build (solo E/S: escribe static/content)
-│       ├── validate-catalog.ts   # aplica el esquema y las 14 reglas a todos los territorios
-│       ├── rules/                # una regla o familia de reglas por archivo
-│       ├── numeric-variants.ts   # variantes de ejercicios numéricos (mathjs)
-│       ├── publish-territory.ts  # formato publicado + control del presupuesto
-│       └── __tests__/
+│   ├── content/
+│   │   ├── validate.ts           # pnpm content:validate (solo E/S: lee, imprime, sale)
+│   │   ├── build.ts              # pnpm content:build (solo E/S: escribe static/content)
+│   │   ├── validate-catalog.ts   # aplica el esquema y las 14 reglas a todos los territorios
+│   │   ├── rules/                # una regla o familia de reglas por archivo
+│   │   ├── numeric-variants.ts   # variantes de ejercicios numéricos (mathjs)
+│   │   ├── publish-territory.ts  # formato publicado + control del presupuesto
+│   │   └── __tests__/
+│   └── models/
+│       └── build.ts              # pnpm models:build: comprime los .glb y genera los renders WebP
 │
 ├── database/
 │   └── migrations/               # migraciones generadas por Drizzle (fase 2)
 │
 ├── static/                       # manifest.webmanifest, icons/, fuentes
-│   └── content/                  # generado por content:build (ignorado por git)
+│   ├── content/                  # generado por content:build (ignorado por git)
+│   └── companions/               # generado por models:build: .glb comprimidos + .webp (ignorado)
 │
 ├── tests/
 │   └── e2e/                      # Playwright; un archivo por flujo
@@ -69,12 +73,14 @@ atlas-one/
     └── lib/
         ├── composition/          # raíz de composición (único lugar que instancia adaptadores)
         │   ├── browser.ts
+        │   ├── dexie-stores.ts   # adaptadores Dexie, cargados con import() (ADR 0005)
         │   ├── server.ts
         │   └── testing.ts
         │
         ├── shared/
         │   ├── kernel/           # Result, Id, Clock, IdGenerator, errores base
-        │   ├── ui/               # componentes de diseño genéricos (Button, Card, ProgressRing)
+        │   ├── ui/               # componentes de diseño genéricos (Button, Card, Skeleton)
+        │   ├── companion/        # catálogo de compañeros, sus frases, render WebP y contexto
         │   ├── styles/           # app.css: @import de Tailwind + tokens en @theme
         │   └── i18n/             # textos de interfaz que se repiten (es.ts)
         │

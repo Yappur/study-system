@@ -12,6 +12,12 @@
 			"runtimeExecutable": "python",
 			"runtimeArgs": ["-m", "http.server", "5180", "--directory", "docs/01-product/ux"],
 			"port": 5180
+		},
+		{
+			"name": "atlas-preview",
+			"runtimeExecutable": "pnpm",
+			"runtimeArgs": ["preview", "--port", "4173", "--strictPort"],
+			"port": 4173
 		}
 	]
 }
