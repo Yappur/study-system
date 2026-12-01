@@ -5,7 +5,7 @@ Un territorio es un archivo `content/territories/<territory-id>/territory.json`.
 ## Identificadores
 
 - `kebab-case`, en español, sin tildes: `seno-y-coseno`, `descomponer-vector`.
-- Únicos dentro del territorio.
+- Únicos dentro del territorio; los de objetivos y ejercicios, únicos en todo el catálogo (regla 14).
 - Referencias a otro territorio: `<territory-id>:<id>` (por ejemplo `algebra-base:despejar-ecuacion-lineal`).
 - **Estables para siempre.** Ver `data-model.md`.
 
@@ -134,5 +134,8 @@ Los `numeric` llegan a la app ya con variantes resueltas: `{ variantId, prompt, 
 **Calidad numérica**
 12. Las variantes de `numeric` evalúan sin error y con valores finitos.
 13. Ningún `commonWrongAnswer` coincide con la respuesta correcta en ninguna variante.
+
+**Catálogo**
+14. Los ids de objetivos y de ejercicios son únicos en **todo el catálogo**, no solo dentro del territorio. El diario del usuario los guarda sin el prefijo del territorio (`data-model.md`), así que un id repetido mezclaría el progreso de dos objetivos distintos.
 
 Un territorio solo pasa a `published` si valida sin errores **y** pasó la revisión humana de `content-authoring.md`.
