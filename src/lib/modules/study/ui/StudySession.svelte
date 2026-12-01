@@ -9,19 +9,17 @@
 	import SessionSummary from './SessionSummary.svelte';
 	import { type ShownStep, type StudyApi, StudyFlow } from './session-state.svelte';
 
-	type ExerciseStep = Extract<ShownStep, { kind: 'exercise' }>;
-
 	interface Props {
 		api: StudyApi;
 		mapHref: (territoryId: string) => string;
 		/**
-		 * Lo que se muestra junto a un ejercicio, por ejemplo «Seguir con tu IA». Lo provee la
-		 * ruta: study no conoce a assist (modules.md).
+		 * Lo que acompaña a una explicación o a un ejercicio, por ejemplo «Seguir con tu IA». Lo
+		 * provee la ruta: study no conoce a assist (modules.md).
 		 */
-		exerciseAside?: Snippet<[ExerciseStep, CheckResult | undefined]>;
+		stepAside?: Snippet<[ShownStep, CheckResult | undefined]>;
 	}
 
-	let { api, mapHref, exerciseAside }: Props = $props();
+	let { api, mapHref, stepAside }: Props = $props();
 
 	// La sesión vive mientras viva el componente: se arma una vez con la API recibida.
 	const flow = new StudyFlow(untrack(() => api));
@@ -67,7 +65,9 @@
 
 		{#key view.shownAt}
 			{#if view.prepared.kind === 'explanation'}
-				<ExplanationStep details={view.prepared.details} busy={view.saving} onDone={() => flow.read()} />
+				{@const explanation = view.prepared}
+				<ExplanationStep details={explanation.details} busy={view.saving} onDone={() => flow.read()} />
+				{@render stepAside?.(explanation, undefined)}
 			{:else}
 				{@const prepared = view.prepared}
 				<ExerciseView
@@ -77,7 +77,7 @@
 					onSelfCheck={(checked) => flow.selfCheck(checked)}
 				>
 					{#snippet aside()}
-						{@render exerciseAside?.(prepared, view.name === 'step' ? view.result?.check : undefined)}
+						{@render stepAside?.(prepared, view.name === 'step' ? view.result?.check : undefined)}
 					{/snippet}
 				</ExerciseView>
 

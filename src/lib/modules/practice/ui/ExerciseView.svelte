@@ -70,6 +70,7 @@
 			{locked}
 			onSubmit={onSelfCheck}
 		/>
+		{@render aside?.()}
 	{:else}
 		<form class="flex flex-col gap-4" onsubmit={submit}>
 			{#if exercise.type === 'single_choice'}
