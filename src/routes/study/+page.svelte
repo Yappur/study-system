@@ -56,7 +56,7 @@
 {#await getApp()}
 	<p class="text-muted">{es.app.loading}</p>
 {:then app}
-	<StudySessionView api={app.study} exitHref="/" onExit={() => goto('/')}>
+	<StudySessionView api={app.study} exitHref="/island" onExit={() => goto('/island')}>
 		{#snippet stepAside(shown, check)}
 			<ContinueWithAI context={handoff(shown, check)} />
 		{/snippet}

@@ -10,4 +10,8 @@
 			{es.map.state[state]}
 		</li>
 	{/each}
+	<li class="inline-flex items-center gap-1.5">
+		<span class="size-3 rounded-sm bg-violet" aria-hidden="true"></span>
+		Dominada
+	</li>
 </ul>

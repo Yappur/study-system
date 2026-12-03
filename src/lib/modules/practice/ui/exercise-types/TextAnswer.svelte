@@ -17,7 +17,7 @@
 <div class="flex flex-col gap-2">
 	<label for="answer-{id}" class="text-sm font-semibold text-muted">{es.exercise.answerLabel}</label>
 	<div
-		class="flex min-h-14 items-center gap-2 rounded-field border border-line bg-surface px-4 focus-within:border-primary"
+		class="flex min-h-14 items-center gap-2 rounded-field border border-line bg-surface px-4 focus-within:border-progress"
 	>
 		<input
 			id="answer-{id}"

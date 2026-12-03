@@ -16,27 +16,38 @@ Se definen una sola vez en `shared/styles/app.css` (`@theme` de Tailwind). Prohi
 
 | Token            | Valor     | Uso                                                   |
 | ---------------- | --------- | ----------------------------------------------------- |
-| `bg`             | `#081326` | Fondo de la app (azul marino profundo)                |
-| `bg-deep`        | `#060E1C` | Fondo del mapa, fondos hundidos                       |
-| `surface`        | `#0F203B` | Tarjetas, hojas inferiores                            |
-| `surface-2`      | `#152B4C` | Elementos dentro de tarjetas (stats, chips)           |
-| `line`           | `#21395E` | Bordes                                                |
-| `grid`           | `#1A3153` | Líneas de la grilla del mapa, separadores             |
-| `text`           | `#F3EBDD` | Texto principal                                       |
-| `text-soft`      | `#C9D1DE` | Texto secundario largo                                |
-| `muted`          | `#A9B4C6` | Etiquetas, texto auxiliar                             |
-| `primary`        | `#FF8A3D` | Botón principal, zonas conquistadas, acentos          |
-| `primary-ink`    | `#1F0E02` | Texto sobre `primary`                                 |
-| `primary-soft`   | `#FFB27A` | Hover, "se está borrando" en texto                    |
-| `progress`       | `#4FD1C5` | Zonas en curso, calibración                           |
-| `progress-fill`  | `#1F4D5C` | Relleno de zonas en curso                             |
-| `mirage`         | `#FF6B8B` | Espejismos (error con alta confianza)                 |
+| `bg`             | `#0A1B4A` | Fondo de la app (mar profundo)                        |
+| `bg-deep`        | `#081538` | Fondos hundidos                                       |
+| `surface`        | `#112B66` | Paneles, hojas inferiores                             |
+| `surface-2`      | `#183A7E` | Elementos dentro de paneles (stats, chips)            |
+| `line`           | `#2A4A8F` | Bordes                                                |
+| `grid`           | `#1C3A78` | Líneas de la grilla del mapa, separadores             |
+| `sea-top` / `sea-mid` / `sea-deep` | `#2B7DE6` / `#1550B8` / `#0C2F7E` | Degradado del mar detrás del mapa |
+| `text`           | `#FFF6E3` | Texto principal (crema)                               |
+| `text-soft`      | `#D5E1FF` | Texto secundario largo                                |
+| `muted`          | `#B9C7F2` | Etiquetas, texto auxiliar                             |
+| `primary`        | `#FF7A3D` | Botón principal (coral), acentos                      |
+| `primary-ink`    | `#2B0D00` | Texto sobre `primary`                                 |
+| `primary-soft`   | `#FFA062` | Hover                                                 |
+| `primary-edge`   | `#FFB48A` | Borde claro de elementos `primary`                    |
+| `primary-depth`  | `#C4501A` | Relieve de 4 px del botón principal                   |
+| `sun`            | `#FFC83D` | Progreso, XP, zona en progreso (con `sun-ink` `#3A2600` encima) |
+| `leaf`           | `#4ED16B` | Zona completada (con `leaf-ink` `#0B3A1B` encima)     |
+| `violet`         | `#9B7BFF` | Zona dominada                                         |
+| `sand`           | `#F6E2AC` | Zona desbloqueada                                     |
+| `mist`           | `#C5D0F0` | Zona bajo la niebla                                   |
+| `progress`       | `#22D3C5` | Zonas en curso en listas, calibración                 |
+| `progress-fill`  | `#0F5A6B` | Relleno de zonas en curso                             |
+| `mirage`         | `#FF5C8A` | Espejismos (error con alta confianza)                 |
 | `erode`          | `#8A5A3A` + rayado `#5A3720` | Zonas que se están borrando     |
-| `fog-tile`       | `#0D1C34` | Hexágonos bajo la niebla                              |
+| `fog-tile`       | `#0D2354` | Hexágonos bajo la niebla (mapa SVG de respaldo)       |
 
-- **Tipografía:** títulos en **Bricolage Grotesque** (700–800), texto en **Inter** (400–700). Los archivos van dentro de la app (`@fontsource-variable`, solo latín) con `font-display: swap`, para que se vean sin red.
-- **Radios:** botones y campos 16px, tarjetas 20–24px, chips 99px.
-- **Botón principal:** 56px de alto, ancho completo en móvil, `primary` con texto `primary-ink`, 17px, Bricolage 700.
+Los estados del terreno del mapa 3D (ADR 0007) usan `mist` (no explorado), `sand` (desbloqueado), `sun` (en progreso), `leaf` (completado) y `violet` (dominado); los laterales de cada prisma son la misma cara oscurecida.
+
+- **Tipografía:** títulos en **Unbounded** (600–800, números y nivel incluidos), texto en **DM Sans** (400–700). Los archivos van dentro de la app (`@fontsource-variable`, solo latín) con `font-display: swap`, para que se vean sin red.
+- **Radios:** botones y campos 16px, paneles 22px, chips 99px.
+- **Relieve:** solo el botón principal lo tiene (4 px, `primary-depth`). El volumen lo aporta el mapa; nada de sombras ni brillos decorativos en el resto.
+- **Botón principal:** 56px de alto, ancho completo en móvil, `primary` con texto `primary-ink`, 17px, DM Sans 700.
 - **Área táctil mínima:** 44×44px.
 - **Íconos:** SVG de trazo (2px, extremos redondeados), nunca emoji.
 
@@ -61,6 +72,8 @@ El usuario elige quién lo acompaña. Por defecto es Lupi. El compañero reempla
 - El compañero elegido es una preferencia local del dispositivo (no un evento del diario): no se sincroniza.
 
 ## El mapa hexagonal
+
+> **Mapa 3D (ADR 0007, Etapa 2):** la pantalla de la isla dibuja cada zona como un prisma hexagonal, más alto cuanto más difícil (nivel más exigente de sus objetivos y profundidad en los prerrequisitos), con cámara isométrica fija. Colores por terreno: no explorado `mist`, desbloqueado `sand`, en progreso `sun`, completado `leaf`, dominado `violet`; elegir una zona la eleva y abre su tarjeta. Se carga con `import()`. Sin WebGL2, con poca memoria, con ahorro de datos o si el contexto se pierde, se muestra el mapa SVG descrito abajo, que también usa estos colores. **Niebla 3D (Etapa 3):** cada zona bloqueada lleva dos nubes (un `InstancedMesh`) que se mecen apenas, a pocos cuadros por segundo y solo con la pantalla visible. Al volver a la isla con zonas que antes estaban bajo la niebla y ahora no (la comparación se guarda en `sessionStorage`, es solo de la vista), las nubes se disipan en ~0,7 s y el hexágono emerge desde abajo. Con movimiento reducido no hay deriva ni disipado: la niebla aparece ya despejada. **Compañero en el mapa (Etapa 4):** el GLB elegido se para en la zona en curso (o en la que elegís, si ya se puede pisar: nunca entra en la niebla) con su sombra. Los modelos no tienen esqueleto ni animaciones, así que todo es movimiento del cuerpo entero (`domain/pet-motion.ts`): respira, salta en arco de un hexágono al otro, celebra con dos saltos, una vuelta y un pulso en el suelo las zonas conquistadas desde la última visita, y a los 15 s sin tocar el mapa se agacha a descansar; a los 45 s se queda quieto y el mapa deja de redibujarse hasta que alguien lo toque. Hasta que el modelo carga se ve su render. Con movimiento reducido no salta ni respira.
 
 - Grilla de hexágonos *pointy-top*, filas impares desplazadas medio hexágono. Cada **concepto** es una zona (un hexágono). Los hexágonos fuera del territorio se dibujan solo como contorno `grid` (mar sin cartografiar).
 - La posición de cada concepto se calcula **de forma determinista** a partir del grafo de prerrequisitos (los conceptos raíz abajo a la izquierda; cada nivel de prerrequisitos se aleja). La función vive en el dominio de `motivation` y tiene test.
@@ -102,6 +115,8 @@ Arriba: "Tu territorio", nombre, barra de progreso "N de M zonas" y chip de rach
 - Abajo: "Necesito una pista" (secundario) y **"Comprobar"**.
 
 ### 4. Respuesta
+
+> **Etapa 5:** el acierto es una tarjeta `leaf` con el compañero que entra con un saltito (`pop`, 420 ms) y «¡Bien!»; la correcta se marca en `leaf`; el indicador de etapas es una barra de 10 px en `sun`; las pistas y la explicación van en `sun`; la opción elegida se resalta en `progress`. XP y niveles no existen en los datos y no se muestran.
 - **Acierto:** tarjeta `progress`, "¡Bien!" + por qué es correcto en una línea. Pendiente: el formato del territorio todavía no tiene ese texto por ejercicio, así que hoy se muestra solo "¡Bien!".
 - **Error:** tarjeta neutra con tu respuesta tachada, la correcta y la explicación del error típico detectado.
 - **Espejismo** (error con "Estoy seguro"): tarjeta `mirage`, "Estabas seguro, pero no era así", explicación del error típico con apoyo visual si existe, y el compañero triste con su frase.
@@ -114,7 +129,7 @@ El compañero en 3D (diferido; mientras carga, su render), mapa chico con las zo
 Se llega desde la bienvenida (después de elegir territorio) y desde **Perfil** (que por ahora solo tiene esto, con el título "Tu compañero").
 - Carrusel de un personaje por vez sobre fondo `bg-deep`: el compañero en 3D girando lento, flechas a los costados (44×44), puntos abajo y flechas del teclado.
 - Arrastrar sobre el modelo lo hace girar; deslizar sobre el nombre y la frase cambia de personaje.
-- Debajo: nombre (Bricolage 800), especie (`progress`, mayúsculas chicas) y su frase de presentación.
+- Debajo: nombre (Unbounded 800), especie (`progress`, mayúsculas chicas) y su frase de presentación.
 - Iluminación que combina con el azul marino: luz de cielo fría y suelo `bg`, luz principal cálida (`primary-soft`) y contraluz `progress` (`shared/companion/stage.ts`; el render WebP usa la misma).
 - Botón principal: "Elegir a {nombre}" (en Perfil, "Seguir con {nombre}" si ya es el elegido; en la bienvenida, "Explorar con {nombre}").
 - Con `prefers-reduced-motion: reduce` no gira solo; el arrastre sigue funcionando.

@@ -16,10 +16,10 @@
 	{#each exercise.options as option (option.id)}
 		<!-- biome-ignore lint/a11y/noLabelWithoutControl: el texto llega por MathText, que Biome no ve. -->
 		<label
-			class="flex min-h-12 cursor-pointer items-center gap-3 rounded-field border border-line bg-surface px-4 py-3 has-checked:border-primary has-checked:bg-primary/10 has-focus-visible:outline-2 has-focus-visible:outline-primary"
+			class="flex min-h-12 cursor-pointer items-center gap-3 rounded-field border border-line bg-surface px-4 py-3 has-checked:border-progress has-checked:bg-progress/15 has-focus-visible:outline-2 has-focus-visible:outline-text"
 		>
 			<input
-				class="size-4 accent-primary"
+				class="size-4 accent-progress"
 				type="radio"
 				name="option-{exercise.id}"
 				value={option.id}

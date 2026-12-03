@@ -85,7 +85,7 @@
 			{@const style = ZONE_STYLE[zone.state]}
 			<polygon
 				points={hexPoints(zone, HEX_SIZE - 3)}
-				class="{style.hex} {glow.includes(zone.conceptId) ? 'zone-glow' : ''}"
+				class="{zone.mastered ? 'fill-violet stroke-text/50' : style.hex} {glow.includes(zone.conceptId) ? 'zone-glow' : ''}"
 				fill={zone.state === 'eroding' ? `url(#${ref('erode')})` : undefined}
 				stroke-width={selected === zone.conceptId ? 4 : 2}
 				stroke-dasharray={style.dashed ? '5 4' : undefined}
@@ -116,11 +116,11 @@
 		{/if}
 
 		{#if flag && flag.conceptId !== current?.conceptId}
-			<g class="stroke-primary-ink" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+			<g class="stroke-leaf-ink" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
 				<path d="M{flag.x - 6} {flag.y + 11} V{flag.y - 12}" fill="none" />
 				<path
 					d="M{flag.x - 6} {flag.y - 12} H{flag.x + 8} L{flag.x + 4} {flag.y - 6} L{flag.x + 8} {flag.y} H{flag.x - 6}"
-					class="fill-primary-ink"
+					class="fill-leaf-ink"
 				/>
 			</g>
 		{/if}

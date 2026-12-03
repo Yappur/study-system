@@ -31,9 +31,11 @@
 
 <div role="status" class="flex flex-col gap-4">
 	{#if check.correct}
-		<div class="flex items-center gap-3 rounded-card border border-progress bg-progress-fill/50 p-5">
-			<CircleCheck size={28} class="shrink-0 text-progress" aria-hidden="true" />
-			<p class="font-display text-2xl font-extrabold">{es.feedback.correct}</p>
+		<div class="flex items-center gap-3 rounded-card border border-leaf/60 bg-leaf/15 p-4">
+			<Companion size={64} class="pop shrink-0" />
+			<p class="flex flex-1 items-center gap-2 font-display text-2xl font-extrabold">
+				<CircleCheck size={26} class="shrink-0 text-leaf" aria-hidden="true" />{es.feedback.correct}
+			</p>
 		</div>
 	{:else}
 		<div
@@ -42,7 +44,7 @@
 				: 'border-line bg-surface'}"
 		>
 			{#if mirage}
-				<p class="inline-flex items-center gap-1.5 text-xs font-bold tracking-wide text-mirage uppercase">
+				<p class="inline-flex items-center gap-1.5 text-xs font-bold text-mirage">
 					<TriangleAlert size={14} aria-hidden="true" />{es.feedback.mirageTitle}
 				</p>
 			{/if}
@@ -58,9 +60,9 @@
 						</div>
 					{/if}
 					{#if correct}
-						<div class="rounded-field border border-primary p-3 {yours ? '' : 'col-span-2'}">
+						<div class="rounded-field border border-leaf p-3 {yours ? '' : 'col-span-2'}">
 							<p class="text-xs text-muted">Correcta</p>
-							<p class="text-lg font-semibold text-primary"><MathText text={correct} /></p>
+							<p class="text-lg font-semibold text-leaf"><MathText text={correct} /></p>
 						</div>
 					{/if}
 				</div>
@@ -82,3 +84,16 @@
 		{/if}
 	{/if}
 </div>
+
+<style>
+	/* La mascota aparece con un salto chico al acertar; con movimiento reducido no se anima. */
+	:global(.pop) {
+		animation: pop 420ms cubic-bezier(0.2, 1.4, 0.4, 1) both;
+	}
+	@keyframes pop {
+		from {
+			opacity: 0;
+			transform: scale(0.6) translateY(8px);
+		}
+	}
+</style>

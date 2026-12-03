@@ -67,6 +67,14 @@ describe('getTerritoryView', () => {
 		expect(view.count).toMatchObject({ conquered: 1, open: 1 });
 	});
 
+	it('cada zona trae su altura (más alta cuanto más adentro) y arranca sin dominar', async () => {
+		const core = createTestCore({ territories: [territory] });
+		const zones = (await viewOf(core)).zones;
+		const tier = (id: string) => zones.find((z) => z.conceptId === id)?.tier ?? 0;
+		expect(tier('radianes')).toBeGreaterThanOrEqual(tier('grados'));
+		expect(zones.every((z) => z.tier >= 1 && z.tier <= 4 && !z.mastered)).toBe(true);
+	});
+
 	it('lo conquistado se erosiona si no se repasa', async () => {
 		const core = createTestCore({ territories: [territory] });
 		await answer(core, GRADOS, 's1');

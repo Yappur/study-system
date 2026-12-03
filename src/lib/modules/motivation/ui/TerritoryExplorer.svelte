@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { es } from '#lib/shared/i18n/es';
 	import type { TerritoryView } from '../application/get-territory-view.use-case';
-	import HexMap from './HexMap.svelte';
+	import IslandMap from './IslandMap.svelte';
 	import MapLegend from './MapLegend.svelte';
 	import ZoneCard from './ZoneCard.svelte';
 	import ZoneList from './ZoneList.svelte';
@@ -37,7 +37,7 @@
 
 	{#if mode === 'map'}
 		<div class="relative overflow-hidden rounded-card border border-line bg-bg-deep">
-			<HexMap {view} {selected} onSelect={select} />
+			<IslandMap {view} {selected} onSelect={select} />
 			{#if zone}
 				<div class="absolute inset-x-3 top-3">
 					<ZoneCard {zone} onClose={() => (selected = null)} />

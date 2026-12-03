@@ -33,8 +33,8 @@
 		<p class="text-text-soft"><MathText text={details.objective.statement} /></p>
 	</header>
 
-	<div class="rounded-card border border-primary/40 bg-primary/10 p-4">
-		<h3 class="text-xs font-bold tracking-wide text-primary uppercase">
+	<div class="rounded-card border border-sun/40 bg-sun/10 p-4">
+		<h3 class="text-xs font-bold text-sun">
 			{es.explanation.whyItMatters}
 		</h3>
 		<p class="mt-1"><MathText text={details.concept.whyItMatters} /></p>

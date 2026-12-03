@@ -10,6 +10,7 @@ export {
 } from './application/get-territory-view.use-case';
 export type { NodeState } from './domain/node-state';
 export { pauseRange, type Streak } from './domain/streak';
+export { default as Archipelago } from './ui/Archipelago.svelte';
 export { default as CompanionPicker } from './ui/CompanionPicker.svelte';
 export { default as CompanionView } from './ui/CompanionView.svelte';
 export { default as ExpeditionPanel } from './ui/ExpeditionPanel.svelte';

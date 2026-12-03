@@ -103,9 +103,9 @@
 				<ul class="flex flex-col gap-2" aria-live="polite">
 					{#each hints as hint, index (index)}
 						<li
-							class="flex gap-2 rounded-field border border-primary/50 bg-primary/10 px-4 py-3 text-sm text-text-soft"
+							class="flex gap-2 rounded-field border border-sun/50 bg-sun/10 px-4 py-3 text-sm text-text-soft"
 						>
-							<Lightbulb size={18} class="mt-0.5 shrink-0 text-primary" aria-hidden="true" />
+							<Lightbulb size={18} class="mt-0.5 shrink-0 text-sun" aria-hidden="true" />
 							<span><MathText text={hint} /></span>
 						</li>
 					{/each}

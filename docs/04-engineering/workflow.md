@@ -11,7 +11,8 @@
 
 Trabajá en **rebanadas verticales**: una capacidad completa y pequeña (dominio → caso de uso → adaptador → UI → composición → ruta) en lugar de una capa entera de una vez.
 
-- Un commit por funcionalidad o módulo, no por capa.
+- Sin ramas, commits ni merges: trabajá sobre la rama actual y dejá los cambios sin commitear. Los commits los hace el dueño del proyecto.
+- No conviertas finales de línea ni reformatees archivos que no tocaste.
 - Tests según `conventions.md` → «Tests». No hace falta escribirlos primero.
 - Respuestas cortas entre pasos.
 
@@ -24,14 +25,14 @@ pnpm test    # unitarios y casos de uso
 
 Y además:
 
-- Si tocaste la UI de estudio, corré el e2e de sesión offline (`pnpm test:e2e`).
+- Corré los e2e (`pnpm test:e2e`) solo si el cambio toca una pantalla o un flujo cubierto por ellos.
 - Si escribiste componentes Svelte, pasá `svelte-autofixer` una sola vez al final del bloque.
-- Si agregaste una dependencia, actualizá `stack.md` y medí el bundle.
+- Si agregaste una dependencia, actualizá `stack.md`. Medí el bundle solo si agregaste una dependencia o cargás algo pesado.
 - Si tomaste una decisión que cuesta mucho revertir, escribí un ADR en `docs/adr/`. Para el resto, una línea en el documento correspondiente.
 - Si cambiaste el comportamiento de un módulo, actualizá `modules.md`.
 - Marcá el avance en `roadmap.md`.
-- Las guías de `docs/05-learning/` son opcionales: solo si se piden.
-- Cerrá con un resumen de 10 líneas como máximo.
+- No actualices `docs/05-learning/`.
+- Cerrá con un resumen de 5 líneas como máximo.
 
 ## Qué hacer ante la duda
 

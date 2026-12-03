@@ -101,6 +101,7 @@ Reglas que lo hacen posible:
 - Las proyecciones se actualizan de forma incremental con cada evento nuevo; el recálculo completo es solo para recuperación.
 - El mapa se renderiza en SVG mientras haya ≤ 300 nodos visibles. Pasar a Canvas o WebGL requiere un ADR y una medición que lo justifique.
 - Las rutas y los territorios se cargan de forma diferida.
+- **Mapa de la isla en 3D, diferido y con respaldo** (ADR 0007): prismas en un `InstancedMesh`, renderizado a demanda y el mapa SVG como respaldo en dispositivos sin WebGL2, con poca memoria o con ahorro de datos.
 - **3D solo diferido** (ADR 0006): Three.js y Threlte se cargan con `import()` y solo en la bienvenida, la elección de compañero (Perfil) y el fin de la expedición, sin bloquear la interacción: mientras tanto se ve el render WebP. Ninguna ruta los tiene en su JS inicial; el resto de las pantallas usa el WebP.
 - La raíz de composición importa los casos de uso por su archivo interno, no por el `index.ts` del módulo: los `index.ts` exportan componentes Svelte y meterían toda esa UI en el JS inicial de cada ruta.
 - Dexie y ts-fsrs se cargan con `import()` al armar la app (`composition/dexie-stores.ts`, ADR 0005): están fuera del JS inicial y se descargan en paralelo.

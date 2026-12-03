@@ -20,7 +20,7 @@
 	<div class="grid grid-cols-3 gap-2">
 		{#each levels as level (level)}
 			<label
-				class="flex min-h-12 cursor-pointer items-center justify-center rounded-field border border-line bg-surface-2 px-2 py-2 text-center text-sm font-semibold has-checked:border-text has-checked:bg-text has-checked:text-bg has-focus-visible:outline-2 has-focus-visible:outline-primary"
+				class="flex min-h-12 cursor-pointer items-center justify-center rounded-field border border-line bg-surface-2 px-2 py-2 text-center text-sm font-semibold has-checked:border-text has-checked:bg-text has-checked:text-bg has-focus-visible:outline-2 has-focus-visible:outline-text"
 			>
 				<input class="sr-only" type="radio" name="confidence-{id}" value={level} bind:group={value} />
 				<span>{es.confidence.labels[level]}</span>

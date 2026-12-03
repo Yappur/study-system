@@ -8,12 +8,11 @@ export const es = {
 		loading: 'Cargando…',
 		contentUnavailable:
 			'No se pudo leer el contenido. Si es la primera vez que abrís la app, conectate una vez a internet.',
-		noTerritory: 'Todavía no hay territorios publicados.',
+		noTerritory: 'Todavía no hay islas publicadas.',
 		storageUnavailable:
 			'No se pudo abrir el almacenamiento del dispositivo. Revisá que el navegador permita guardar datos (el modo privado puede impedirlo) y recargá.'
 	},
 	home: {
-		yourTerritory: 'Tu territorio',
 		explore: 'Explorar hoy',
 		toRecover: 'para recuperar',
 		newZones: 'zonas nuevas',
@@ -106,7 +105,7 @@ export const es = {
 		mastered: 'Dominado'
 	},
 	map: {
-		title: 'Tu territorio',
+		title: 'Tu isla',
 		viewMap: 'Mapa',
 		viewList: 'Lista',
 		state: {

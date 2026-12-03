@@ -73,14 +73,17 @@ pnpm db:migrate        # aplica migraciones del servidor de sincronización
 
 - Los tests pasan (qué se testea: `conventions.md` → «Tests») y `pnpm check` queda limpio.
 - El funcionamiento offline sigue intacto.
-- Se respeta el presupuesto de performance.
+- Se respeta el presupuesto de performance (el bundle se mide solo si se agregó una dependencia o se carga algo pesado).
 - Si cambió una decisión, se actualizó el documento correspondiente (ADR solo si cuesta mucho revertirla).
 
 ## Forma de trabajo
 
 Resumen de `docs/04-engineering/workflow.md`: entender → planificar corto → implementar en rebanadas verticales chicas → verificar → documentar lo mínimo.
 
-- Un commit por funcionalidad o módulo, no por capa.
+- **Sin ramas, commits ni merges.** Se trabaja siempre sobre la rama actual y los cambios quedan sin commitear: los commits los hace el dueño del proyecto.
+- e2e solo si el cambio toca una pantalla o un flujo cubierto por ellos.
+- El bundle se mide solo si se agrega una dependencia o se carga algo pesado.
+- No se convierten finales de línea ni se reformatean archivos que no se tocaron.
 - `svelte-autofixer` una sola vez al final de cada bloque.
-- Las guías de `docs/05-learning/` son opcionales: solo si se piden.
-- Respuestas cortas entre pasos y un resumen final de 10 líneas como máximo.
+- `docs/05-learning/` no se actualiza.
+- Respuestas cortas entre pasos y un resumen final de 5 líneas como máximo.

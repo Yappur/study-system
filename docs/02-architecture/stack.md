@@ -20,7 +20,9 @@ Al inicializar el proyecto se usa la **última versión estable** de cada herram
 | Estilos                    | **Tailwind CSS v4** (plugin de Vite) con tokens en `@theme` | Cero runtime (genera CSS en build), conocido por el autor y por la IA. Se agrega con `npx sv add tailwindcss`. | CSS puro con variables (válido, pero más lento de escribir para el autor). |
 | Componentes base           | **Bits UI / shadcn-svelte** (solo los componentes que se usen, copiados al proyecto) | Accesibles, sin estilos impuestos, se integran con Tailwind. | Librerías de componentes completas (peso y estilos ajenos). |
 | Íconos                     | **@lucide/svelte**                          | Mismos íconos que lucide-react; se importan de a uno.                                         | —                                            |
-| Fuentes                    | **@fontsource-variable** (Inter y Bricolage Grotesque), solo el subconjunto latino | Los archivos van dentro de la app y el service worker los guarda: se ven sin red y sin pedirle nada a Google. | Google Fonts (sin red se pierden y suman un tercero). |
+| Fuentes                    | **@fontsource-variable** (Unbounded y DM Sans), solo el subconjunto latino | Los archivos van dentro de la app y el service worker los guarda: se ven sin red y sin pedirle nada a Google. | Google Fonts (sin red se pierden y suman un tercero). |
+
+Las fuentes pasaron a **Unbounded** (títulos) y **DM Sans** (texto), también con `@fontsource-variable` y solo el subconjunto latino. Animación: primero las transiciones nativas de Svelte 5 y CSS; **Motion** solo si un gesto o una física no se resuelve bien con eso. El mapa 3D usa Threlte y three como el compañero (ADR 0007).
 
 ## Servidor (fase 2)
 

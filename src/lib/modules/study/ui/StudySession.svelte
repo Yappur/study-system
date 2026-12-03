@@ -95,7 +95,7 @@
 						aria-current={i === current ? 'step' : undefined}
 						data-phase={stage}
 					>
-						<span class="h-1.5 rounded-chip {i <= current ? 'bg-primary' : 'bg-surface-2'}"></span>
+						<span class="h-2.5 rounded-chip {i <= current ? 'bg-sun' : 'bg-surface-2'}"></span>
 						{es.session.stage[stage]}
 					</li>
 				{/each}
@@ -130,8 +130,8 @@
 					{#if !view.result || explain}
 						<p
 							class="self-start rounded-chip px-3 py-1 text-xs font-bold {recovering
-								? 'bg-primary/15 text-primary'
-								: 'bg-progress-fill text-progress'}"
+								? 'bg-sand/20 text-sand'
+								: 'bg-progress/20 text-progress'}"
 						>
 							{recovering ? es.session.recovering : es.session.newZone} · {prepared.details.concept.title}
 						</p>

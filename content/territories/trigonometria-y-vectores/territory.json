@@ -2,7 +2,7 @@
 	"id": "trigonometria-y-vectores",
 	"title": "Trigonometría y vectores",
 	"summary": "Las herramientas para describir ángulos, direcciones y magnitudes.",
-	"version": 1,
+	"version": 2,
 	"status": "draft",
 	"concepts": [
 		{
@@ -422,6 +422,175 @@
 				"formal": "Velocidad respecto del suelo: $\\vec v_{suelo}=\\vec v_{propia}+\\vec v_{medio}$. Equilibrio de una partícula: $\\sum\\vec F=\\vec 0$, es decir, $\\sum F_x=0$ y $\\sum F_y=0$.",
 				"limits": "El modelo trata los objetos como puntos y las velocidades como constantes. En cuerpos extensos, además de la suma de fuerzas hay que considerar que no produzcan giro, y a velocidades cercanas a la de la luz las velocidades no se suman así."
 			}
+		},
+		{
+			"id": "razones-reciprocas",
+			"title": "Secante, cosecante y cotangente",
+			"summary": "Las tres razones recíprocas de seno, coseno y tangente.",
+			"whyItMatters": "El examen usa cosec, sec y cotg con ángulos notables y en las identidades.",
+			"explanations": {
+				"intuition": "Además del seno, el coseno y la tangente, hay tres razones más que son sus inversas multiplicativas: la cosecante (inversa del seno), la secante (inversa del coseno) y la cotangente (inversa de la tangente). No dicen nada nuevo, pero simplifican muchas expresiones.",
+				"analogy": "Es como medir la misma pendiente \"subiendo por cada metro que avanzo\" o \"avanzando por cada metro que subo\": la primera es la tangente y la segunda la cotangente; cada una es la inversa de la otra.",
+				"example": "En un triángulo rectángulo con cateto opuesto 3, adyacente 4 e hipotenusa 5: sen α = 3/5 y cosec α = 5/3; cos α = 4/5 y sec α = 5/4; tg α = 3/4 y cotg α = 4/3.",
+				"formal": "$\\csc\\alpha=\\frac1{\\sin\\alpha}$, $\\sec\\alpha=\\frac1{\\cos\\alpha}$, $\\cot\\alpha=\\frac1{\\tan\\alpha}=\\frac{\\cos\\alpha}{\\sin\\alpha}$. Están definidas cuando el denominador no es cero. Se cumple $\\tan\\alpha\\cdot\\cot\\alpha=1$.",
+				"limits": "El nombre \"cosecante\" puede confundir: no es la inversa del coseno (esa es la secante) sino del seno. Tampoco hay que confundir el recíproco (1/sen α) con la función inversa (arcsen), que da el ángulo."
+			}
+		},
+		{
+			"id": "razones-en-ejes-y-angulos-notables",
+			"title": "Razones exactas en los ejes y en los ángulos notables",
+			"summary": "Valores exactos de las seis razones en 0, π/6, π/4, π/3, π/2 y en los ángulos de cualquier cuadrante que se reducen a ellos.",
+			"whyItMatters": "Es el cálculo que se repite en las ecuaciones y en las identidades del examen.",
+			"explanations": {
+				"intuition": "Los ángulos 0, π/6, π/4, π/3, π/2 y sus múltiplos aparecen una y otra vez, así que conviene conocer sus razones con valores exactos. Con ayuda del círculo trigonométrico se obtienen también los valores en los otros cuadrantes: se reduce al ángulo agudo equivalente y se pone el signo que corresponde al cuadrante.",
+				"analogy": "Es como conocer la hora en un reloj de pared: no hace falta calcular cada vez; en las marcas principales (12, 3, 6, 9) la aguja está en lugares fáciles, y los demás lugares se deducen por simetría.",
+				"example": "cos(2π/3): el ángulo está en el segundo cuadrante, su ángulo de referencia es π/3 y el coseno es negativo allí: cos(2π/3) = −cos(π/3) = −1/2. Y sen(3π/2) = −1 porque el punto del círculo es (0, −1).",
+				"formal": "Ejes: sen 0 = 0, cos 0 = 1; sen π/2 = 1, cos π/2 = 0; sen π = 0, cos π = −1; sen 3π/2 = −1, cos 3π/2 = 0. Notables: sen π/6 = 1/2, sen π/4 = √2/2, sen π/3 = √3/2 (y el coseno es el seno del complementario). tg = sen/cos (no existe donde cos = 0). Signos: I todas +; II solo sen; III solo tg; IV solo cos.",
+				"limits": "La tangente, la secante y la cosecante no existen en algunos ejes (donde su denominador es cero). Y el ángulo de referencia da el valor absoluto: el signo hay que ponerlo mirando el cuadrante del ángulo original."
+			}
+		},
+		{
+			"id": "reduccion-de-angulos",
+			"title": "Relaciones entre ángulos y reducción al primer cuadrante",
+			"summary": "Funciones de −θ, π ± θ, 2π − θ, π/2 ± θ y 3π/2 ± θ en términos de θ.",
+			"whyItMatters": "Es la primera etapa de cada identidad y de cada ecuación del examen.",
+			"explanations": {
+				"intuition": "Las razones de ángulos como π − x, π + x, −x, 2π − x, π/2 ± x o 3π/2 ± x se pueden escribir con las razones del ángulo x. Hay dos reglas: con múltiplos de π (π ± x, 2π − x, −x) la razón se conserva; con múltiplos impares de π/2 (π/2 ± x, 3π/2 ± x) la razón cambia a su cofunción. El signo sale del cuadrante del ángulo original, pensando en x como un ángulo agudo.",
+				"analogy": "Es como traducir \"la dirección a la que mira alguien\" a un mismo idioma: mirar a \"π − x\" es lo mismo que mirar al espejo de x respecto del eje vertical. Con el espejo, el seno queda igual y el coseno cambia de signo.",
+				"example": "cos(π/2 + x): como se parte de π/2 (múltiplo impar), el coseno cambia a seno; π/2 + x está en el segundo cuadrante, donde el coseno es negativo: cos(π/2 + x) = −sen x. Y sen(π − x): se parte de π, el seno se conserva y en el segundo cuadrante es positivo: sen(π − x) = sen x.",
+				"formal": "Para $x$ agudo: $\\operatorname{sen}(-x)=-\\operatorname{sen}x$, $\\cos(-x)=\\cos x$; $\\operatorname{sen}(\\pi-x)=\\operatorname{sen}x$, $\\cos(\\pi-x)=-\\cos x$; $\\operatorname{sen}(\\pi+x)=-\\operatorname{sen}x$, $\\cos(\\pi+x)=-\\cos x$; $\\operatorname{tg}(\\pi+x)=\\operatorname{tg}x$; $\\operatorname{sen}(\\tfrac\\pi2-x)=\\cos x$, $\\cos(\\tfrac\\pi2+x)=-\\operatorname{sen}x$; $\\operatorname{sen}(\\tfrac{3\\pi}2+x)=-\\cos x$, $\\cos(\\tfrac{3\\pi}2-x)=-\\operatorname{sen}x$; $\\operatorname{tg}(\\tfrac\\pi2+x)=-\\operatorname{cotg}x$.",
+				"limits": "La regla del signo se decide como si x fuera agudo, aunque la identidad valga para cualquier x. Con múltiplos de π la función se conserva; con múltiplos impares de π/2 cambia: no basta con \"memorizar tablas\", hay que entender el círculo trigonométrico."
+			}
+		},
+		{
+			"id": "identidades-basicas",
+			"title": "Identidades trigonométricas básicas",
+			"summary": "Cociente, recíprocas e identidades pitagóricas derivadas.",
+			"whyItMatters": "Son las herramientas para demostrar cualquier identidad del examen.",
+			"explanations": {
+				"intuition": "Una identidad trigonométrica es una igualdad que vale para todos los ángulos donde está definida. Las básicas son: la identidad pitagórica sen²x + cos²x = 1, el cociente tg x = sen x / cos x y las recíprocas. De ellas salen otras, como 1 + tg²x = sec²x. Sirven para simplificar expresiones y para demostrar otras identidades.",
+				"analogy": "Son como las reglas de reescritura de un idioma: se puede cambiar una frase por otra equivalente sin cambiar el significado. Pasar todo a seno y coseno es como pasar a un idioma común para comparar.",
+				"example": "Para simplificar (1 − cos²x)/sen x: como 1 − cos²x = sen²x, queda sen²x/sen x = sen x. Para tg x · cos x: tg x = sen x / cos x, entonces tg x · cos x = sen x.",
+				"formal": "$\\operatorname{sen}^2x+\\cos^2x=1$; $\\operatorname{tg}x=\\frac{\\operatorname{sen}x}{\\cos x}$; $\\operatorname{cotg}x=\\frac{\\cos x}{\\operatorname{sen}x}$; $\\sec x=\\frac1{\\cos x}$; $\\operatorname{cosec}x=\\frac1{\\operatorname{sen}x}$. Dividiendo la identidad pitagórica por $\\cos^2x$ se obtiene $1+\\operatorname{tg}^2x=\\sec^2x$ y por $\\operatorname{sen}^2x$, $1+\\operatorname{cotg}^2x=\\operatorname{cosec}^2x$.",
+				"limits": "Una identidad vale solo donde todas sus funciones están definidas: tg x = sen x/cos x no vale en x = π/2. Y una igualdad que se cumple en algunos ángulos (como sen x = cos x en π/4) no es una identidad."
+			}
+		},
+		{
+			"id": "demostrar-identidades",
+			"title": "Demostración de identidades",
+			"summary": "Estrategias para probar que dos expresiones trigonométricas son iguales.",
+			"whyItMatters": "Demostrar una identidad es el ejercicio 7 de todos los simulacros.",
+			"explanations": {
+				"intuition": "Demostrar una identidad es mostrar que los dos miembros son siempre iguales. Se trabaja con uno de los miembros (generalmente el más complicado), usando identidades conocidas, hasta llegar al otro; o se llevan los dos a una misma expresión. Nunca se parte de la igualdad que hay que probar.",
+				"analogy": "Es como mostrar que dos recorridos llevan al mismo lugar: recorres uno hasta llegar al destino y verificas que es el otro. Lo que no vale es \"suponer\" que llegaste al destino y trabajar hacia atrás desde ahí.",
+				"example": "Para probar sec x − cos x = sen x · tg x se parte del primer miembro: 1/cos x − cos x = (1 − cos²x)/cos x = sen²x/cos x = sen x · (sen x/cos x) = sen x · tg x. Para una identidad con ángulos como π − x, primero se reducen a razones de x y después se simplifica.",
+				"formal": "Estrategias: (1) pasar todo a seno y coseno; (2) reducir ángulos al primer cuadrante; (3) sacar común denominador y usar sen²x + cos²x = 1; (4) factorizar y simplificar; (5) trabajar un miembro hasta llegar al otro, o ambos hasta una expresión común. Un contraejemplo numérico prueba que una igualdad no es identidad; ejemplos numéricos no prueban que lo sea.",
+				"limits": "Comprobar con un valor de x no demuestra una identidad (puede cumplirse solo en ese valor). Y no se pueden \"pasar\" términos de un miembro al otro como si fuera una ecuación: eso supone la igualdad que se quiere probar."
+			}
+		},
+		{
+			"id": "ecuaciones-trigonometricas-elementales",
+			"title": "Ecuaciones trigonométricas elementales",
+			"summary": "Hallar todos los ángulos de un intervalo con una razón dada.",
+			"whyItMatters": "Todas las ecuaciones trigonométricas terminan en una de este tipo.",
+			"explanations": {
+				"intuition": "Una ecuación trigonométrica pregunta por qué ángulos una razón vale cierto número. Como las razones se repiten cada vuelta y cada valor aparece en dos cuadrantes, suele haber varias soluciones. Con el círculo trigonométrico se ubican todas las que están en el intervalo pedido.",
+				"analogy": "Es como buscar en qué momentos una rueda de la fortuna está a cierta altura: pasa por esa altura al subir y al bajar, y la vuelta siguiente vuelve a hacerlo. El círculo trigonométrico es el \"plano de la rueda\".",
+				"example": "Para sen x = 1/2 en [0, 2π): el seno es positivo en los cuadrantes I y II; el ángulo de referencia es π/6, por lo que x = π/6 o x = π − π/6 = 5π/6. Para sen(x + π/3) = 1/2: x + π/3 vale π/6 o 5π/6 (más una vuelta si hace falta), entonces x = 5π/6 − π/3 = π/2 o x = π/6 − π/3 + 2π = 11π/6.",
+				"formal": "Para $a\\in[-1,1]$: $\\operatorname{sen}x=a$ y $\\cos x=a$ tienen 2 soluciones en $[0,2\\pi)$ si $|a|<1$ (una si $|a|=1$ y ninguna si $|a|>1$); $\\operatorname{tg}x=a$ siempre tiene 2 soluciones en $[0,2\\pi)$. Soluciones generales: $x=x_1+2k\\pi$ o $x=x_2+2k\\pi$ ($k\\in\\mathbb Z$); para la tangente, $x=x_1+k\\pi$. Con argumento desplazado $\\operatorname{sen}(x+c)=a$: se resuelve para $u=x+c$ y se resta $c$, ajustando al intervalo.",
+				"limits": "Si el intervalo no es [0, 2π), hay que sumar o restar vueltas hasta que las soluciones caigan dentro. Con un argumento desplazado, hay que recordar que x + c recorre un intervalo desplazado: pueden aparecer soluciones fuera de [0, 2π) que se corrigen sumando 2π."
+			}
+		},
+		{
+			"id": "ecuaciones-trigonometricas-con-una-funcion",
+			"title": "Ecuaciones con identidad fundamental y factoreo",
+			"summary": "Ecuaciones que se reducen a una sola razón usando la identidad pitagórica, un cambio de variable o el factoreo.",
+			"whyItMatters": "Es el paso intermedio entre las elementales y las del examen.",
+			"explanations": {
+				"intuition": "Muchas ecuaciones trigonométricas tienen varias razones o la misma razón al cuadrado. Para resolverlas conviene dejar una sola razón: con la identidad sen²x + cos²x = 1, con un cambio de variable (por ejemplo u = cos x) que da una ecuación de segundo grado, o factorizando para que un producto sea cero.",
+				"analogy": "Es como resolver un enredo: primero se ordena todo con una sola \"etiqueta\" (una sola razón), después se resuelve como una ecuación común y, al final, se vuelve a los ángulos con el círculo trigonométrico.",
+				"example": "2sen²x − sen x − 1 = 0 con u = sen x da 2u² − u − 1 = 0, de donde u = 1 o u = −1/2. Entonces sen x = 1 (x = π/2) o sen x = −1/2 (x = 7π/6 o 11π/6): tres soluciones en [0, 2π). Y 2cos²x + 3 sen x = 3: se cambia cos²x por 1 − sen²x, queda 2s² − 3s + 1 = 0 con s = 1 o s = 1/2.",
+				"formal": "Estrategias: (1) cambio de variable: si aparece $\\cos^2x$ y $\\cos x$, $u=\\cos x$ ($|u|\\le1$); (2) identidad: $\\cos^2x=1-\\operatorname{sen}^2x$ o $\\operatorname{sen}^2x=1-\\cos^2x$ para quedar con una sola razón; (3) factoreo: $AB=0\\iff A=0$ o $B=0$ (no se divide por una razón porque se pierden soluciones). Después se resuelven las ecuaciones elementales y se verifican.",
+				"limits": "Los valores de u deben estar entre −1 y 1; si no, no hay solución. Dividir por una razón (por ejemplo, por cos x) puede perder soluciones: es mejor factorizar. Y hay que verificar las soluciones cuando se elevó al cuadrado o se dividió."
+			}
+		},
+		{
+			"id": "ecuaciones-trigonometricas-de-examen",
+			"title": "Ecuaciones trigonométricas de nivel examen",
+			"summary": "Reducir ángulos, elegir la estrategia y resolver en un intervalo dado.",
+			"whyItMatters": "Es el ejercicio 8 de todos los simulacros.",
+			"explanations": {
+				"intuition": "En el examen las ecuaciones trigonométricas combinan todo: ángulos como π − x o π/2 + x que hay que reducir, razones distintas, un intervalo pedido y círculos trigonométricos para justificar. La estrategia es siempre la misma: reducir los ángulos, quedarse con una sola razón y resolver en el intervalo.",
+				"analogy": "Es como una carrera de postas: cada paso (reducir, unificar la razón, resolver la elemental, filtrar por intervalo) le pasa la posta al siguiente. Si un paso se hace mal, los siguientes no lo pueden arreglar.",
+				"example": "Para sen(π − x)·cos(π/2 − x) = 1/4: se reduce a sen²x = 1/4, entonces sen x = ±1/2. En [0, 2π) las soluciones son π/6, 5π/6, 7π/6 y 11π/6. Si el intervalo fuera [π/2, 3π/2) se descartan π/6 y 11π/6, quedan 5π/6 y 7π/6.",
+				"formal": "Procedimiento: (1) reducir cada ángulo a $x$ (signo por cuadrante, cofunción con $\\frac\\pi2$); (2) dejar una sola razón (identidad pitagórica, cambio de variable o factoreo); (3) resolver las ecuaciones elementales; (4) quedarse con las soluciones del intervalo indicado; (5) verificar.",
+				"limits": "Un error de signo en la reducción cambia todo el resultado. Y es habitual olvidarse de una solución que cae dentro del intervalo. Los círculos trigonométricos que se piden en el examen sirven para ubicar las soluciones y comprobar los signos."
+			}
+		},
+		{
+			"id": "perimetro-y-area-de-figuras",
+			"title": "Perímetro y área de figuras planas",
+			"summary": "Cuadrado, rectángulo, triángulo, rombo, trapecio y figuras compuestas.",
+			"whyItMatters": "Los ejercicios de geometría del examen piden áreas y perímetros exactos.",
+			"explanations": {
+				"intuition": "El perímetro es la longitud del contorno de una figura y el área es la medida de su superficie. Para cada figura conocida hay una fórmula: rectángulo, triángulo, rombo, trapecio, círculo. Una figura compuesta se descompone en piezas conocidas y se suman (o restan) sus áreas.",
+				"analogy": "El perímetro es la cerca que se pone alrededor de un terreno; el área es el pasto que lo cubre. Si el terreno tiene forma rara, se lo divide en rectángulos y triángulos como en un rompecabezas.",
+				"example": "Una ventana tiene forma de rectángulo de 1 m × 2 m con un semicírculo arriba. Su área es 1 · 2 + ½ · π · 0,5² = 2 + 0,39 ≈ 2,39 m². Su perímetro (contorno de afuera) es 1 + 2 · 2 + ½ · π · 1 ≈ 6,57 m.",
+				"formal": "Rectángulo: $P=2(a+b)$, $A=ab$. Cuadrado: $A=\\ell^2$, diagonal $d=\\ell\\sqrt2$, entonces $A=\\frac{d^2}2$. Triángulo: $A=\\frac{bh}2$. Rombo: $A=\\frac{Dd}2$, $P=4\\ell$. Trapecio: $A=\\frac{(B+b)h}2$. Círculo: $A=\\pi r^2$, $L=2\\pi r$. Figura compuesta: se suman o restan las áreas de las piezas.",
+				"limits": "En una figura compuesta el perímetro no es la suma de los perímetros de las piezas: los lados que se pegan desaparecen. Y las unidades del área son cuadradas (m²), no m."
+			}
+		},
+		{
+			"id": "cuadrilateros-notables",
+			"title": "Cuadriláteros notables",
+			"summary": "Propiedades de cuadrado, rectángulo, paralelogramo, rombo y trapecio.",
+			"whyItMatters": "En el rombo del examen las diagonales y el lado se relacionan con Pitágoras.",
+			"explanations": {
+				"intuition": "Los cuadriláteros notables se distinguen por sus lados y sus diagonales: el rectángulo tiene diagonales iguales, el rombo tiene los cuatro lados iguales y las diagonales perpendiculares que se cortan en su punto medio, el cuadrado reúne ambas propiedades, el paralelogramo tiene lados opuestos paralelos e iguales.",
+				"analogy": "Piensa en una cometa de rombo: las dos varillas se cruzan en ángulo recto y cada una divide a la otra por la mitad. Las varillas son las diagonales y los lados de la cometa se pueden calcular con Pitágoras.",
+				"example": "Un rombo tiene diagonales de 6 cm y 8 cm. Las diagonales se cortan en ángulo recto y se dividen por la mitad: forman triángulos rectángulos de catetos 3 y 4, entonces el lado mide 5 cm, el perímetro 20 cm y el área 6 · 8 / 2 = 24 cm².",
+				"formal": "Rombo de lado $\\ell$ y diagonales $D$ y $d$: $\\ell=\\sqrt{\\left(\\frac D2\\right)^2+\\left(\\frac d2\\right)^2}$, $P=4\\ell$, $A=\\frac{Dd}2$. Rectángulo: diagonales iguales, se bisecan. Cuadrado: rombo y rectángulo a la vez. Paralelogramo: lados opuestos iguales y paralelos; las diagonales se bisecan. Trapecio: un par de lados paralelos.",
+				"limits": "No todo paralelogramo tiene diagonales perpendiculares (solo el rombo y el cuadrado) ni diagonales iguales (solo el rectángulo y el cuadrado). Y el lado del rombo no es la media de las diagonales: sale de Pitágoras."
+			}
+		},
+		{
+			"id": "circunferencia-y-angulos",
+			"title": "Circunferencia y ángulos",
+			"summary": "Longitud, área del círculo, ángulo central e inscripto.",
+			"whyItMatters": "Necesaria para sectores, segmentos circulares y triángulos inscriptos.",
+			"explanations": {
+				"intuition": "La longitud de una circunferencia de radio r es 2πr y el área del círculo es πr². Los ángulos en una circunferencia tienen una relación: el ángulo central mide el doble que cualquier ángulo inscripto que abarque el mismo arco.",
+				"analogy": "Si el ángulo central es el que ve el arco desde el centro, el inscripto es el que lo ve desde un punto del borde. Desde el borde se ve \"más abierto\" el mismo arco y, por eso, ve la mitad del ángulo.",
+				"example": "Una rueda de radio 30 cm mide 2π · 30 ≈ 188,5 cm de contorno y su superficie es π · 30² ≈ 2 827 cm². Si un arco de circunferencia abarca un ángulo central de 80°, un ángulo inscripto que abarque ese arco mide 40°.",
+				"formal": "Longitud: $L=2\\pi r=\\pi d$. Área del círculo: $A=\\pi r^2$. Ángulo central $\\alpha$ y ángulo inscripto $\\beta$ que abarcan el mismo arco: $\\beta=\\frac\\alpha2$. Un ángulo inscripto que abarca una semicircunferencia es recto ($\\alpha=180^\\circ$, $\\beta=90^\\circ$).",
+				"limits": "La relación β = α/2 vale solo cuando los dos ángulos abarcan el mismo arco. Un ángulo con vértice en el borde y lados que no son secantes (tangente y cuerda) tiene su propia regla. Y π no es 3,14: es un irracional (en el examen conviene dejar el resultado en función de π)."
+			}
+		},
+		{
+			"id": "triangulo-equilatero-y-circunferencias",
+			"title": "Triángulo equilátero y circunferencias asociadas",
+			"summary": "Altura, área, radio de la circunferencia inscripta y de la circunscripta.",
+			"whyItMatters": "El triángulo equilátero aparece en dos de los tres simulacros.",
+			"explanations": {
+				"intuition": "El triángulo equilátero es la figura más simétrica: sus tres lados son iguales y sus tres ángulos miden 60°. Su altura divide al triángulo en dos triángulos rectángulos de 30°-60°-90° y permite calcular el área. La circunferencia que pasa por los tres vértices (circunscripta) tiene como centro el punto donde se cortan las alturas.",
+				"analogy": "Piensa en una pizza triangular perfecta: si se corta por una altura, aparecen dos mitades iguales con ángulos de 30°, 60° y 90°. El centro de la pizza (de la circunferencia circunscripta) está a dos tercios de la altura desde el vértice.",
+				"example": "Un triángulo equilátero de lado 6 cm tiene altura 6 · √3/2 ≈ 5,2 cm y área 6² · √3/4 ≈ 15,6 cm². Su circunferencia circunscripta tiene radio R = L/√3 = 6/√3 ≈ 3,46 cm. Si una circunferencia de radio 6 cm circunscribe a un equilátero, su lado mide L = R · √3 ≈ 10,4 cm.",
+				"formal": "Con lado $L$: altura $h=\\frac{\\sqrt3}2L$, área $A=\\frac{\\sqrt3}4L^2$, radio circunscripto $R=\\frac{L}{\\sqrt3}=\\frac23h$ (de aquí, $L=R\\sqrt3$), radio inscripto $r=\\frac h3=\\frac{L}{2\\sqrt3}$. El ángulo central que abarca un lado mide 120°; el inscripto, 60°. Por la ley de proporciones del triángulo 30°-60°-90°: $\\operatorname{sen}60^\\circ=\\frac{\\sqrt3}2$.",
+				"limits": "La altura no es L/2 ni L: tiene el factor √3/2. Y el radio circunscripto no es la altura: es 2/3 de la altura. Los valores con √3 conviene dejarlos exactos hasta el final."
+			}
+		},
+		{
+			"id": "areas-de-regiones-con-arcos",
+			"title": "Áreas de regiones limitadas por arcos",
+			"summary": "Segmento circular y regiones entre arcos y lados.",
+			"whyItMatters": "Se resuelven restando áreas de sectores y de triángulos.",
+			"explanations": {
+				"intuition": "Para hallar el área de una región limitada por arcos se la descompone en figuras conocidas: sectores circulares, triángulos, cuadrados, círculos. Un segmento circular es lo que queda de un sector al sacarle su triángulo. Se suman y restan áreas hasta obtener la región pedida.",
+				"analogy": "Es como recortar figuras de papel: la región que se pide es lo que queda de una figura grande después de recortarle piezas conocidas. Primero se mide el papel completo y después se resta lo recortado.",
+				"example": "Un círculo de radio 6 cm tiene un sector de 60°. El área del sector es (60/360) · π · 36 = 6π ≈ 18,85 cm². Su triángulo es equilátero de lado 6: √3/4 · 36 ≈ 15,59 cm². El segmento circular mide 6π − 9√3 ≈ 3,26 cm². En un cuadrado de lado L con un cuarto de círculo de radio L/2 en cada esquina, la región central mide L² − π(L/2)².",
+				"formal": "Sector de ángulo $\\theta$ (en radianes) y radio $r$: $A_{sector}=\\frac12r^2\\theta$. Triángulo con dos lados $r$ y ángulo $\\theta$ entre ellos: $A_\\triangle=\\frac12r^2\\operatorname{sen}\\theta$. Segmento circular: $A=\\frac12r^2(\\theta-\\operatorname{sen}\\theta)$. Región: se expresa como suma o resta de estas áreas y de las de polígonos.",
+				"limits": "El ángulo en el sector debe estar en radianes para usar ½r²θ; en grados se usa θ/360 · πr². Y el segmento circular no es el sector: hay que restar el triángulo. Dejar el resultado en función de π (y √3) evita errores de redondeo."
+			}
 		}
 	],
 	"objectives": [
@@ -721,55 +890,64 @@
 				"Menciona que los valores se repiten cada 2π.",
 				"Menciona que los valores quedan entre −1 y 1.",
 				"Distingue dónde empieza cada gráfica en 0."
-			]
+			],
+			"deprecated": true
 		},
 		{
 			"id": "determinar-amplitud-y-periodo",
 			"conceptId": "graficas-de-seno-y-coseno",
 			"statement": "Determina la amplitud y el periodo de una función seno o coseno.",
-			"level": "apply"
+			"level": "apply",
+			"deprecated": true
 		},
 		{
 			"id": "calcular-valor-de-un-modelo-periodico",
 			"conceptId": "modelos-periodicos",
 			"statement": "Calcula el valor de un modelo sinusoidal en un instante dado.",
-			"level": "apply"
+			"level": "apply",
+			"deprecated": true
 		},
 		{
 			"id": "modelar-fenomeno-periodico",
 			"conceptId": "modelos-periodicos",
 			"statement": "Elige la función sinusoidal que describe un fenómeno periódico nuevo.",
-			"level": "transfer"
+			"level": "transfer",
+			"deprecated": true
 		},
 		{
 			"id": "calcular-lado-con-ley-de-senos",
 			"conceptId": "ley-de-senos",
 			"statement": "Calcula un lado de un triángulo usando la ley de senos.",
-			"level": "apply"
+			"level": "apply",
+			"deprecated": true
 		},
 		{
 			"id": "calcular-angulo-con-ley-de-senos",
 			"conceptId": "ley-de-senos",
 			"statement": "Calcula un ángulo con la ley de senos y determina si hay una o dos soluciones.",
-			"level": "apply"
+			"level": "apply",
+			"deprecated": true
 		},
 		{
 			"id": "calcular-lado-con-ley-de-cosenos",
 			"conceptId": "ley-de-cosenos",
 			"statement": "Calcula un lado de un triángulo a partir de dos lados y el ángulo entre ellos.",
-			"level": "apply"
+			"level": "apply",
+			"deprecated": true
 		},
 		{
 			"id": "calcular-angulo-con-ley-de-cosenos",
 			"conceptId": "ley-de-cosenos",
 			"statement": "Calcula un ángulo de un triángulo a partir de sus tres lados.",
-			"level": "apply"
+			"level": "apply",
+			"deprecated": true
 		},
 		{
 			"id": "elegir-estrategia-en-triangulos",
 			"conceptId": "ley-de-cosenos",
 			"statement": "Elige entre Pitágoras, razones trigonométricas, ley de senos y ley de cosenos para un problema nuevo.",
-			"level": "transfer"
+			"level": "transfer",
+			"deprecated": true
 		},
 		{
 			"id": "clasificar-escalares-y-vectores",
@@ -868,13 +1046,15 @@
 				"Dice que su módulo es 1.",
 				"Dice que conserva solo la información de dirección y sentido.",
 				"Explica que multiplicarlo por un número positivo da un vector de ese módulo."
-			]
+			],
+			"deprecated": true
 		},
 		{
 			"id": "normalizar-vector",
 			"conceptId": "vector-unitario",
 			"statement": "Calcula el vector unitario en la dirección de un vector dado.",
-			"level": "apply"
+			"level": "apply",
+			"deprecated": true
 		},
 		{
 			"id": "calcular-producto-escalar",
@@ -891,13 +1071,15 @@
 				"Aclara que el resultado es un número y no un vector.",
 				"Relaciona el signo positivo o negativo con un ángulo agudo u obtuso.",
 				"Relaciona el cero con vectores perpendiculares, si ninguno es nulo."
-			]
+			],
+			"deprecated": true
 		},
 		{
 			"id": "calcular-angulo-entre-vectores",
 			"conceptId": "producto-escalar",
 			"statement": "Calcula el ángulo entre dos vectores no nulos.",
-			"level": "apply"
+			"level": "apply",
+			"deprecated": true
 		},
 		{
 			"id": "calcular-proyeccion",
@@ -915,12 +1097,237 @@
 			"id": "resolver-movimiento-combinado",
 			"conceptId": "aplicaciones-de-vectores",
 			"statement": "Calcula la velocidad o el rumbo resultante al combinar dos movimientos.",
-			"level": "transfer"
+			"level": "transfer",
+			"deprecated": true
 		},
 		{
 			"id": "resolver-equilibrio-de-fuerzas",
 			"conceptId": "aplicaciones-de-vectores",
 			"statement": "Calcula la fuerza desconocida que deja un sistema en equilibrio.",
+			"level": "transfer",
+			"deprecated": true
+		},
+		{
+			"id": "identificar-reciproca-de-cada-razon",
+			"conceptId": "razones-reciprocas",
+			"statement": "Asocia cada razón recíproca (sec, cosec, cotg) con su razón original y con los lados del triángulo.",
+			"level": "remember"
+		},
+		{
+			"id": "calcular-razones-reciprocas",
+			"conceptId": "razones-reciprocas",
+			"statement": "Calcula sec, cosec y cotg de un ángulo a partir de sen, cos y tg.",
+			"level": "apply"
+		},
+		{
+			"id": "calcular-razones-en-los-ejes",
+			"conceptId": "razones-en-ejes-y-angulos-notables",
+			"statement": "Calcula las seis razones de los ángulos 0, π/2, π, 3π/2 y 2π e indica cuándo no existen.",
+			"level": "apply"
+		},
+		{
+			"id": "calcular-razon-exacta-de-un-angulo-notable",
+			"conceptId": "razones-en-ejes-y-angulos-notables",
+			"statement": "Calcula el valor exacto de una razón de un ángulo notable de cualquier cuadrante.",
+			"level": "apply"
+		},
+		{
+			"id": "reducir-angulos-opuestos-y-suplementarios",
+			"conceptId": "reduccion-de-angulos",
+			"statement": "Reduce razones de −θ, π − θ, π + θ y 2π − θ a razones de θ con su signo.",
+			"level": "apply"
+		},
+		{
+			"id": "reducir-angulos-con-pi-medios",
+			"conceptId": "reduccion-de-angulos",
+			"statement": "Reduce razones de π/2 ± θ y 3π/2 ± θ a la cofunción de θ con su signo.",
+			"level": "apply"
+		},
+		{
+			"id": "reducir-expresion-al-primer-cuadrante",
+			"conceptId": "reduccion-de-angulos",
+			"statement": "Reduce una expresión con varios ángulos distintos a razones de un único ángulo agudo.",
+			"level": "apply"
+		},
+		{
+			"id": "explicar-regla-de-reduccion",
+			"conceptId": "reduccion-de-angulos",
+			"statement": "Explica cuándo la función se conserva y cuándo cambia a su cofunción, y cómo se decide el signo.",
+			"level": "understand",
+			"explainChecklist": [
+				"Dice que con múltiplos de π la función se conserva.",
+				"Dice que con múltiplos impares de π/2 la función cambia a su cofunción.",
+				"Dice que el signo se decide con el cuadrante del ángulo original."
+			]
+		},
+		{
+			"id": "deducir-identidades-derivadas",
+			"conceptId": "identidades-basicas",
+			"statement": "Explica de dónde salen tg = sen/cos, 1 + tg² = sec² y 1 + cotg² = cosec².",
+			"level": "understand",
+			"explainChecklist": [
+				"Parte de sen² + cos² = 1.",
+				"Divide por cos² o por sen² según el caso.",
+				"Escribe la identidad resultante."
+			]
+		},
+		{
+			"id": "simplificar-expresion-trigonometrica",
+			"conceptId": "identidades-basicas",
+			"statement": "Simplifica una expresión trigonométrica pasando todo a seno y coseno.",
+			"level": "apply"
+		},
+		{
+			"id": "explicar-estrategia-para-demostrar-identidades",
+			"conceptId": "demostrar-identidades",
+			"statement": "Explica cómo se demuestra una identidad sin suponer lo que hay que probar.",
+			"level": "understand",
+			"explainChecklist": [
+				"Dice que se trabaja un miembro hasta llegar al otro, o ambos hasta una expresión común.",
+				"Aclara que no se pasan términos de un miembro al otro.",
+				"Nombra una herramienta usada (pasar a seno y coseno, reducción de ángulos o identidad pitagórica)."
+			]
+		},
+		{
+			"id": "demostrar-identidad-trigonometrica",
+			"conceptId": "demostrar-identidades",
+			"statement": "Demuestra una identidad trigonométrica con identidades básicas.",
+			"level": "apply"
+		},
+		{
+			"id": "demostrar-identidad-con-angulos-reducidos",
+			"conceptId": "demostrar-identidades",
+			"statement": "Demuestra una identidad cuyos ángulos hay que reducir primero (nivel examen).",
+			"level": "transfer"
+		},
+		{
+			"id": "hallar-angulos-con-razon-dada",
+			"conceptId": "ecuaciones-trigonometricas-elementales",
+			"statement": "Halla todos los ángulos de [0, 2π) con una razón dada.",
+			"level": "apply"
+		},
+		{
+			"id": "resolver-ecuacion-con-argumento-desplazado",
+			"conceptId": "ecuaciones-trigonometricas-elementales",
+			"statement": "Resuelve una ecuación como sen(x + a) = k en un intervalo dado.",
+			"level": "apply"
+		},
+		{
+			"id": "expresar-soluciones-generales",
+			"conceptId": "ecuaciones-trigonometricas-elementales",
+			"statement": "Expresa las soluciones de una ecuación trigonométrica para todos los reales con +2kπ.",
+			"level": "apply"
+		},
+		{
+			"id": "explicar-por-que-hay-varias-soluciones",
+			"conceptId": "ecuaciones-trigonometricas-elementales",
+			"statement": "Explica por qué una ecuación trigonométrica tiene varias soluciones y cómo se limita al intervalo pedido.",
+			"level": "understand",
+			"explainChecklist": [
+				"Dice que las razones se repiten cada vuelta y en dos cuadrantes.",
+				"Usa el círculo trigonométrico para ubicar las soluciones.",
+				"Descarta las que quedan fuera del intervalo."
+			]
+		},
+		{
+			"id": "resolver-ecuacion-trigonometrica-cuadratica",
+			"conceptId": "ecuaciones-trigonometricas-con-una-funcion",
+			"statement": "Resuelve una ecuación trigonométrica que se reduce a una cuadrática en una razón.",
+			"level": "apply"
+		},
+		{
+			"id": "resolver-ecuacion-usando-identidad-fundamental",
+			"conceptId": "ecuaciones-trigonometricas-con-una-funcion",
+			"statement": "Usa sen² + cos² = 1 para dejar la ecuación en una sola razón.",
+			"level": "apply"
+		},
+		{
+			"id": "resolver-ecuacion-trigonometrica-factorizando",
+			"conceptId": "ecuaciones-trigonometricas-con-una-funcion",
+			"statement": "Resuelve una ecuación trigonométrica llevándola a un producto igual a cero.",
+			"level": "apply"
+		},
+		{
+			"id": "elegir-estrategia-de-ecuacion-trigonometrica",
+			"conceptId": "ecuaciones-trigonometricas-de-examen",
+			"statement": "Elige entre resolución directa, identidad fundamental, cambio de variable o factoreo según la ecuación.",
+			"level": "apply"
+		},
+		{
+			"id": "reducir-y-resolver-ecuacion-trigonometrica",
+			"conceptId": "ecuaciones-trigonometricas-de-examen",
+			"statement": "Reduce los ángulos de una ecuación trigonométrica y la resuelve en un intervalo dado (nivel examen).",
+			"level": "transfer"
+		},
+		{
+			"id": "calcular-perimetro-y-area-de-figuras-planas",
+			"conceptId": "perimetro-y-area-de-figuras",
+			"statement": "Calcula perímetro y área de triángulos, cuadriláteros y polígonos regulares.",
+			"level": "apply"
+		},
+		{
+			"id": "calcular-area-de-figura-compuesta",
+			"conceptId": "perimetro-y-area-de-figuras",
+			"statement": "Calcula el área de una figura compuesta descomponiéndola en figuras conocidas.",
+			"level": "apply"
+		},
+		{
+			"id": "identificar-propiedades-de-cuadrilateros",
+			"conceptId": "cuadrilateros-notables",
+			"statement": "Explica las propiedades de lados, ángulos y diagonales de los cuadriláteros notables.",
+			"level": "understand",
+			"explainChecklist": [
+				"Nombra el cuadrilátero y sus lados paralelos o iguales.",
+				"Dice cómo son sus diagonales (iguales, perpendiculares, se bisecan).",
+				"Distingue al menos dos cuadriláteros por una propiedad."
+			]
+		},
+		{
+			"id": "calcular-elementos-de-un-rombo",
+			"conceptId": "cuadrilateros-notables",
+			"statement": "Calcula lado, diagonales, perímetro y área de un rombo.",
+			"level": "apply"
+		},
+		{
+			"id": "calcular-longitud-y-area-de-un-circulo",
+			"conceptId": "circunferencia-y-angulos",
+			"statement": "Calcula longitud de la circunferencia y área del círculo.",
+			"level": "apply"
+		},
+		{
+			"id": "calcular-angulo-central-e-inscripto",
+			"conceptId": "circunferencia-y-angulos",
+			"statement": "Calcula un ángulo central o inscripto sabiendo el arco que abarca.",
+			"level": "apply"
+		},
+		{
+			"id": "calcular-altura-y-area-de-un-triangulo-equilatero",
+			"conceptId": "triangulo-equilatero-y-circunferencias",
+			"statement": "Calcula altura y área de un triángulo equilátero a partir de su lado.",
+			"level": "apply"
+		},
+		{
+			"id": "relacionar-lado-y-radio-circunscripto",
+			"conceptId": "triangulo-equilatero-y-circunferencias",
+			"statement": "Relaciona el lado de un triángulo equilátero con el radio de su circunferencia circunscripta.",
+			"level": "apply"
+		},
+		{
+			"id": "calcular-area-de-segmento-circular",
+			"conceptId": "areas-de-regiones-con-arcos",
+			"statement": "Calcula el área de un segmento circular restando el triángulo al sector.",
+			"level": "apply"
+		},
+		{
+			"id": "calcular-area-de-region-limitada-por-arcos",
+			"conceptId": "areas-de-regiones-con-arcos",
+			"statement": "Calcula el área de una región limitada por arcos y lados (nivel examen).",
+			"level": "transfer"
+		},
+		{
+			"id": "resolver-problema-geometrico-de-examen",
+			"conceptId": "areas-de-regiones-con-arcos",
+			"statement": "Resuelve un problema geométrico de varios incisos con longitudes, áreas y alturas por trigonometría (nivel examen).",
 			"level": "transfer"
 		}
 	],
@@ -1644,6 +2051,546 @@
 			"to": "resolver-equilibrio-de-fuerzas",
 			"strength": "recommended",
 			"reason": "La fuerza equilibrante es el opuesto de la resultante."
+		},
+		{
+			"from": "explicar-seno-y-coseno",
+			"to": "identificar-reciproca-de-cada-razon",
+			"strength": "required",
+			"reason": "Cada recíproca es el inverso multiplicativo de una razón ya conocida."
+		},
+		{
+			"from": "calcular-lado-con-tangente",
+			"to": "identificar-reciproca-de-cada-razon",
+			"strength": "required",
+			"reason": "Cada recíproca es el inverso multiplicativo de una razón ya conocida."
+		},
+		{
+			"from": "distinguir-inversa-de-reciproco",
+			"to": "calcular-razones-reciprocas",
+			"strength": "required",
+			"reason": "Hay que distinguir el recíproco de la inversa."
+		},
+		{
+			"from": "identificar-reciproca-de-cada-razon",
+			"to": "calcular-razones-reciprocas",
+			"strength": "required",
+			"reason": "Hay que distinguir el recíproco de la inversa."
+		},
+		{
+			"from": "recordar-valores-notables",
+			"to": "calcular-razones-en-los-ejes",
+			"strength": "required",
+			"reason": "En los ejes las razones son las coordenadas del punto de la circunferencia."
+		},
+		{
+			"from": "explicar-circulo-unitario",
+			"to": "calcular-razones-en-los-ejes",
+			"strength": "required",
+			"reason": "En los ejes las razones son las coordenadas del punto de la circunferencia."
+		},
+		{
+			"from": "calcular-coordenadas-en-circunferencia",
+			"to": "calcular-razones-en-los-ejes",
+			"strength": "required",
+			"reason": "En los ejes las razones son las coordenadas del punto de la circunferencia."
+		},
+		{
+			"from": "calcular-con-angulo-de-referencia",
+			"to": "calcular-razon-exacta-de-un-angulo-notable",
+			"strength": "required",
+			"reason": "Se reduce al ángulo de referencia notable y se pone el signo del cuadrante."
+		},
+		{
+			"from": "deducir-valores-notables",
+			"to": "calcular-razon-exacta-de-un-angulo-notable",
+			"strength": "required",
+			"reason": "Se reduce al ángulo de referencia notable y se pone el signo del cuadrante."
+		},
+		{
+			"from": "calcular-razones-reciprocas",
+			"to": "calcular-razon-exacta-de-un-angulo-notable",
+			"strength": "required",
+			"reason": "Se reduce al ángulo de referencia notable y se pone el signo del cuadrante."
+		},
+		{
+			"from": "calcular-razones-en-los-ejes",
+			"to": "calcular-razon-exacta-de-un-angulo-notable",
+			"strength": "required",
+			"reason": "Se reduce al ángulo de referencia notable y se pone el signo del cuadrante."
+		},
+		{
+			"from": "numeros-y-algebra:racionalizar-denominadores",
+			"to": "calcular-razon-exacta-de-un-angulo-notable",
+			"strength": "recommended",
+			"reason": "Los valores como 1/√3 se racionalizan."
+		},
+		{
+			"from": "calcular-con-angulo-de-referencia",
+			"to": "reducir-angulos-opuestos-y-suplementarios",
+			"strength": "required",
+			"reason": "Se razona sobre el círculo trigonométrico."
+		},
+		{
+			"from": "determinar-signo-por-cuadrante",
+			"to": "reducir-angulos-opuestos-y-suplementarios",
+			"strength": "required",
+			"reason": "Se razona sobre el círculo trigonométrico."
+		},
+		{
+			"from": "explicar-circulo-unitario",
+			"to": "reducir-angulos-opuestos-y-suplementarios",
+			"strength": "required",
+			"reason": "Se razona sobre el círculo trigonométrico."
+		},
+		{
+			"from": "reducir-angulos-opuestos-y-suplementarios",
+			"to": "reducir-angulos-con-pi-medios",
+			"strength": "required",
+			"reason": "La regla de signo es la misma y se agrega el cambio de cofunción."
+		},
+		{
+			"from": "reducir-angulos-con-pi-medios",
+			"to": "reducir-expresion-al-primer-cuadrante",
+			"strength": "required",
+			"reason": "Se reduce cada término por separado y se combinan."
+		},
+		{
+			"from": "calcular-razones-reciprocas",
+			"to": "reducir-expresion-al-primer-cuadrante",
+			"strength": "required",
+			"reason": "Se reduce cada término por separado y se combinan."
+		},
+		{
+			"from": "reducir-angulos-opuestos-y-suplementarios",
+			"to": "explicar-regla-de-reduccion",
+			"strength": "required",
+			"reason": "Se generaliza lo que ocurre en los casos."
+		},
+		{
+			"from": "reducir-angulos-con-pi-medios",
+			"to": "explicar-regla-de-reduccion",
+			"strength": "required",
+			"reason": "Se generaliza lo que ocurre en los casos."
+		},
+		{
+			"from": "explicar-identidad-pitagorica",
+			"to": "deducir-identidades-derivadas",
+			"strength": "required",
+			"reason": "Se derivan de sen² + cos² = 1."
+		},
+		{
+			"from": "calcular-razon-con-identidad",
+			"to": "deducir-identidades-derivadas",
+			"strength": "required",
+			"reason": "Se derivan de sen² + cos² = 1."
+		},
+		{
+			"from": "calcular-razones-reciprocas",
+			"to": "deducir-identidades-derivadas",
+			"strength": "required",
+			"reason": "Se derivan de sen² + cos² = 1."
+		},
+		{
+			"from": "deducir-identidades-derivadas",
+			"to": "simplificar-expresion-trigonometrica",
+			"strength": "required",
+			"reason": "Se usan las identidades como reglas de reescritura."
+		},
+		{
+			"from": "numeros-y-algebra:simplificar-fraccion-algebraica",
+			"to": "simplificar-expresion-trigonometrica",
+			"strength": "required",
+			"reason": "Se simplifican fracciones y se desarrollan productos con sen y cos como variables."
+		},
+		{
+			"from": "numeros-y-algebra:desarrollar-productos-notables",
+			"to": "simplificar-expresion-trigonometrica",
+			"strength": "required",
+			"reason": "Se simplifican fracciones y se desarrollan productos con sen y cos como variables."
+		},
+		{
+			"from": "numeros-y-algebra:factorear-completamente",
+			"to": "simplificar-expresion-trigonometrica",
+			"strength": "recommended",
+			"reason": "Factorizar permite simplificar."
+		},
+		{
+			"from": "simplificar-expresion-trigonometrica",
+			"to": "explicar-estrategia-para-demostrar-identidades",
+			"strength": "required",
+			"reason": "Primero se practica simplificar."
+		},
+		{
+			"from": "simplificar-expresion-trigonometrica",
+			"to": "demostrar-identidad-trigonometrica",
+			"strength": "required",
+			"reason": "Se aplica la estrategia a un caso."
+		},
+		{
+			"from": "explicar-estrategia-para-demostrar-identidades",
+			"to": "demostrar-identidad-trigonometrica",
+			"strength": "required",
+			"reason": "Se aplica la estrategia a un caso."
+		},
+		{
+			"from": "demostrar-identidad-trigonometrica",
+			"to": "demostrar-identidad-con-angulos-reducidos",
+			"strength": "required",
+			"reason": "Se reducen ángulos y luego se demuestra."
+		},
+		{
+			"from": "reducir-expresion-al-primer-cuadrante",
+			"to": "demostrar-identidad-con-angulos-reducidos",
+			"strength": "required",
+			"reason": "Se reducen ángulos y luego se demuestra."
+		},
+		{
+			"from": "calcular-razon-exacta-de-un-angulo-notable",
+			"to": "hallar-angulos-con-razon-dada",
+			"strength": "required",
+			"reason": "Hay que conocer el valor notable y el signo por cuadrante."
+		},
+		{
+			"from": "determinar-signo-por-cuadrante",
+			"to": "hallar-angulos-con-razon-dada",
+			"strength": "required",
+			"reason": "Hay que conocer el valor notable y el signo por cuadrante."
+		},
+		{
+			"from": "hallar-angulos-con-razon-dada",
+			"to": "resolver-ecuacion-con-argumento-desplazado",
+			"strength": "required",
+			"reason": "Se halla el argumento y se despeja x con fracciones de π."
+		},
+		{
+			"from": "numeros-y-algebra:sumar-y-restar-fracciones",
+			"to": "resolver-ecuacion-con-argumento-desplazado",
+			"strength": "required",
+			"reason": "Se halla el argumento y se despeja x con fracciones de π."
+		},
+		{
+			"from": "funciones-y-ecuaciones:resolver-ecuacion-lineal",
+			"to": "resolver-ecuacion-con-argumento-desplazado",
+			"strength": "required",
+			"reason": "Se halla el argumento y se despeja x con fracciones de π."
+		},
+		{
+			"from": "hallar-angulos-con-razon-dada",
+			"to": "expresar-soluciones-generales",
+			"strength": "required",
+			"reason": "Se agregan las vueltas completas a cada solución."
+		},
+		{
+			"from": "hallar-angulos-con-razon-dada",
+			"to": "explicar-por-que-hay-varias-soluciones",
+			"strength": "required",
+			"reason": "Se explica con soluciones ya halladas."
+		},
+		{
+			"from": "resolver-ecuacion-con-argumento-desplazado",
+			"to": "explicar-por-que-hay-varias-soluciones",
+			"strength": "required",
+			"reason": "Se explica con soluciones ya halladas."
+		},
+		{
+			"from": "hallar-angulos-con-razon-dada",
+			"to": "resolver-ecuacion-trigonometrica-cuadratica",
+			"strength": "required",
+			"reason": "Se usa el cambio de variable u = cos x y después se halla el ángulo."
+		},
+		{
+			"from": "funciones-y-ecuaciones:resolver-cuadratica-con-formula",
+			"to": "resolver-ecuacion-trigonometrica-cuadratica",
+			"strength": "required",
+			"reason": "Se usa el cambio de variable u = cos x y después se halla el ángulo."
+		},
+		{
+			"from": "funciones-y-ecuaciones:explicar-cambio-de-variable",
+			"to": "resolver-ecuacion-trigonometrica-cuadratica",
+			"strength": "required",
+			"reason": "Se usa el cambio de variable u = cos x y después se halla el ángulo."
+		},
+		{
+			"from": "calcular-razon-con-identidad",
+			"to": "resolver-ecuacion-usando-identidad-fundamental",
+			"strength": "required",
+			"reason": "La identidad deja la ecuación en una sola razón."
+		},
+		{
+			"from": "hallar-angulos-con-razon-dada",
+			"to": "resolver-ecuacion-usando-identidad-fundamental",
+			"strength": "required",
+			"reason": "La identidad deja la ecuación en una sola razón."
+		},
+		{
+			"from": "resolver-ecuacion-usando-identidad-fundamental",
+			"to": "resolver-ecuacion-trigonometrica-cuadratica",
+			"strength": "recommended",
+			"reason": "La identidad suele producir la cuadrática."
+		},
+		{
+			"from": "hallar-angulos-con-razon-dada",
+			"to": "resolver-ecuacion-trigonometrica-factorizando",
+			"strength": "required",
+			"reason": "Un producto es cero si algún factor es cero."
+		},
+		{
+			"from": "numeros-y-algebra:extraer-factor-comun",
+			"to": "resolver-ecuacion-trigonometrica-factorizando",
+			"strength": "required",
+			"reason": "Un producto es cero si algún factor es cero."
+		},
+		{
+			"from": "funciones-y-ecuaciones:resolver-cuadratica-incompleta",
+			"to": "resolver-ecuacion-trigonometrica-factorizando",
+			"strength": "required",
+			"reason": "Un producto es cero si algún factor es cero."
+		},
+		{
+			"from": "resolver-ecuacion-trigonometrica-cuadratica",
+			"to": "elegir-estrategia-de-ecuacion-trigonometrica",
+			"strength": "required",
+			"reason": "Hay que conocer todas las estrategias para elegir."
+		},
+		{
+			"from": "resolver-ecuacion-usando-identidad-fundamental",
+			"to": "elegir-estrategia-de-ecuacion-trigonometrica",
+			"strength": "required",
+			"reason": "Hay que conocer todas las estrategias para elegir."
+		},
+		{
+			"from": "resolver-ecuacion-trigonometrica-factorizando",
+			"to": "elegir-estrategia-de-ecuacion-trigonometrica",
+			"strength": "required",
+			"reason": "Hay que conocer todas las estrategias para elegir."
+		},
+		{
+			"from": "elegir-estrategia-de-ecuacion-trigonometrica",
+			"to": "reducir-y-resolver-ecuacion-trigonometrica",
+			"strength": "required",
+			"reason": "Se reduce primero y se resuelve después."
+		},
+		{
+			"from": "reducir-expresion-al-primer-cuadrante",
+			"to": "reducir-y-resolver-ecuacion-trigonometrica",
+			"strength": "required",
+			"reason": "Se reduce primero y se resuelve después."
+		},
+		{
+			"from": "resolver-ecuacion-con-argumento-desplazado",
+			"to": "reducir-y-resolver-ecuacion-trigonometrica",
+			"strength": "recommended",
+			"reason": "Algunos ejercicios dejan un argumento desplazado."
+		},
+		{
+			"from": "calcular-cateto-con-pitagoras",
+			"to": "calcular-perimetro-y-area-de-figuras-planas",
+			"strength": "required",
+			"reason": "Las alturas y diagonales se calculan con Pitágoras y se dejan con radicales exactos."
+		},
+		{
+			"from": "numeros-y-algebra:extraer-factores-de-un-radical",
+			"to": "calcular-perimetro-y-area-de-figuras-planas",
+			"strength": "required",
+			"reason": "Las alturas y diagonales se calculan con Pitágoras y se dejan con radicales exactos."
+		},
+		{
+			"from": "calcular-perimetro-y-area-de-figuras-planas",
+			"to": "calcular-area-de-figura-compuesta",
+			"strength": "required",
+			"reason": "Se suman o restan áreas de figuras conocidas."
+		},
+		{
+			"from": "calcular-perimetro-y-area-de-figuras-planas",
+			"to": "calcular-elementos-de-un-rombo",
+			"strength": "required",
+			"reason": "Las semidiagonales y el lado forman un triángulo rectángulo."
+		},
+		{
+			"from": "calcular-cateto-con-pitagoras",
+			"to": "calcular-elementos-de-un-rombo",
+			"strength": "required",
+			"reason": "Las semidiagonales y el lado forman un triángulo rectángulo."
+		},
+		{
+			"from": "calcular-elementos-de-un-rombo",
+			"to": "identificar-propiedades-de-cuadrilateros",
+			"strength": "required",
+			"reason": "Se explican las propiedades con un caso calculado."
+		},
+		{
+			"from": "funciones-y-ecuaciones:resolver-ecuacion-lineal",
+			"to": "calcular-elementos-de-un-rombo",
+			"strength": "recommended",
+			"reason": "Algunos problemas dan los datos en función de x."
+		},
+		{
+			"from": "explicar-medida-en-radianes",
+			"to": "calcular-longitud-y-area-de-un-circulo",
+			"strength": "required",
+			"reason": "Parte de la longitud y el área con π."
+		},
+		{
+			"from": "calcular-perimetro-y-area-de-figuras-planas",
+			"to": "calcular-longitud-y-area-de-un-circulo",
+			"strength": "required",
+			"reason": "Parte de la longitud y el área con π."
+		},
+		{
+			"from": "calcular-longitud-y-area-de-un-circulo",
+			"to": "calcular-angulo-central-e-inscripto",
+			"strength": "required",
+			"reason": "Se relaciona el ángulo con el arco que abarca."
+		},
+		{
+			"from": "explicar-medida-en-radianes",
+			"to": "calcular-angulo-central-e-inscripto",
+			"strength": "required",
+			"reason": "Se relaciona el ángulo con el arco que abarca."
+		},
+		{
+			"from": "calcular-cateto-con-pitagoras",
+			"to": "calcular-altura-y-area-de-un-triangulo-equilatero",
+			"strength": "required",
+			"reason": "La altura sale de Pitágoras o de sen 60°."
+		},
+		{
+			"from": "recordar-valores-notables",
+			"to": "calcular-altura-y-area-de-un-triangulo-equilatero",
+			"strength": "required",
+			"reason": "La altura sale de Pitágoras o de sen 60°."
+		},
+		{
+			"from": "calcular-perimetro-y-area-de-figuras-planas",
+			"to": "calcular-altura-y-area-de-un-triangulo-equilatero",
+			"strength": "required",
+			"reason": "La altura sale de Pitágoras o de sen 60°."
+		},
+		{
+			"from": "calcular-altura-y-area-de-un-triangulo-equilatero",
+			"to": "relacionar-lado-y-radio-circunscripto",
+			"strength": "required",
+			"reason": "Se usan el ángulo central y un triángulo rectángulo."
+		},
+		{
+			"from": "calcular-angulo-central-e-inscripto",
+			"to": "relacionar-lado-y-radio-circunscripto",
+			"strength": "required",
+			"reason": "Se usan el ángulo central y un triángulo rectángulo."
+		},
+		{
+			"from": "resolver-triangulo-rectangulo",
+			"to": "relacionar-lado-y-radio-circunscripto",
+			"strength": "required",
+			"reason": "Se usan el ángulo central y un triángulo rectángulo."
+		},
+		{
+			"from": "calcular-area-de-sector",
+			"to": "calcular-area-de-segmento-circular",
+			"strength": "required",
+			"reason": "Se resta el área del triángulo al área del sector."
+		},
+		{
+			"from": "calcular-area-de-figura-compuesta",
+			"to": "calcular-area-de-segmento-circular",
+			"strength": "required",
+			"reason": "Se resta el área del triángulo al área del sector."
+		},
+		{
+			"from": "calcular-altura-y-area-de-un-triangulo-equilatero",
+			"to": "calcular-area-de-segmento-circular",
+			"strength": "required",
+			"reason": "Se resta el área del triángulo al área del sector."
+		},
+		{
+			"from": "calcular-area-de-segmento-circular",
+			"to": "calcular-area-de-region-limitada-por-arcos",
+			"strength": "required",
+			"reason": "Se combinan áreas de sectores y de triángulos."
+		},
+		{
+			"from": "relacionar-lado-y-radio-circunscripto",
+			"to": "calcular-area-de-region-limitada-por-arcos",
+			"strength": "required",
+			"reason": "Se combinan áreas de sectores y de triángulos."
+		},
+		{
+			"from": "calcular-area-de-region-limitada-por-arcos",
+			"to": "resolver-problema-geometrico-de-examen",
+			"strength": "required",
+			"reason": "Reúne figuras, áreas y trigonometría."
+		},
+		{
+			"from": "calcular-elementos-de-un-rombo",
+			"to": "resolver-problema-geometrico-de-examen",
+			"strength": "required",
+			"reason": "Reúne figuras, áreas y trigonometría."
+		},
+		{
+			"from": "calcular-razon-exacta-de-un-angulo-notable",
+			"to": "resolver-problema-geometrico-de-examen",
+			"strength": "required",
+			"reason": "Reúne figuras, áreas y trigonometría."
+		},
+		{
+			"from": "numeros-y-algebra:plantear-proporcion-entre-cantidades",
+			"to": "explicar-razon",
+			"strength": "recommended",
+			"reason": "Es la misma idea de razón vista como fracción."
+		},
+		{
+			"from": "numeros-y-algebra:resolver-regla-de-tres",
+			"to": "resolver-proporcion",
+			"strength": "required",
+			"reason": "La proporción se resuelve con la regla de tres."
+		},
+		{
+			"from": "numeros-y-algebra:calcular-raices-exactas",
+			"to": "calcular-hipotenusa",
+			"strength": "required",
+			"reason": "Se necesita calcular una raíz cuadrada."
+		},
+		{
+			"from": "numeros-y-algebra:extraer-factores-de-un-radical",
+			"to": "calcular-hipotenusa",
+			"strength": "recommended",
+			"reason": "Se deja el resultado en su forma más simple."
+		},
+		{
+			"from": "numeros-y-algebra:multiplicar-y-dividir-fracciones",
+			"to": "convertir-grados-y-radianes",
+			"strength": "required",
+			"reason": "La conversión es una regla de tres con fracciones de π."
+		},
+		{
+			"from": "funciones-y-ecuaciones:ubicar-par-ordenado",
+			"to": "ubicar-puntos-en-el-plano",
+			"strength": "recommended",
+			"reason": "Es el mismo concepto desde el territorio de funciones."
+		},
+		{
+			"from": "funciones-y-ecuaciones:ubicar-par-ordenado",
+			"to": "calcular-distancia-entre-puntos",
+			"strength": "required",
+			"reason": "Es Pitágoras sobre el plano."
+		},
+		{
+			"from": "numeros-y-algebra:calcular-raices-exactas",
+			"to": "calcular-distancia-entre-puntos",
+			"strength": "required",
+			"reason": "Es Pitágoras sobre el plano."
+		},
+		{
+			"from": "funciones-y-ecuaciones:resolver-ecuacion-lineal",
+			"to": "calcular-cateto-con-seno",
+			"strength": "required",
+			"reason": "Hay que despejar el cateto."
+		},
+		{
+			"from": "numeros-y-algebra:calcular-raices-exactas",
+			"to": "calcular-modulo",
+			"strength": "required",
+			"reason": "El módulo usa cuadrados y raíz."
 		}
 	],
 	"relations": [],
@@ -2493,6 +3440,714 @@
 			"objectiveId": "resolver-equilibrio-de-fuerzas",
 			"description": "Usa la razón trigonométrica equivocada al descomponer la tensión.",
 			"correction": "Con el ángulo medido desde la horizontal, la componente vertical usa seno y la horizontal coseno."
+		},
+		{
+			"id": "cosecante-del-coseno",
+			"objectiveId": "identificar-reciproca-de-cada-razon",
+			"description": "Cree que la cosecante es la inversa del coseno.",
+			"correction": "La cosecante es la inversa del seno; la secante, la del coseno."
+		},
+		{
+			"id": "secante-del-seno",
+			"objectiveId": "identificar-reciproca-de-cada-razon",
+			"description": "Cree que la secante es la inversa del seno.",
+			"correction": "La secante es la inversa del coseno."
+		},
+		{
+			"id": "cotangente-como-coseno-sobre-tangente",
+			"objectiveId": "identificar-reciproca-de-cada-razon",
+			"description": "Define la cotangente como cos/tg.",
+			"correction": "La cotangente es 1/tg = cos/sen."
+		},
+		{
+			"id": "reciproco-como-arcoseno",
+			"objectiveId": "identificar-reciproca-de-cada-razon",
+			"description": "Confunde el recíproco con la función inversa.",
+			"correction": "1/sen α es la cosecante; arcsen da el ángulo."
+		},
+		{
+			"id": "reciproco-sin-invertir",
+			"objectiveId": "calcular-razones-reciprocas",
+			"description": "Calcula el recíproco como el mismo valor con signo opuesto.",
+			"correction": "El recíproco de a es 1/a, no −a."
+		},
+		{
+			"id": "sec-con-seno",
+			"objectiveId": "calcular-razones-reciprocas",
+			"description": "Calcula sec α usando sen α.",
+			"correction": "sec α = 1/cos α."
+		},
+		{
+			"id": "cotangente-como-tg-invertida-mal",
+			"objectiveId": "calcular-razones-reciprocas",
+			"description": "Calcula cotg α como cos α · tg α.",
+			"correction": "cotg α = 1/tg α = cos α / sen α."
+		},
+		{
+			"id": "cosecante-con-hipotenusa-sobre-adyacente",
+			"objectiveId": "calcular-razones-reciprocas",
+			"description": "Calcula la cosecante como hipotenusa/adyacente.",
+			"correction": "La cosecante es hipotenusa/opuesto."
+		},
+		{
+			"id": "seno-en-pi-es-uno",
+			"objectiveId": "calcular-razones-en-los-ejes",
+			"description": "Cree que sen π = 1.",
+			"correction": "sen π = 0: el punto del círculo es (−1, 0)."
+		},
+		{
+			"id": "cos-de-pi-medios-uno",
+			"objectiveId": "calcular-razones-en-los-ejes",
+			"description": "Cree que cos π/2 = 1.",
+			"correction": "cos π/2 = 0; el punto del círculo es (0, 1)."
+		},
+		{
+			"id": "tangente-en-pi-medios-cero",
+			"objectiveId": "calcular-razones-en-los-ejes",
+			"description": "Dice que tg π/2 = 0 o 1.",
+			"correction": "tg π/2 no existe: cos π/2 = 0 en el denominador."
+		},
+		{
+			"id": "seno-3pi-medios-positivo",
+			"objectiveId": "calcular-razones-en-los-ejes",
+			"description": "Dice que sen 3π/2 = 1.",
+			"correction": "sen 3π/2 = −1: el punto del círculo es (0, −1)."
+		},
+		{
+			"id": "olvida-el-signo-del-cuadrante",
+			"objectiveId": "calcular-razon-exacta-de-un-angulo-notable",
+			"description": "Da el valor del ángulo de referencia sin el signo del cuadrante.",
+			"correction": "El signo depende del cuadrante del ángulo original."
+		},
+		{
+			"id": "referencia-mal-calculada",
+			"objectiveId": "calcular-razon-exacta-de-un-angulo-notable",
+			"description": "Calcula mal el ángulo de referencia.",
+			"correction": "En II: π − θ; en III: θ − π; en IV: 2π − θ."
+		},
+		{
+			"id": "confunde-seno-y-coseno-notables",
+			"objectiveId": "calcular-razon-exacta-de-un-angulo-notable",
+			"description": "Intercambia los valores de seno y coseno de π/6 y π/3.",
+			"correction": "sen π/6 = 1/2 y cos π/6 = √3/2; sen π/3 = √3/2 y cos π/3 = 1/2."
+		},
+		{
+			"id": "cosec-como-coseno",
+			"objectiveId": "calcular-razon-exacta-de-un-angulo-notable",
+			"description": "Calcula la cosecante como la inversa del coseno.",
+			"correction": "cosec θ = 1/sen θ."
+		},
+		{
+			"id": "seno-de-pi-menos-x-negativo",
+			"objectiveId": "reducir-angulos-opuestos-y-suplementarios",
+			"description": "Escribe sen(π − x) = −sen x.",
+			"correction": "En el segundo cuadrante el seno es positivo: sen(π − x) = sen x."
+		},
+		{
+			"id": "coseno-de-pi-menos-x-positivo",
+			"objectiveId": "reducir-angulos-opuestos-y-suplementarios",
+			"description": "Escribe cos(π − x) = cos x.",
+			"correction": "En el segundo cuadrante el coseno es negativo: cos(π − x) = −cos x."
+		},
+		{
+			"id": "seno-de-menos-x-positivo",
+			"objectiveId": "reducir-angulos-opuestos-y-suplementarios",
+			"description": "Escribe sen(−x) = sen x.",
+			"correction": "El seno es impar: sen(−x) = −sen x."
+		},
+		{
+			"id": "tg-de-pi-mas-x-negativo",
+			"objectiveId": "reducir-angulos-opuestos-y-suplementarios",
+			"description": "Escribe tg(π + x) = −tg x.",
+			"correction": "En el tercer cuadrante la tangente es positiva: tg(π + x) = tg x."
+		},
+		{
+			"id": "no-cambia-a-cofuncion",
+			"objectiveId": "reducir-angulos-con-pi-medios",
+			"description": "Conserva la función con π/2 ± x.",
+			"correction": "Con múltiplos impares de π/2, la función cambia a su cofunción."
+		},
+		{
+			"id": "cambia-a-cofuncion-con-pi",
+			"objectiveId": "reducir-angulos-con-pi-medios",
+			"description": "Cambia a cofunción con múltiplos de π.",
+			"correction": "Con múltiplos de π la función se conserva."
+		},
+		{
+			"id": "signo-del-cuadrante-pi-medios",
+			"objectiveId": "reducir-angulos-con-pi-medios",
+			"description": "Pone el signo del cuadrante de x en lugar del cuadrante del ángulo resultante.",
+			"correction": "El signo es el de la función original en el cuadrante del ángulo π/2 ± x."
+		},
+		{
+			"id": "cos-pi-medios-mas-x-positivo",
+			"objectiveId": "reducir-angulos-con-pi-medios",
+			"description": "Escribe cos(π/2 + x) = sen x.",
+			"correction": "cos(π/2 + x) = −sen x: en el segundo cuadrante el coseno es negativo."
+		},
+		{
+			"id": "reduce-un-termino-solo",
+			"objectiveId": "reducir-expresion-al-primer-cuadrante",
+			"description": "Reduce un solo término de la expresión.",
+			"correction": "Hay que reducir todos los ángulos a razones de un único ángulo."
+		},
+		{
+			"id": "error-de-signo-en-producto",
+			"objectiveId": "reducir-expresion-al-primer-cuadrante",
+			"description": "Al multiplicar dos signos negativos obtiene un resultado negativo.",
+			"correction": "Dos signos negativos dan un producto positivo."
+		},
+		{
+			"id": "confunde-que-se-reduce",
+			"objectiveId": "reducir-expresion-al-primer-cuadrante",
+			"description": "Calcula la expresión original con calculadora sin reducir.",
+			"correction": "El objetivo es expresar todo con x; la calculadora oculta el procedimiento."
+		},
+		{
+			"id": "regla-del-cofuncion-sin-sentido",
+			"objectiveId": "explicar-regla-de-reduccion",
+			"description": "No explica por qué cambia la función.",
+			"correction": "Con π/2 se intercambian los ejes: seno y coseno se intercambian."
+		},
+		{
+			"id": "signo-sin-cuadrante",
+			"objectiveId": "explicar-regla-de-reduccion",
+			"description": "Decide el signo sin ubicar el cuadrante.",
+			"correction": "El signo se decide ubicando el ángulo original en el círculo."
+		},
+		{
+			"id": "regla-para-todo-multiplo",
+			"objectiveId": "explicar-regla-de-reduccion",
+			"description": "Aplica la regla de conservación a múltiplos impares de π/2.",
+			"correction": "Los múltiplos impares de π/2 cambian la función."
+		},
+		{
+			"id": "seno-mas-coseno-igual-a-uno",
+			"objectiveId": "deducir-identidades-derivadas",
+			"description": "Cree que sen x + cos x = 1.",
+			"correction": "Lo que vale es sen²x + cos²x = 1 (con los cuadrados)."
+		},
+		{
+			"id": "tg-es-seno-mas-coseno",
+			"objectiveId": "deducir-identidades-derivadas",
+			"description": "Cree que tg x = sen x + cos x.",
+			"correction": "tg x = sen x / cos x."
+		},
+		{
+			"id": "sec2-menos-tg2-igual-uno-mal",
+			"objectiveId": "deducir-identidades-derivadas",
+			"description": "Escribe sec²x + tg²x = 1.",
+			"correction": "La relación es 1 + tg²x = sec²x, es decir sec²x − tg²x = 1."
+		},
+		{
+			"id": "divide-por-la-funcion-equivocada",
+			"objectiveId": "deducir-identidades-derivadas",
+			"description": "Divide por sen²x para obtener 1 + tg²x = sec²x.",
+			"correction": "Para esa identidad se divide por cos²x; dividir por sen²x da 1 + cotg²x = cosec²x."
+		},
+		{
+			"id": "cancela-sumandos-trig",
+			"objectiveId": "simplificar-expresion-trigonometrica",
+			"description": "Cancela sen x del numerador con sen x del denominador cuando está sumado.",
+			"correction": "Solo se cancelan factores."
+		},
+		{
+			"id": "uno-menos-cos2-igual-cos2",
+			"objectiveId": "simplificar-expresion-trigonometrica",
+			"description": "Escribe 1 − cos²x = cos²x.",
+			"correction": "1 − cos²x = sen²x."
+		},
+		{
+			"id": "tg-por-cos-igual-uno",
+			"objectiveId": "simplificar-expresion-trigonometrica",
+			"description": "Escribe tg x · cos x = 1.",
+			"correction": "tg x · cos x = (sen x / cos x) · cos x = sen x."
+		},
+		{
+			"id": "sen-sobre-tg-igual-cos-mal",
+			"objectiveId": "simplificar-expresion-trigonometrica",
+			"description": "Escribe sen x / tg x = sen x.",
+			"correction": "sen x / tg x = sen x · cos x / sen x = cos x."
+		},
+		{
+			"id": "pasa-a-seno-y-coseno-sin-simplificar",
+			"objectiveId": "simplificar-expresion-trigonometrica",
+			"description": "Se queda con fracciones apiladas sin simplificar.",
+			"correction": "Después de pasar a seno y coseno hay que simplificar las fracciones."
+		},
+		{
+			"id": "parte-de-la-igualdad-a-probar",
+			"objectiveId": "explicar-estrategia-para-demostrar-identidades",
+			"description": "Pasa términos de un miembro al otro como en una ecuación.",
+			"correction": "Eso supone que la igualdad vale. Hay que trabajar cada miembro por separado."
+		},
+		{
+			"id": "un-ejemplo-demuestra",
+			"objectiveId": "explicar-estrategia-para-demostrar-identidades",
+			"description": "Cree que verificar con un valor demuestra la identidad.",
+			"correction": "Un valor solo prueba que se cumple para ese x; hay que demostrarlo para todos."
+		},
+		{
+			"id": "contraejemplo-no-sirve",
+			"objectiveId": "explicar-estrategia-para-demostrar-identidades",
+			"description": "Cree que un solo valor en que no se cumple no alcanza para refutar.",
+			"correction": "Un solo contraejemplo alcanza para mostrar que no es una identidad."
+		},
+		{
+			"id": "no-pasa-a-seno-y-coseno",
+			"objectiveId": "demostrar-identidad-trigonometrica",
+			"description": "Intenta trabajar con tg, sec y cosec sin pasarlas a seno y coseno.",
+			"correction": "Pasar todo a seno y coseno suele simplificar el camino."
+		},
+		{
+			"id": "error-de-comun-denominador-trig",
+			"objectiveId": "demostrar-identidad-trigonometrica",
+			"description": "No lleva a común denominador al sumar fracciones.",
+			"correction": "Se suman fracciones con común denominador."
+		},
+		{
+			"id": "usa-pitagorica-mal",
+			"objectiveId": "demostrar-identidad-trigonometrica",
+			"description": "Usa sen²x + cos²x = 1 con exponentes mal.",
+			"correction": "La identidad pitagórica involucra los cuadrados."
+		},
+		{
+			"id": "no-reduce-angulos-primero",
+			"objectiveId": "demostrar-identidad-con-angulos-reducidos",
+			"description": "Intenta simplificar sin reducir los ángulos al primer cuadrante.",
+			"correction": "Primero se reducen todos los ángulos a razones de x."
+		},
+		{
+			"id": "error-de-signo-al-reducir",
+			"objectiveId": "demostrar-identidad-con-angulos-reducidos",
+			"description": "Reduce con el signo equivocado una razón.",
+			"correction": "El signo sale del cuadrante del ángulo original."
+		},
+		{
+			"id": "olvida-cotangente",
+			"objectiveId": "demostrar-identidad-con-angulos-reducidos",
+			"description": "Pasa tg(π/2 − x) a tg x en lugar de cotg x.",
+			"correction": "tg(π/2 − x) = cotg x."
+		},
+		{
+			"id": "siempre-dos-soluciones",
+			"objectiveId": "hallar-angulos-con-razon-dada",
+			"description": "Dice que sen x = a siempre tiene dos soluciones en [0, 2π).",
+			"correction": "Con |a| = 1 hay una y con |a| > 1 ninguna."
+		},
+		{
+			"id": "toma-solo-la-principal",
+			"objectiveId": "hallar-angulos-con-razon-dada",
+			"description": "Da solo la solución de la calculadora (arcsen).",
+			"correction": "La calculadora da un ángulo; hay otro en el cuadrante simétrico."
+		},
+		{
+			"id": "segundo-cuadrante-mal",
+			"objectiveId": "hallar-angulos-con-razon-dada",
+			"description": "Calcula la segunda solución de sen x = a como −x₁ o π + x₁.",
+			"correction": "La segunda solución del seno es π − x₁."
+		},
+		{
+			"id": "tangente-con-dos-vueltas",
+			"objectiveId": "hallar-angulos-con-razon-dada",
+			"description": "Suma 2π a la solución de tg x = a para hallar la segunda.",
+			"correction": "Para la tangente el período es π: la segunda solución es x₁ + π."
+		},
+		{
+			"id": "olvida-el-desplazamiento",
+			"objectiveId": "resolver-ecuacion-con-argumento-desplazado",
+			"description": "No resta el desplazamiento al despejar x.",
+			"correction": "x = u − c, donde u son las soluciones de la ecuación elemental."
+		},
+		{
+			"id": "suma-el-desplazamiento",
+			"objectiveId": "resolver-ecuacion-con-argumento-desplazado",
+			"description": "Suma el desplazamiento en lugar de restarlo.",
+			"correction": "Si x + c = u, entonces x = u − c."
+		},
+		{
+			"id": "no-ajusta-al-intervalo",
+			"objectiveId": "resolver-ecuacion-con-argumento-desplazado",
+			"description": "Deja una solución negativa sin sumarle 2π.",
+			"correction": "Las soluciones deben estar en el intervalo pedido: se suma 2π a las negativas."
+		},
+		{
+			"id": "solo-una-de-las-dos",
+			"objectiveId": "resolver-ecuacion-con-argumento-desplazado",
+			"description": "Desplaza solo una de las dos soluciones.",
+			"correction": "Hay que restar el desplazamiento a ambas."
+		},
+		{
+			"id": "olvida-las-vueltas",
+			"objectiveId": "expresar-soluciones-generales",
+			"description": "Escribe las soluciones generales sin +2kπ.",
+			"correction": "Cada solución se repite cada vuelta: +2kπ."
+		},
+		{
+			"id": "periodo-mal-en-tangente",
+			"objectiveId": "expresar-soluciones-generales",
+			"description": "Usa 2kπ para tg x = a.",
+			"correction": "La tangente se repite cada π: x = x₁ + kπ."
+		},
+		{
+			"id": "cuenta-vueltas-mal",
+			"objectiveId": "expresar-soluciones-generales",
+			"description": "Dice que sen x = 1/2 tiene 2 soluciones en [0, 4π).",
+			"correction": "En cada vuelta hay 2: en [0, 4π) hay 4."
+		},
+		{
+			"id": "cree-que-una-solucion-es-todo",
+			"objectiveId": "explicar-por-que-hay-varias-soluciones",
+			"description": "Cree que las ecuaciones trigonométricas tienen una solución.",
+			"correction": "Hay varias porque las razones se repiten y el mismo valor ocurre en dos cuadrantes."
+		},
+		{
+			"id": "no-ubica-en-circulo",
+			"objectiveId": "explicar-por-que-hay-varias-soluciones",
+			"description": "Resuelve sin usar el círculo trigonométrico.",
+			"correction": "El círculo muestra todas las soluciones y sus signos."
+		},
+		{
+			"id": "no-descarta-fuera-del-intervalo",
+			"objectiveId": "explicar-por-que-hay-varias-soluciones",
+			"description": "Incluye soluciones fuera del intervalo pedido.",
+			"correction": "Solo se dan las que están en el intervalo indicado."
+		},
+		{
+			"id": "acepta-u-fuera-de-rango",
+			"objectiveId": "resolver-ecuacion-trigonometrica-cuadratica",
+			"description": "Acepta u = sen x con |u| > 1.",
+			"correction": "El seno y el coseno están entre −1 y 1."
+		},
+		{
+			"id": "olvida-deshacer-el-cambio-trig",
+			"objectiveId": "resolver-ecuacion-trigonometrica-cuadratica",
+			"description": "Da u como solución de x.",
+			"correction": "Después de hallar u hay que resolver sen x = u (o cos x = u)."
+		},
+		{
+			"id": "cuenta-solo-una-raiz-de-u",
+			"objectiveId": "resolver-ecuacion-trigonometrica-cuadratica",
+			"description": "Resuelve solo una de las dos raíces de u.",
+			"correction": "Cada valor de u da sus propias soluciones."
+		},
+		{
+			"id": "cuenta-doble-un-valor-limite",
+			"objectiveId": "resolver-ecuacion-trigonometrica-cuadratica",
+			"description": "Cuenta dos soluciones para sen x = 1.",
+			"correction": "sen x = ±1 tiene una sola solución en [0, 2π)."
+		},
+		{
+			"id": "identidad-con-signo-mal",
+			"objectiveId": "resolver-ecuacion-usando-identidad-fundamental",
+			"description": "Reemplaza cos²x por 1 + sen²x.",
+			"correction": "cos²x = 1 − sen²x."
+		},
+		{
+			"id": "identidad-sin-cuadrado",
+			"objectiveId": "resolver-ecuacion-usando-identidad-fundamental",
+			"description": "Reemplaza cos x por 1 − sen x.",
+			"correction": "La identidad es con cuadrados: cos²x = 1 − sen²x."
+		},
+		{
+			"id": "olvida-reordenar-a-cero",
+			"objectiveId": "resolver-ecuacion-usando-identidad-fundamental",
+			"description": "No pasa todo a un miembro antes de resolver la cuadrática.",
+			"correction": "Hay que escribir la ecuación igualada a cero."
+		},
+		{
+			"id": "divide-por-la-razon-y-pierde-soluciones",
+			"objectiveId": "resolver-ecuacion-trigonometrica-factorizando",
+			"description": "Divide por sen x o cos x y pierde soluciones.",
+			"correction": "Hay que factorizar y plantear producto nulo."
+		},
+		{
+			"id": "producto-igual-a-constante-trig",
+			"objectiveId": "resolver-ecuacion-trigonometrica-factorizando",
+			"description": "Resuelve un producto igual a una constante no nula igualando cada factor.",
+			"correction": "Solo vale con producto igual a cero."
+		},
+		{
+			"id": "olvida-una-de-las-razones-del-producto",
+			"objectiveId": "resolver-ecuacion-trigonometrica-factorizando",
+			"description": "Resuelve solo uno de los factores.",
+			"correction": "Hay que resolver cada factor igualado a cero."
+		},
+		{
+			"id": "elige-estrategia-sin-mirar-forma",
+			"objectiveId": "resolver-ecuacion-trigonometrica-factorizando",
+			"description": "No reconoce el factor común.",
+			"correction": "Mira si hay un factor común o una diferencia que se pueda factorizar."
+		},
+		{
+			"id": "no-reconoce-que-conviene-factorizar",
+			"objectiveId": "elegir-estrategia-de-ecuacion-trigonometrica",
+			"description": "Usa un cambio de variable cuando hay factor común.",
+			"correction": "Si hay factor común, factorizar es más rápido y no pierde soluciones."
+		},
+		{
+			"id": "usa-identidad-sin-necesidad",
+			"objectiveId": "elegir-estrategia-de-ecuacion-trigonometrica",
+			"description": "Reemplaza con la identidad una ecuación que ya tiene una sola razón.",
+			"correction": "Si ya hay una sola razón, se resuelve directamente."
+		},
+		{
+			"id": "no-cambia-variable-cuando-hay-cuadrado",
+			"objectiveId": "elegir-estrategia-de-ecuacion-trigonometrica",
+			"description": "Resuelve una cuadrática en sen x sin cambio de variable.",
+			"correction": "Con u = sen x se reconoce una cuadrática."
+		},
+		{
+			"id": "error-de-signo-en-la-reduccion-de-ecuacion",
+			"objectiveId": "reducir-y-resolver-ecuacion-trigonometrica",
+			"description": "Reduce con el signo equivocado y obtiene la ecuación opuesta.",
+			"correction": "Revisa el cuadrante de cada ángulo original."
+		},
+		{
+			"id": "olvida-las-soluciones-negativas-de-la-raiz",
+			"objectiveId": "reducir-y-resolver-ecuacion-trigonometrica",
+			"description": "En sen²x = k toma solo sen x = √k.",
+			"correction": "También vale sen x = −√k."
+		},
+		{
+			"id": "no-filtra-por-intervalo",
+			"objectiveId": "reducir-y-resolver-ecuacion-trigonometrica",
+			"description": "Da soluciones fuera del intervalo.",
+			"correction": "Solo valen las soluciones del intervalo indicado."
+		},
+		{
+			"id": "solo-primera-solucion-de-la-razon",
+			"objectiveId": "reducir-y-resolver-ecuacion-trigonometrica",
+			"description": "Da solo la solución de arcsen.",
+			"correction": "Hay una segunda solución en el cuadrante simétrico."
+		},
+		{
+			"id": "cos-pi-mas-x-mal",
+			"objectiveId": "reducir-y-resolver-ecuacion-trigonometrica",
+			"description": "Reduce cos(π/2 + x) como cos x.",
+			"correction": "cos(π/2 + x) = −sen x."
+		},
+		{
+			"id": "area-triangulo-sin-mitad",
+			"objectiveId": "calcular-perimetro-y-area-de-figuras-planas",
+			"description": "Calcula el área de un triángulo como base por altura.",
+			"correction": "El área del triángulo es la mitad de base por altura."
+		},
+		{
+			"id": "area-rombo-sin-mitad",
+			"objectiveId": "calcular-perimetro-y-area-de-figuras-planas",
+			"description": "Calcula el área de un rombo como D · d.",
+			"correction": "El área del rombo es D · d / 2."
+		},
+		{
+			"id": "perimetro-por-area",
+			"objectiveId": "calcular-perimetro-y-area-de-figuras-planas",
+			"description": "Confunde perímetro con área.",
+			"correction": "El perímetro suma los lados; el área mide la superficie."
+		},
+		{
+			"id": "diagonal-como-lado",
+			"objectiveId": "calcular-perimetro-y-area-de-figuras-planas",
+			"description": "Calcula el área de un cuadrado de diagonal d como d².",
+			"correction": "El área es d²/2 porque el lado es d/√2."
+		},
+		{
+			"id": "suma-perimetros-de-las-piezas",
+			"objectiveId": "calcular-area-de-figura-compuesta",
+			"description": "Suma los perímetros de las piezas para el perímetro del total.",
+			"correction": "Los lados donde se unen las piezas no forman parte del contorno."
+		},
+		{
+			"id": "area-del-circulo-completo",
+			"objectiveId": "calcular-area-de-figura-compuesta",
+			"description": "Usa el círculo completo en lugar del semicírculo.",
+			"correction": "Si solo es un semicírculo, el área es la mitad de π r²."
+		},
+		{
+			"id": "olvida-restar-el-hueco",
+			"objectiveId": "calcular-area-de-figura-compuesta",
+			"description": "No resta el área del hueco.",
+			"correction": "Si hay una región vacía, su área se resta."
+		},
+		{
+			"id": "radio-en-lugar-de-diametro",
+			"objectiveId": "calcular-area-de-figura-compuesta",
+			"description": "Usa el diámetro como radio.",
+			"correction": "El semicírculo sobre un lado de longitud L tiene radio L/2."
+		},
+		{
+			"id": "rombo-diagonales-iguales",
+			"objectiveId": "identificar-propiedades-de-cuadrilateros",
+			"description": "Cree que las diagonales de un rombo son iguales.",
+			"correction": "Solo en el cuadrado son iguales; en un rombo común son distintas."
+		},
+		{
+			"id": "rectangulo-diagonales-perpendiculares",
+			"objectiveId": "identificar-propiedades-de-cuadrilateros",
+			"description": "Cree que las diagonales de un rectángulo son perpendiculares.",
+			"correction": "Son perpendiculares solo en el rombo y el cuadrado."
+		},
+		{
+			"id": "paralelogramo-lados-distintos",
+			"objectiveId": "identificar-propiedades-de-cuadrilateros",
+			"description": "Cree que los lados opuestos de un paralelogramo no son iguales.",
+			"correction": "Los lados opuestos de un paralelogramo son iguales y paralelos."
+		},
+		{
+			"id": "cuadrado-no-es-rombo",
+			"objectiveId": "identificar-propiedades-de-cuadrilateros",
+			"description": "Cree que un cuadrado no es un rombo.",
+			"correction": "Un cuadrado es un rombo con ángulos rectos."
+		},
+		{
+			"id": "lado-del-rombo-como-promedio",
+			"objectiveId": "calcular-elementos-de-un-rombo",
+			"description": "Calcula el lado del rombo como la media de las diagonales.",
+			"correction": "El lado sale de Pitágoras con las semidiagonales."
+		},
+		{
+			"id": "semidiagonales-sin-dividir",
+			"objectiveId": "calcular-elementos-de-un-rombo",
+			"description": "Usa las diagonales completas en Pitágoras.",
+			"correction": "Hay que usar las semidiagonales (la mitad de cada diagonal)."
+		},
+		{
+			"id": "perimetro-del-rombo-con-diagonales",
+			"objectiveId": "calcular-elementos-de-un-rombo",
+			"description": "Calcula el perímetro como la suma de las diagonales.",
+			"correction": "El perímetro es 4 veces el lado."
+		},
+		{
+			"id": "diagonal-desconocida-mal",
+			"objectiveId": "calcular-elementos-de-un-rombo",
+			"description": "Calcula la diagonal desconocida sin duplicar la semidiagonal.",
+			"correction": "Si la semidiagonal es s, la diagonal es 2s."
+		},
+		{
+			"id": "area-con-diametro",
+			"objectiveId": "calcular-longitud-y-area-de-un-circulo",
+			"description": "Usa el diámetro en π r².",
+			"correction": "En el área se usa el radio al cuadrado."
+		},
+		{
+			"id": "longitud-con-pi-r2",
+			"objectiveId": "calcular-longitud-y-area-de-un-circulo",
+			"description": "Calcula la longitud como π r².",
+			"correction": "La longitud es 2πr; π r² es el área."
+		},
+		{
+			"id": "confunde-longitud-y-area-al-despejar",
+			"objectiveId": "calcular-longitud-y-area-de-un-circulo",
+			"description": "Usa la fórmula del área para hallar el radio dada la longitud.",
+			"correction": "Si se conoce L, r = L/(2π)."
+		},
+		{
+			"id": "inscripto-es-el-doble",
+			"objectiveId": "calcular-angulo-central-e-inscripto",
+			"description": "Cree que el inscripto es el doble del central.",
+			"correction": "El central es el doble del inscripto."
+		},
+		{
+			"id": "inscripto-igual-al-central",
+			"objectiveId": "calcular-angulo-central-e-inscripto",
+			"description": "Cree que el inscripto y el central miden lo mismo.",
+			"correction": "El inscripto mide la mitad."
+		},
+		{
+			"id": "arco-distinto",
+			"objectiveId": "calcular-angulo-central-e-inscripto",
+			"description": "Compara ángulos que abarcan arcos distintos.",
+			"correction": "La relación vale solo para el mismo arco."
+		},
+		{
+			"id": "altura-igual-al-lado",
+			"objectiveId": "calcular-altura-y-area-de-un-triangulo-equilatero",
+			"description": "Cree que la altura del equilátero es igual al lado.",
+			"correction": "La altura es L√3/2, menor que el lado."
+		},
+		{
+			"id": "area-con-lado-por-altura",
+			"objectiveId": "calcular-altura-y-area-de-un-triangulo-equilatero",
+			"description": "Calcula el área como L · h sin dividir por 2.",
+			"correction": "El área es L · h / 2."
+		},
+		{
+			"id": "altura-mitad-del-lado",
+			"objectiveId": "calcular-altura-y-area-de-un-triangulo-equilatero",
+			"description": "Cree que la altura es L/2.",
+			"correction": "L/2 es la base del triángulo rectángulo, no la altura."
+		},
+		{
+			"id": "radio-igual-a-la-altura",
+			"objectiveId": "relacionar-lado-y-radio-circunscripto",
+			"description": "Toma la altura como radio circunscripto.",
+			"correction": "El radio circunscripto es dos tercios de la altura."
+		},
+		{
+			"id": "lado-igual-al-radio",
+			"objectiveId": "relacionar-lado-y-radio-circunscripto",
+			"description": "Cree que el lado del equilátero inscripto es igual al radio.",
+			"correction": "Eso vale para el hexágono. En el triángulo, L = R√3."
+		},
+		{
+			"id": "divide-en-lugar-de-multiplicar",
+			"objectiveId": "relacionar-lado-y-radio-circunscripto",
+			"description": "Calcula L = R/√3 en lugar de R√3.",
+			"correction": "Si se conoce R, L = R√3."
+		},
+		{
+			"id": "segmento-igual-sector",
+			"objectiveId": "calcular-area-de-segmento-circular",
+			"description": "Toma el área del sector como área del segmento.",
+			"correction": "El segmento es el sector menos el triángulo."
+		},
+		{
+			"id": "triangulo-sin-seno",
+			"objectiveId": "calcular-area-de-segmento-circular",
+			"description": "Calcula el triángulo del sector como ½ r² sin multiplicar por sen θ.",
+			"correction": "El triángulo tiene área ½ r² sen θ."
+		},
+		{
+			"id": "grados-en-lugar-de-radianes",
+			"objectiveId": "calcular-area-de-segmento-circular",
+			"description": "Usa θ en grados en la fórmula ½ r² θ.",
+			"correction": "En ½ r² θ el ángulo debe estar en radianes."
+		},
+		{
+			"id": "suma-en-lugar-de-resta-arcos",
+			"objectiveId": "calcular-area-de-region-limitada-por-arcos",
+			"description": "Suma las áreas de los sectores en lugar de restarlas.",
+			"correction": "La región sombreada es lo que queda: se resta."
+		},
+		{
+			"id": "cuenta-mal-las-piezas",
+			"objectiveId": "calcular-area-de-region-limitada-por-arcos",
+			"description": "Cuenta mal la cantidad de sectores o cuartos de círculo.",
+			"correction": "Cuatro cuartos de círculo forman un círculo completo."
+		},
+		{
+			"id": "radio-mal",
+			"objectiveId": "calcular-area-de-region-limitada-por-arcos",
+			"description": "Usa el lado como radio de los arcos.",
+			"correction": "Los arcos de las esquinas tienen radio igual a la mitad del lado."
+		},
+		{
+			"id": "olvida-un-dato-del-problema",
+			"objectiveId": "resolver-problema-geometrico-de-examen",
+			"description": "Olvida usar uno de los datos.",
+			"correction": "Revisa que cada dato del enunciado se haya usado."
+		},
+		{
+			"id": "area-de-paralelogramo-sin-seno",
+			"objectiveId": "resolver-problema-geometrico-de-examen",
+			"description": "Calcula el área de un paralelogramo como a · b.",
+			"correction": "El área es a · b · sen θ, con θ el ángulo entre los lados."
+		},
+		{
+			"id": "altura-con-coseno",
+			"objectiveId": "resolver-problema-geometrico-de-examen",
+			"description": "Calcula la altura con coseno en lugar de seno.",
+			"correction": "La altura opuesta al ángulo es lado · sen θ."
 		}
 	],
 	"exercises": [
@@ -9687,6 +11342,3574 @@
 				"La tercera fuerza anula la suma de las otras.",
 				"Suma componentes y piensa cómo cambia el módulo al invertir.",
 				"Módulo = raíz de (suma en x)² + (suma en y)²."
+			]
+		},
+		{
+			"id": "identificar-reciproca-de-cada-razon-01",
+			"objectiveId": "identificar-reciproca-de-cada-razon",
+			"type": "single_choice",
+			"contexts": ["pretest", "practice"],
+			"prompt": "¿De qué razón es inversa multiplicativa la cosecante?",
+			"options": [
+				{
+					"id": "a",
+					"text": "Del seno"
+				},
+				{
+					"id": "b",
+					"text": "Del coseno",
+					"misconceptionId": "cosecante-del-coseno"
+				},
+				{
+					"id": "c",
+					"text": "De la tangente",
+					"misconceptionId": "cotangente-como-coseno-sobre-tangente"
+				}
+			],
+			"correctOptionId": "a",
+			"hints": ["Piensa en el nombre: \"co\" no significa \"inversa de coseno\"."]
+		},
+		{
+			"id": "identificar-reciproca-de-cada-razon-02",
+			"objectiveId": "identificar-reciproca-de-cada-razon",
+			"type": "single_choice",
+			"contexts": ["practice", "review"],
+			"prompt": "¿Cuál es la inversa multiplicativa del coseno?",
+			"options": [
+				{
+					"id": "a",
+					"text": "La secante"
+				},
+				{
+					"id": "b",
+					"text": "La cosecante",
+					"misconceptionId": "secante-del-seno"
+				},
+				{
+					"id": "c",
+					"text": "El arcocoseno",
+					"misconceptionId": "reciproco-como-arcoseno"
+				}
+			],
+			"correctOptionId": "a",
+			"hints": ["sec α = 1/cos α."]
+		},
+		{
+			"id": "identificar-reciproca-de-cada-razon-03",
+			"objectiveId": "identificar-reciproca-de-cada-razon",
+			"type": "short_text",
+			"contexts": ["practice", "review"],
+			"prompt": "¿Cómo se llama la razón recíproca de la tangente? Responde con una palabra.",
+			"acceptedAnswers": ["cotangente", "la cotangente"],
+			"normalize": {
+				"case": true,
+				"accents": true,
+				"spaces": true
+			},
+			"hints": ["Es cateto adyacente sobre cateto opuesto."]
+		},
+		{
+			"id": "identificar-reciproca-de-cada-razon-04",
+			"objectiveId": "identificar-reciproca-de-cada-razon",
+			"type": "single_choice",
+			"contexts": ["review"],
+			"prompt": "En un triángulo rectángulo, ¿qué cociente de lados es la secante del ángulo α?",
+			"options": [
+				{
+					"id": "a",
+					"text": "Hipotenusa sobre cateto adyacente"
+				},
+				{
+					"id": "b",
+					"text": "Hipotenusa sobre cateto opuesto",
+					"misconceptionId": "cosecante-con-hipotenusa-sobre-adyacente"
+				},
+				{
+					"id": "c",
+					"text": "Cateto adyacente sobre cateto opuesto",
+					"misconceptionId": "cotangente-como-coseno-sobre-tangente"
+				}
+			],
+			"correctOptionId": "a",
+			"hints": ["Es la inversa del coseno."]
+		},
+		{
+			"id": "calcular-razones-reciprocas-01",
+			"objectiveId": "calcular-razones-reciprocas",
+			"type": "numeric",
+			"contexts": ["pretest", "practice"],
+			"prompt": "Si $\\operatorname{ sen }\\alpha=\\dfrac{ 3 }{{h}}$ con $\\alpha$ agudo, ¿cuánto vale $\\operatorname{ cosec }\\alpha$? Responde con 3 cifras.",
+			"params": {
+				"h": {
+					"values": [5, 6, 7, 9]
+				}
+			},
+			"answer": "h/3",
+			"tolerance": 0.005,
+			"variants": 4,
+			"hints": ["La cosecante es 1/sen."],
+			"commonWrongAnswers": [
+				{
+					"answer": "-h/3",
+					"misconceptionId": "reciproco-sin-invertir"
+				},
+				{
+					"answer": "3/h",
+					"misconceptionId": "sec-con-seno"
+				}
+			]
+		},
+		{
+			"id": "calcular-razones-reciprocas-02",
+			"objectiveId": "calcular-razones-reciprocas",
+			"type": "numeric",
+			"contexts": ["practice", "review"],
+			"prompt": "Si $\\cos\\alpha=\\dfrac{{a}}{{h}}$ con $\\alpha$ agudo, ¿cuánto vale $\\sec\\alpha$? Responde con 3 cifras.",
+			"params": {
+				"a": {
+					"values": [3, 4]
+				},
+				"h": {
+					"values": [5, 7, 9]
+				}
+			},
+			"answer": "h/a",
+			"tolerance": 0.005,
+			"variants": 6,
+			"hints": ["La secante es 1/cos."],
+			"commonWrongAnswers": [
+				{
+					"answer": "a/h",
+					"misconceptionId": "sec-con-seno"
+				}
+			]
+		},
+		{
+			"id": "calcular-razones-reciprocas-03",
+			"objectiveId": "calcular-razones-reciprocas",
+			"type": "numeric",
+			"contexts": ["practice", "review"],
+			"prompt": "En un triángulo rectángulo el cateto opuesto a $\\alpha$ mide {o} y el adyacente {a}. ¿Cuánto vale $\\operatorname{ cotg }\\alpha$? Responde con 3 cifras.",
+			"params": {
+				"o": {
+					"values": [3, 5, 6]
+				},
+				"a": {
+					"values": [4, 8, 12]
+				}
+			},
+			"answer": "a/o",
+			"tolerance": 0.005,
+			"variants": 9,
+			"hints": ["La cotangente es adyacente sobre opuesto."],
+			"commonWrongAnswers": [
+				{
+					"answer": "o/a",
+					"misconceptionId": "cotangente-como-tg-invertida-mal"
+				}
+			]
+		},
+		{
+			"id": "calcular-razones-reciprocas-04",
+			"objectiveId": "calcular-razones-reciprocas",
+			"type": "numeric",
+			"contexts": ["review", "challenge"],
+			"prompt": "Calcula $\\operatorname{ cosec }{a}^\\circ$ para el ángulo notable dado. Responde con 3 cifras.",
+			"params": {
+				"a": {
+					"values": [30, 60]
+				}
+			},
+			"answer": "round(1/sin(a*pi/180), 4)",
+			"tolerance": 0.005,
+			"variants": 2,
+			"hints": ["Calcula primero el seno del ángulo notable.", "Después, el recíproco."],
+			"commonWrongAnswers": [
+				{
+					"answer": "round(1/cos(a*pi/180), 4)",
+					"misconceptionId": "cosecante-del-coseno"
+				}
+			]
+		},
+		{
+			"id": "calcular-razones-reciprocas-05",
+			"objectiveId": "calcular-razones-reciprocas",
+			"type": "single_choice",
+			"contexts": ["review", "challenge"],
+			"prompt": "Si $\\operatorname{ tg }\\alpha=\\dfrac34$, ¿cuánto vale $\\operatorname{ cotg }\\alpha\\cdot\\operatorname{ tg }\\alpha$?",
+			"options": [
+				{
+					"id": "a",
+					"text": "1"
+				},
+				{
+					"id": "b",
+					"text": "3/4",
+					"misconceptionId": "cotangente-como-tg-invertida-mal"
+				},
+				{
+					"id": "c",
+					"text": "4/3",
+					"misconceptionId": "cotangente-como-tg-invertida-mal"
+				}
+			],
+			"correctOptionId": "a",
+			"hints": ["La cotangente es la inversa de la tangente."]
+		},
+		{
+			"id": "calcular-razones-en-los-ejes-01",
+			"objectiveId": "calcular-razones-en-los-ejes",
+			"type": "numeric",
+			"contexts": ["pretest", "practice"],
+			"prompt": "¿Cuánto vale $\\operatorname{ sen }\\left(\\dfrac{{k}\\pi}{ 2 }\\right)$ con $k$ entero?",
+			"params": {
+				"k": {
+					"values": [0, 1, 2, 3, 4]
+				}
+			},
+			"answer": "round(sin(k*pi/2), 4)",
+			"tolerance": 0.005,
+			"variants": 5,
+			"hints": [
+				"Ubica el ángulo en el círculo trigonométrico.",
+				"El seno es la ordenada del punto."
+			],
+			"commonWrongAnswers": [
+				{
+					"answer": "round(cos(k*pi/2), 4)",
+					"misconceptionId": "seno-en-pi-es-uno"
+				}
+			]
+		},
+		{
+			"id": "calcular-razones-en-los-ejes-02",
+			"objectiveId": "calcular-razones-en-los-ejes",
+			"type": "numeric",
+			"contexts": ["practice", "review"],
+			"prompt": "¿Cuánto vale $\\cos\\left(\\dfrac{{k}\\pi}{ 2 }\\right)$ con $k$ entero?",
+			"params": {
+				"k": {
+					"values": [0, 1, 2, 3, 4]
+				}
+			},
+			"answer": "round(cos(k*pi/2), 4)",
+			"tolerance": 0.005,
+			"variants": 5,
+			"hints": ["El coseno es la abscisa del punto."],
+			"commonWrongAnswers": [
+				{
+					"answer": "round(sin(k*pi/2), 4)",
+					"misconceptionId": "cos-de-pi-medios-uno"
+				}
+			]
+		},
+		{
+			"id": "calcular-razones-en-los-ejes-03",
+			"objectiveId": "calcular-razones-en-los-ejes",
+			"type": "single_choice",
+			"contexts": ["practice", "review"],
+			"prompt": "¿Cuánto vale $\\operatorname{ tg }\\dfrac{\\pi}{ 2 }$?",
+			"options": [
+				{
+					"id": "a",
+					"text": "No existe"
+				},
+				{
+					"id": "b",
+					"text": "0",
+					"misconceptionId": "tangente-en-pi-medios-cero"
+				},
+				{
+					"id": "c",
+					"text": "1",
+					"misconceptionId": "tangente-en-pi-medios-cero"
+				}
+			],
+			"correctOptionId": "a",
+			"hints": ["tg = sen / cos y cos π/2 = 0."]
+		},
+		{
+			"id": "calcular-razones-en-los-ejes-04",
+			"objectiveId": "calcular-razones-en-los-ejes",
+			"type": "numeric",
+			"contexts": ["review", "challenge"],
+			"prompt": "Calcula $\\operatorname{ sen }{a}\\pi+\\cos{a}\\pi$ para $a$ entero.",
+			"params": {
+				"a": {
+					"values": [1, 2, 3, 4, 5]
+				}
+			},
+			"answer": "round(sin(a*pi) + cos(a*pi), 4)",
+			"tolerance": 0.005,
+			"variants": 5,
+			"hints": [
+				"El coseno de un múltiplo entero de π depende de si el múltiplo es par o impar.",
+				"El seno de un múltiplo entero de π es nulo."
+			]
+		},
+		{
+			"id": "calcular-razones-en-los-ejes-05",
+			"objectiveId": "calcular-razones-en-los-ejes",
+			"type": "single_choice",
+			"contexts": ["review"],
+			"prompt": "¿Cuánto vale $\\operatorname{ sen }\\dfrac{3\\pi}{ 2 }$?",
+			"options": [
+				{
+					"id": "a",
+					"text": "−1"
+				},
+				{
+					"id": "b",
+					"text": "1",
+					"misconceptionId": "seno-3pi-medios-positivo"
+				},
+				{
+					"id": "c",
+					"text": "0",
+					"misconceptionId": "seno-en-pi-es-uno"
+				}
+			],
+			"correctOptionId": "a",
+			"hints": ["El punto del círculo para 3π/2 es (0, −1)."]
+		},
+		{
+			"id": "calcular-razon-exacta-de-un-angulo-notable-01",
+			"objectiveId": "calcular-razon-exacta-de-un-angulo-notable",
+			"type": "numeric",
+			"contexts": ["pretest", "practice"],
+			"prompt": "Calcula $\\operatorname{ sen }\\dfrac{{k}\\pi}{ 6 }$. Responde con 3 cifras.",
+			"params": {
+				"k": {
+					"values": [7, 8, 10, 11]
+				}
+			},
+			"answer": "round(sin(k*pi/6), 4)",
+			"tolerance": 0.005,
+			"variants": 4,
+			"hints": ["Halla el ángulo de referencia y el signo del cuadrante."],
+			"commonWrongAnswers": [
+				{
+					"answer": "round(abs(sin(k*pi/6)), 4)",
+					"misconceptionId": "olvida-el-signo-del-cuadrante"
+				}
+			]
+		},
+		{
+			"id": "calcular-razon-exacta-de-un-angulo-notable-02",
+			"objectiveId": "calcular-razon-exacta-de-un-angulo-notable",
+			"type": "numeric",
+			"contexts": ["practice", "review"],
+			"prompt": "Calcula $\\cos\\dfrac{{k}\\pi}{ 4 }$. Responde con 3 cifras.",
+			"params": {
+				"k": {
+					"values": [3, 5]
+				}
+			},
+			"answer": "round(cos(k*pi/4), 4)",
+			"tolerance": 0.005,
+			"variants": 2,
+			"hints": [
+				"El ángulo de referencia es π/4.",
+				"El coseno es negativo en II y III, positivo en I y IV."
+			],
+			"commonWrongAnswers": [
+				{
+					"answer": "round(abs(cos(k*pi/4)), 4)",
+					"misconceptionId": "olvida-el-signo-del-cuadrante"
+				}
+			]
+		},
+		{
+			"id": "calcular-razon-exacta-de-un-angulo-notable-03",
+			"objectiveId": "calcular-razon-exacta-de-un-angulo-notable",
+			"type": "numeric",
+			"contexts": ["practice", "review"],
+			"prompt": "Calcula $\\operatorname{ tg }\\dfrac{{k}\\pi}{ 4 }$.",
+			"params": {
+				"k": {
+					"values": [3, 7]
+				}
+			},
+			"answer": "round(tan(k*pi/4), 4)",
+			"tolerance": 0.005,
+			"variants": 2,
+			"hints": ["La tangente es positiva en I y III, negativa en II y IV."],
+			"commonWrongAnswers": [
+				{
+					"answer": "round(abs(tan(k*pi/4)), 4)",
+					"misconceptionId": "olvida-el-signo-del-cuadrante"
+				}
+			]
+		},
+		{
+			"id": "calcular-razon-exacta-de-un-angulo-notable-04",
+			"objectiveId": "calcular-razon-exacta-de-un-angulo-notable",
+			"type": "numeric",
+			"contexts": ["review", "challenge"],
+			"prompt": "Calcula $\\operatorname{ cosec }\\dfrac{{k}\\pi}{ 6 }$.",
+			"params": {
+				"k": {
+					"values": [5, 7, 11]
+				}
+			},
+			"answer": "round(1/sin(k*pi/6), 4)",
+			"tolerance": 0.005,
+			"variants": 3,
+			"hints": ["La cosecante es la inversa del seno."],
+			"commonWrongAnswers": [
+				{
+					"answer": "round(1/cos(k*pi/6), 4)",
+					"misconceptionId": "cosec-como-coseno"
+				}
+			]
+		},
+		{
+			"id": "calcular-razon-exacta-de-un-angulo-notable-05",
+			"objectiveId": "calcular-razon-exacta-de-un-angulo-notable",
+			"type": "single_choice",
+			"contexts": ["review", "challenge"],
+			"prompt": "¿Cuánto vale $secdfrac{ 5pi }{ 6 }$?",
+			"options": [
+				{
+					"id": "a",
+					"text": "$-dfrac{ 2sqrt3 }{ 3 }$"
+				},
+				{
+					"id": "b",
+					"text": "$dfrac{ 2sqrt3 }{ 3 }$",
+					"misconceptionId": "olvida-el-signo-del-cuadrante"
+				},
+				{
+					"id": "c",
+					"text": "$-dfrac{ sqrt3 }{ 2 }$",
+					"misconceptionId": "confunde-seno-y-coseno-notables"
+				},
+				{
+					"id": "d",
+					"text": "$-2$",
+					"misconceptionId": "cosec-como-coseno"
+				}
+			],
+			"correctOptionId": "a",
+			"hints": ["sec = 1/cos.", "cos(5π/6) = −√3/2."]
+		},
+		{
+			"id": "calcular-razon-exacta-de-un-angulo-notable-06",
+			"objectiveId": "calcular-razon-exacta-de-un-angulo-notable",
+			"type": "single_choice",
+			"contexts": ["review", "challenge"],
+			"prompt": "¿Cuánto vale $\\cos\\dfrac{2\\pi}{ 3 }$?",
+			"options": [
+				{
+					"id": "a",
+					"text": "$-\\dfrac12$"
+				},
+				{
+					"id": "b",
+					"text": "$\\dfrac12$",
+					"misconceptionId": "olvida-el-signo-del-cuadrante"
+				},
+				{
+					"id": "c",
+					"text": "$-\\dfrac{\\sqrt3}{ 2 }$",
+					"misconceptionId": "confunde-seno-y-coseno-notables"
+				}
+			],
+			"correctOptionId": "a",
+			"hints": ["2π/3 está en el segundo cuadrante; el ángulo de referencia es π/3."]
+		},
+		{
+			"id": "reducir-angulos-opuestos-y-suplementarios-01",
+			"objectiveId": "reducir-angulos-opuestos-y-suplementarios",
+			"type": "single_choice",
+			"contexts": ["pretest", "practice"],
+			"prompt": "Si $x$ es agudo, ¿a qué es igual $\\operatorname{ sen }(\\pi-x)$?",
+			"options": [
+				{
+					"id": "a",
+					"text": "$\\operatorname{ sen }x$"
+				},
+				{
+					"id": "b",
+					"text": "$-\\operatorname{ sen }x$",
+					"misconceptionId": "seno-de-pi-menos-x-negativo"
+				},
+				{
+					"id": "c",
+					"text": "$\\cos x$",
+					"misconceptionId": "cambia-a-cofuncion-con-pi"
+				}
+			],
+			"correctOptionId": "a",
+			"hints": [
+				"π − x está en el segundo cuadrante.",
+				"El seno es positivo en el segundo cuadrante."
+			]
+		},
+		{
+			"id": "reducir-angulos-opuestos-y-suplementarios-02",
+			"objectiveId": "reducir-angulos-opuestos-y-suplementarios",
+			"type": "single_choice",
+			"contexts": ["practice", "review"],
+			"prompt": "Si $x$ es agudo, ¿a qué es igual $\\cos(\\pi-x)$?",
+			"options": [
+				{
+					"id": "a",
+					"text": "$-\\cos x$"
+				},
+				{
+					"id": "b",
+					"text": "$\\cos x$",
+					"misconceptionId": "coseno-de-pi-menos-x-positivo"
+				},
+				{
+					"id": "c",
+					"text": "$\\operatorname{ sen }x$",
+					"misconceptionId": "cambia-a-cofuncion-con-pi"
+				}
+			],
+			"correctOptionId": "a",
+			"hints": ["El coseno es negativo en el segundo cuadrante."]
+		},
+		{
+			"id": "reducir-angulos-opuestos-y-suplementarios-03",
+			"objectiveId": "reducir-angulos-opuestos-y-suplementarios",
+			"type": "numeric",
+			"contexts": ["practice", "review"],
+			"prompt": "Si $\\operatorname{ sen }x={a}$ con $x$ agudo, ¿cuánto vale $\\operatorname{ sen }(\\pi+x)$? Responde con 2 decimales.",
+			"params": {
+				"a": {
+					"values": [0.3, 0.6, 0.8, 0.5]
+				}
+			},
+			"answer": "-a",
+			"tolerance": 0.005,
+			"variants": 4,
+			"hints": ["π + x está en el tercer cuadrante.", "El seno es negativo allí."],
+			"commonWrongAnswers": [
+				{
+					"answer": "a",
+					"misconceptionId": "seno-de-menos-x-positivo"
+				}
+			]
+		},
+		{
+			"id": "reducir-angulos-opuestos-y-suplementarios-04",
+			"objectiveId": "reducir-angulos-opuestos-y-suplementarios",
+			"type": "numeric",
+			"contexts": ["practice", "review"],
+			"prompt": "Si $\\cos x={a}$ con $x$ agudo, ¿cuánto vale $\\cos(2\\pi-x)$? Responde con 2 decimales.",
+			"params": {
+				"a": {
+					"values": [0.2, 0.6, 0.8]
+				}
+			},
+			"answer": "a",
+			"tolerance": 0.005,
+			"variants": 3,
+			"hints": ["2π − x está en el cuarto cuadrante, donde el coseno es positivo."],
+			"commonWrongAnswers": [
+				{
+					"answer": "-a",
+					"misconceptionId": "coseno-de-pi-menos-x-positivo"
+				}
+			]
+		},
+		{
+			"id": "reducir-angulos-opuestos-y-suplementarios-05",
+			"objectiveId": "reducir-angulos-opuestos-y-suplementarios",
+			"type": "numeric",
+			"contexts": ["review", "challenge"],
+			"prompt": "Si $\\operatorname{ tg }x={t}$ con $x$ agudo, ¿cuánto vale $\\operatorname{ tg }(\\pi+x)\\cdot\\operatorname{ tg }(-x)$?",
+			"params": {
+				"t": {
+					"values": [2, 3, 0.5, 1.5]
+				}
+			},
+			"answer": "-t^2",
+			"tolerance": 0.005,
+			"variants": 4,
+			"hints": ["tg(π + x) = tg x y tg(−x) = −tg x."],
+			"commonWrongAnswers": [
+				{
+					"answer": "t^2",
+					"misconceptionId": "tg-de-pi-mas-x-negativo"
+				}
+			]
+		},
+		{
+			"id": "reducir-angulos-con-pi-medios-01",
+			"objectiveId": "reducir-angulos-con-pi-medios",
+			"type": "single_choice",
+			"contexts": ["pretest", "practice"],
+			"prompt": "Si $x$ es agudo, ¿a qué es igual $\\operatorname{ sen }\\left(\\dfrac\\pi2-x\\right)$?",
+			"options": [
+				{
+					"id": "a",
+					"text": "$\\cos x$"
+				},
+				{
+					"id": "b",
+					"text": "$\\operatorname{ sen }x$",
+					"misconceptionId": "no-cambia-a-cofuncion"
+				},
+				{
+					"id": "c",
+					"text": "$-\\cos x$",
+					"misconceptionId": "signo-del-cuadrante-pi-medios"
+				}
+			],
+			"correctOptionId": "a",
+			"hints": ["Con π/2 la función cambia a su cofunción."]
+		},
+		{
+			"id": "reducir-angulos-con-pi-medios-02",
+			"objectiveId": "reducir-angulos-con-pi-medios",
+			"type": "single_choice",
+			"contexts": ["practice", "review"],
+			"prompt": "Si $x$ es agudo, ¿a qué es igual $\\cos\\left(\\dfrac\\pi2+x\\right)$?",
+			"options": [
+				{
+					"id": "a",
+					"text": "$-\\operatorname{ sen }x$"
+				},
+				{
+					"id": "b",
+					"text": "$\\operatorname{ sen }x$",
+					"misconceptionId": "cos-pi-medios-mas-x-positivo"
+				},
+				{
+					"id": "c",
+					"text": "$\\cos x$",
+					"misconceptionId": "no-cambia-a-cofuncion"
+				}
+			],
+			"correctOptionId": "a",
+			"hints": ["π/2 + x está en el segundo cuadrante."]
+		},
+		{
+			"id": "reducir-angulos-con-pi-medios-03",
+			"objectiveId": "reducir-angulos-con-pi-medios",
+			"type": "single_choice",
+			"contexts": ["practice", "review"],
+			"prompt": "Si $x$ es agudo, ¿a qué es igual $\\operatorname{ sen }\\left(\\dfrac{3\\pi}2+x\\right)$?",
+			"options": [
+				{
+					"id": "a",
+					"text": "$-\\cos x$"
+				},
+				{
+					"id": "b",
+					"text": "$\\cos x$",
+					"misconceptionId": "signo-del-cuadrante-pi-medios"
+				},
+				{
+					"id": "c",
+					"text": "$-\\operatorname{ sen }x$",
+					"misconceptionId": "no-cambia-a-cofuncion"
+				}
+			],
+			"correctOptionId": "a",
+			"hints": ["3π/2 + x está en el cuarto cuadrante, donde el seno es negativo."]
+		},
+		{
+			"id": "reducir-angulos-con-pi-medios-04",
+			"objectiveId": "reducir-angulos-con-pi-medios",
+			"type": "single_choice",
+			"contexts": ["review", "challenge"],
+			"prompt": "Si $operatorname{ sen }x=dfrac{ 3 }{ 5 }$ y $cos x=dfrac{ 4 }{ 5 }$ ($x$ agudo), ¿cuánto vale $cosleft(dfracpi2+x\right)+operatorname{ sen }left(dfrac{ 3pi }{ 2 }-x\right)$?",
+			"options": [
+				{
+					"id": "a",
+					"text": "$-dfrac75$"
+				},
+				{
+					"id": "b",
+					"text": "$dfrac75$",
+					"misconceptionId": "signo-del-cuadrante-pi-medios"
+				},
+				{
+					"id": "c",
+					"text": "$-dfrac15$",
+					"misconceptionId": "no-cambia-a-cofuncion"
+				},
+				{
+					"id": "d",
+					"text": "$dfrac15$",
+					"misconceptionId": "cos-pi-medios-mas-x-positivo"
+				}
+			],
+			"correctOptionId": "a",
+			"hints": ["cos(π/2 + x) = −sen x.", "sen(3π/2 − x) = −cos x."]
+		},
+		{
+			"id": "reducir-expresion-al-primer-cuadrante-01",
+			"objectiveId": "reducir-expresion-al-primer-cuadrante",
+			"type": "single_choice",
+			"contexts": ["pretest", "practice"],
+			"prompt": "Reduce $\\operatorname{ sen }(\\pi-\\alpha)\\cdot\\cos\\left(\\dfrac\\pi2-\\alpha\\right)$.",
+			"options": [
+				{
+					"id": "a",
+					"text": "$\\operatorname{ sen }^2\\alpha$"
+				},
+				{
+					"id": "b",
+					"text": "$-\\operatorname{ sen }^2\\alpha$",
+					"misconceptionId": "error-de-signo-en-producto"
+				},
+				{
+					"id": "c",
+					"text": "$\\operatorname{ sen }\\alpha\\cos\\alpha$",
+					"misconceptionId": "reduce-un-termino-solo"
+				}
+			],
+			"correctOptionId": "a",
+			"hints": ["sen(π − α) = sen α y cos(π/2 − α) = sen α."]
+		},
+		{
+			"id": "reducir-expresion-al-primer-cuadrante-02",
+			"objectiveId": "reducir-expresion-al-primer-cuadrante",
+			"type": "numeric",
+			"contexts": ["practice", "review"],
+			"prompt": "Calcula $\\operatorname{ sen }(\\pi-\\alpha)\\cdot\\cos\\left(\\dfrac\\pi2-\\alpha\\right)$ para $\\alpha={a}^\\circ$ reduciendo antes. Responde con 3 cifras.",
+			"params": {
+				"a": {
+					"values": [30, 45, 60]
+				}
+			},
+			"answer": "round(sin(a*pi/180)^2, 4)",
+			"tolerance": 0.005,
+			"variants": 3,
+			"hints": ["Reduce a sen²α."],
+			"commonWrongAnswers": [
+				{
+					"answer": "round(-sin(a*pi/180)^2, 4)",
+					"misconceptionId": "error-de-signo-en-producto"
+				}
+			]
+		},
+		{
+			"id": "reducir-expresion-al-primer-cuadrante-03",
+			"objectiveId": "reducir-expresion-al-primer-cuadrante",
+			"type": "numeric",
+			"contexts": ["practice", "review"],
+			"prompt": "Calcula $\\cos(\\pi-\\alpha)+\\operatorname{ sen }\\left(\\dfrac\\pi2+\\alpha\\right)$ para $\\alpha={a}^\\circ$. Responde con 3 cifras.",
+			"params": {
+				"a": {
+					"values": [30, 45, 60]
+				}
+			},
+			"answer": "0",
+			"tolerance": 0.005,
+			"variants": 3,
+			"hints": ["cos(π − α) = −cos α.", "sen(π/2 + α) = cos α."],
+			"commonWrongAnswers": [
+				{
+					"answer": "round(2*cos(a*pi/180), 4)",
+					"misconceptionId": "coseno-de-pi-menos-x-positivo"
+				}
+			]
+		},
+		{
+			"id": "reducir-expresion-al-primer-cuadrante-04",
+			"objectiveId": "reducir-expresion-al-primer-cuadrante",
+			"type": "single_choice",
+			"contexts": ["review", "challenge"],
+			"prompt": "Reduce $\\operatorname{ cotg }(\\pi+\\alpha)\\cdot\\operatorname{ tg }\\left(\\dfrac\\pi2-\\alpha\\right)$.",
+			"options": [
+				{
+					"id": "a",
+					"text": "$\\operatorname{ cotg }^2\\alpha$"
+				},
+				{
+					"id": "b",
+					"text": "$-\\operatorname{ cotg }^2\\alpha$",
+					"misconceptionId": "error-de-signo-en-producto"
+				},
+				{
+					"id": "c",
+					"text": "1",
+					"misconceptionId": "confunde-que-se-reduce"
+				}
+			],
+			"correctOptionId": "a",
+			"hints": ["cotg(π + α) = cotg α; tg(π/2 − α) = cotg α."]
+		},
+		{
+			"id": "reducir-expresion-al-primer-cuadrante-05",
+			"objectiveId": "reducir-expresion-al-primer-cuadrante",
+			"type": "numeric",
+			"contexts": ["review", "challenge"],
+			"prompt": "Calcula $\\operatorname{ sen }(-\\alpha)\\cdot\\cos(\\pi-\\alpha)-\\cos\\left(\\dfrac\\pi2-\\alpha\\right)\\cdot\\operatorname{ sen }(\\pi+\\alpha)$ para $\\alpha={a}^\\circ$ reduciendo. Responde con 3 cifras.",
+			"params": {
+				"a": {
+					"values": [30, 45, 60]
+				}
+			},
+			"answer": "round(sin(a*pi/180)*cos(a*pi/180) + sin(a*pi/180)^2, 4)",
+			"tolerance": 0.005,
+			"variants": 3,
+			"hints": [
+				"sen(−α) = −sen α y cos(π − α) = −cos α.",
+				"cos(π/2 − α) = sen α y sen(π + α) = −sen α."
+			],
+			"commonWrongAnswers": [
+				{
+					"answer": "round(sin(a*pi/180)*cos(a*pi/180) - sin(a*pi/180)^2, 4)",
+					"misconceptionId": "error-de-signo-en-producto"
+				}
+			]
+		},
+		{
+			"id": "explicar-regla-de-reduccion-01",
+			"objectiveId": "explicar-regla-de-reduccion",
+			"type": "single_choice",
+			"contexts": ["pretest", "practice"],
+			"prompt": "¿Cuándo cambia una función trigonométrica a su cofunción al reducir un ángulo?",
+			"options": [
+				{
+					"id": "a",
+					"text": "Cuando se parte de un múltiplo impar de π/2"
+				},
+				{
+					"id": "b",
+					"text": "Cuando se parte de un múltiplo de π",
+					"misconceptionId": "cambia-a-cofuncion-con-pi"
+				},
+				{
+					"id": "c",
+					"text": "Siempre",
+					"misconceptionId": "regla-para-todo-multiplo"
+				}
+			],
+			"correctOptionId": "a",
+			"hints": ["π/2 y 3π/2 son múltiplos impares de π/2."]
+		},
+		{
+			"id": "explicar-regla-de-reduccion-02",
+			"objectiveId": "explicar-regla-de-reduccion",
+			"type": "single_choice",
+			"contexts": ["practice", "review"],
+			"prompt": "¿Cómo se decide el signo del resultado al reducir un ángulo?",
+			"options": [
+				{
+					"id": "a",
+					"text": "Por el cuadrante del ángulo original, con x pensado como agudo"
+				},
+				{
+					"id": "b",
+					"text": "Siempre es positivo",
+					"misconceptionId": "signo-sin-cuadrante"
+				},
+				{
+					"id": "c",
+					"text": "Por el signo de x",
+					"misconceptionId": "signo-sin-cuadrante"
+				}
+			],
+			"correctOptionId": "a",
+			"hints": ["Ubica el ángulo en el círculo y recuerda el signo de la función original."]
+		},
+		{
+			"id": "explicar-regla-de-reduccion-03",
+			"objectiveId": "explicar-regla-de-reduccion",
+			"type": "explain",
+			"contexts": ["review", "challenge"],
+			"prompt": "Explica con tus palabras cuándo la función se conserva y cuándo cambia a su cofunción al reducir un ángulo, y cómo se decide el signo. Da un ejemplo.",
+			"hints": ["Piensa en π ± x y en π/2 ± x.", "El signo sale del cuadrante."]
+		},
+		{
+			"id": "deducir-identidades-derivadas-01",
+			"objectiveId": "deducir-identidades-derivadas",
+			"type": "single_choice",
+			"contexts": ["pretest", "practice"],
+			"prompt": "¿Cuál de estas igualdades es una identidad trigonométrica?",
+			"options": [
+				{
+					"id": "a",
+					"text": "$1+\\operatorname{ tg }^2x=\\sec^2x$"
+				},
+				{
+					"id": "b",
+					"text": "$\\operatorname{ sen }x+\\cos x=1$",
+					"misconceptionId": "seno-mas-coseno-igual-a-uno"
+				},
+				{
+					"id": "c",
+					"text": "$\\operatorname{ tg }x=\\operatorname{ sen }x+\\cos x$",
+					"misconceptionId": "tg-es-seno-mas-coseno"
+				},
+				{
+					"id": "d",
+					"text": "$\\sec^2x+\\operatorname{ tg }^2x=1$",
+					"misconceptionId": "sec2-menos-tg2-igual-uno-mal"
+				}
+			],
+			"correctOptionId": "a",
+			"hints": ["Prueba con x = π/4 en cada una."]
+		},
+		{
+			"id": "deducir-identidades-derivadas-02",
+			"objectiveId": "deducir-identidades-derivadas",
+			"type": "single_choice",
+			"contexts": ["practice", "review"],
+			"prompt": "¿Por cuánto hay que dividir $\\operatorname{ sen }^2x+\\cos^2x=1$ para obtener $\\operatorname{ tg }^2x+1=\\sec^2x$?",
+			"options": [
+				{
+					"id": "a",
+					"text": "Por cos²x"
+				},
+				{
+					"id": "b",
+					"text": "Por sen²x",
+					"misconceptionId": "divide-por-la-funcion-equivocada"
+				},
+				{
+					"id": "c",
+					"text": "Por sen x cos x",
+					"misconceptionId": "divide-por-la-funcion-equivocada"
+				}
+			],
+			"correctOptionId": "a",
+			"hints": ["sen²x/cos²x = tg²x."]
+		},
+		{
+			"id": "deducir-identidades-derivadas-03",
+			"objectiveId": "deducir-identidades-derivadas",
+			"type": "explain",
+			"contexts": ["review", "challenge"],
+			"prompt": "Explica cómo se deduce $1+\\operatorname{ tg }^2x=\\sec^2x$ a partir de $\\operatorname{ sen }^2x+\\cos^2x=1$.",
+			"hints": ["Divide los dos miembros por cos²x.", "Recuerda qué es sen x / cos x y 1 / cos x."]
+		},
+		{
+			"id": "simplificar-expresion-trigonometrica-01",
+			"objectiveId": "simplificar-expresion-trigonometrica",
+			"type": "single_choice",
+			"contexts": ["pretest", "practice"],
+			"prompt": "Simplifica $\\dfrac{1-\\cos^2x}{\\operatorname{ sen }x}$.",
+			"options": [
+				{
+					"id": "a",
+					"text": "$\\operatorname{ sen }x$"
+				},
+				{
+					"id": "b",
+					"text": "$\\cos x$",
+					"misconceptionId": "uno-menos-cos2-igual-cos2"
+				},
+				{
+					"id": "c",
+					"text": "$1-\\cos x$",
+					"misconceptionId": "cancela-sumandos-trig"
+				},
+				{
+					"id": "d",
+					"text": "$\\operatorname{ tg }x$",
+					"misconceptionId": "sen-sobre-tg-igual-cos-mal"
+				}
+			],
+			"correctOptionId": "a",
+			"hints": ["1 − cos²x = sen²x."]
+		},
+		{
+			"id": "simplificar-expresion-trigonometrica-02",
+			"objectiveId": "simplificar-expresion-trigonometrica",
+			"type": "single_choice",
+			"contexts": ["practice", "review"],
+			"prompt": "Simplifica $\\operatorname{ tg }x\\cdot\\cos x$.",
+			"options": [
+				{
+					"id": "a",
+					"text": "$\\operatorname{ sen }x$"
+				},
+				{
+					"id": "b",
+					"text": "$1$",
+					"misconceptionId": "tg-por-cos-igual-uno"
+				},
+				{
+					"id": "c",
+					"text": "$\\cos^2 x$",
+					"misconceptionId": "pasa-a-seno-y-coseno-sin-simplificar"
+				}
+			],
+			"correctOptionId": "a",
+			"hints": ["tg x = sen x / cos x."]
+		},
+		{
+			"id": "simplificar-expresion-trigonometrica-03",
+			"objectiveId": "simplificar-expresion-trigonometrica",
+			"type": "single_choice",
+			"contexts": ["practice", "review"],
+			"prompt": "Simplifica $\\dfrac{\\sec^2x-1}{\\operatorname{ tg }^2x}$.",
+			"options": [
+				{
+					"id": "a",
+					"text": "$1$"
+				},
+				{
+					"id": "b",
+					"text": "$\\sec^2 x$",
+					"misconceptionId": "pasa-a-seno-y-coseno-sin-simplificar"
+				},
+				{
+					"id": "c",
+					"text": "$0$",
+					"misconceptionId": "cancela-sumandos-trig"
+				}
+			],
+			"correctOptionId": "a",
+			"hints": ["sec²x − 1 = tg²x."]
+		},
+		{
+			"id": "simplificar-expresion-trigonometrica-04",
+			"objectiveId": "simplificar-expresion-trigonometrica",
+			"type": "numeric",
+			"contexts": ["practice", "review"],
+			"prompt": "Calcula el valor de $\\dfrac{\\operatorname{ sen }\\alpha}{\\operatorname{ tg }\\alpha}$ para $\\alpha={a}^\\circ$, simplificando antes. Responde con 3 cifras.",
+			"params": {
+				"a": {
+					"values": [30, 60, 20]
+				}
+			},
+			"answer": "round(cos(a*pi/180), 4)",
+			"tolerance": 0.005,
+			"variants": 3,
+			"hints": ["sen / tg = sen · cos / sen."],
+			"commonWrongAnswers": [
+				{
+					"answer": "round(sin(a*pi/180), 4)",
+					"misconceptionId": "sen-sobre-tg-igual-cos-mal"
+				}
+			]
+		},
+		{
+			"id": "simplificar-expresion-trigonometrica-05",
+			"objectiveId": "simplificar-expresion-trigonometrica",
+			"type": "numeric",
+			"contexts": ["review", "challenge"],
+			"prompt": "Calcula el valor de $\\operatorname{ sen }\\alpha\\cdot\\operatorname{ cosec }\\alpha+\\cos\\alpha\\cdot\\sec\\alpha$ para $\\alpha={a}^\\circ$.",
+			"params": {
+				"a": {
+					"values": [20, 35, 50, 70]
+				}
+			},
+			"answer": "2",
+			"tolerance": 0.01,
+			"variants": 4,
+			"hints": ["Cada producto es una función por su inversa."],
+			"commonWrongAnswers": [
+				{
+					"answer": "1",
+					"misconceptionId": "pasa-a-seno-y-coseno-sin-simplificar"
+				}
+			]
+		},
+		{
+			"id": "simplificar-expresion-trigonometrica-06",
+			"objectiveId": "simplificar-expresion-trigonometrica",
+			"type": "numeric",
+			"contexts": ["review", "challenge"],
+			"prompt": "Calcula $\\dfrac{\\cos x}{1-\\operatorname{ sen }^2x}$ para $x={a}^\\circ$ (usa $1-\\operatorname{ sen }^2x=\\cos^2x$). Responde con 3 cifras.",
+			"params": {
+				"a": {
+					"values": [30, 45, 60]
+				}
+			},
+			"answer": "round(1/cos(a*pi/180), 4)",
+			"tolerance": 0.005,
+			"variants": 3,
+			"hints": ["El resultado simplificado es una secante."],
+			"commonWrongAnswers": [
+				{
+					"answer": "round(cos(a*pi/180), 4)",
+					"misconceptionId": "pasa-a-seno-y-coseno-sin-simplificar"
+				}
+			]
+		},
+		{
+			"id": "explicar-estrategia-para-demostrar-identidades-01",
+			"objectiveId": "explicar-estrategia-para-demostrar-identidades",
+			"type": "single_choice",
+			"contexts": ["pretest", "practice"],
+			"prompt": "¿Cuál es la forma correcta de demostrar una identidad?",
+			"options": [
+				{
+					"id": "a",
+					"text": "Trabajar un miembro (o los dos por separado) hasta llegar a la misma expresión"
+				},
+				{
+					"id": "b",
+					"text": "Pasar términos de un miembro al otro hasta que quede 0 = 0",
+					"misconceptionId": "parte-de-la-igualdad-a-probar"
+				},
+				{
+					"id": "c",
+					"text": "Comprobar que se cumple para x = 30°",
+					"misconceptionId": "un-ejemplo-demuestra"
+				}
+			],
+			"correctOptionId": "a",
+			"hints": ["No se puede suponer la igualdad que se quiere probar."]
+		},
+		{
+			"id": "explicar-estrategia-para-demostrar-identidades-02",
+			"objectiveId": "explicar-estrategia-para-demostrar-identidades",
+			"type": "single_choice",
+			"contexts": ["practice", "review"],
+			"prompt": "Para mostrar que $\\operatorname{ sen }x+\\cos x=1$ NO es una identidad, ¿qué alcanza?",
+			"options": [
+				{
+					"id": "a",
+					"text": "Un valor de x donde no se cumpla, como x = π/4"
+				},
+				{
+					"id": "b",
+					"text": "Probar con muchos valores y que en ninguno falle",
+					"misconceptionId": "contraejemplo-no-sirve"
+				},
+				{
+					"id": "c",
+					"text": "Demostrarlo con álgebra para todo x",
+					"misconceptionId": "contraejemplo-no-sirve"
+				}
+			],
+			"correctOptionId": "a",
+			"hints": ["sen π/4 + cos π/4 = √2 ≠ 1."]
+		},
+		{
+			"id": "explicar-estrategia-para-demostrar-identidades-03",
+			"objectiveId": "explicar-estrategia-para-demostrar-identidades",
+			"type": "explain",
+			"contexts": ["review", "challenge"],
+			"prompt": "Explica cómo se demuestra una identidad trigonométrica y por qué no se pueden pasar términos de un miembro al otro. Menciona dos herramientas que se usan.",
+			"hints": [
+				"Piensa en pasar a seno y coseno y en la identidad pitagórica.",
+				"Una demostración parte de lo que se conoce, no de lo que hay que probar."
+			]
+		},
+		{
+			"id": "demostrar-identidad-trigonometrica-01",
+			"objectiveId": "demostrar-identidad-trigonometrica",
+			"type": "single_choice",
+			"contexts": ["pretest", "practice"],
+			"prompt": "¿Cuál de estas igualdades es una identidad?",
+			"options": [
+				{
+					"id": "a",
+					"text": "$\\sec x-\\cos x=\\operatorname{ sen }x\\operatorname{ tg }x$"
+				},
+				{
+					"id": "b",
+					"text": "$\\operatorname{ sen }x+\\cos x=1$",
+					"misconceptionId": "usa-pitagorica-mal"
+				},
+				{
+					"id": "c",
+					"text": "$\\operatorname{ tg }x=\\operatorname{ sen }x+\\cos x$",
+					"misconceptionId": "no-pasa-a-seno-y-coseno"
+				}
+			],
+			"correctOptionId": "a",
+			"hints": ["Prueba con x = π/4 en cada una."]
+		},
+		{
+			"id": "demostrar-identidad-trigonometrica-02",
+			"objectiveId": "demostrar-identidad-trigonometrica",
+			"type": "ordering",
+			"contexts": ["practice", "review"],
+			"prompt": "Ordena los pasos para demostrar $\\sec x-\\cos x=\\operatorname{ sen }x\\operatorname{ tg }x$ trabajando el primer miembro.",
+			"items": [
+				{
+					"id": "d",
+					"text": "Separar: $\\operatorname{ sen }x\\cdot\\dfrac{\\operatorname{ sen }x}{\\cos x}=\\operatorname{ sen }x\\operatorname{ tg }x$"
+				},
+				{
+					"id": "c",
+					"text": "Usar la identidad pitagórica: $\\dfrac{\\operatorname{ sen }^2x}{\\cos x}$"
+				},
+				{
+					"id": "b",
+					"text": "Sacar común denominador: $\\dfrac{1-\\cos^2x}{\\cos x}$"
+				},
+				{
+					"id": "a",
+					"text": "Escribir $\\sec x-\\cos x=\\dfrac1{\\cos x}-\\cos x$"
+				}
+			],
+			"correctOrder": ["a", "b", "c", "d"],
+			"hints": [
+				"Primero hay que escribir todo en seno y coseno.",
+				"El último paso reconoce la tangente."
+			]
+		},
+		{
+			"id": "demostrar-identidad-trigonometrica-03",
+			"objectiveId": "demostrar-identidad-trigonometrica",
+			"type": "single_choice",
+			"contexts": ["practice", "review"],
+			"prompt": "¿Cuál es el primer paso conveniente para demostrar $\\operatorname{ tg }x+\\operatorname{ cotg }x=\\sec x\\operatorname{ cosec }x$?",
+			"options": [
+				{
+					"id": "a",
+					"text": "Pasar tg y cotg a seno y coseno y sumar con común denominador"
+				},
+				{
+					"id": "b",
+					"text": "Pasar términos al otro miembro",
+					"misconceptionId": "no-pasa-a-seno-y-coseno"
+				},
+				{
+					"id": "c",
+					"text": "Cancelar las funciones iguales",
+					"misconceptionId": "error-de-comun-denominador-trig"
+				}
+			],
+			"correctOptionId": "a",
+			"hints": ["tg = sen/cos y cotg = cos/sen."]
+		},
+		{
+			"id": "demostrar-identidad-trigonometrica-04",
+			"objectiveId": "demostrar-identidad-trigonometrica",
+			"type": "numeric",
+			"contexts": ["review", "challenge"],
+			"prompt": "En la demostración de $\\operatorname{ tg }x+\\operatorname{ cotg }x=\\sec x\\operatorname{ cosec }x$ se llega a $\\dfrac{\\operatorname{ sen }^2x+\\cos^2x}{\\operatorname{ sen }x\\cos x}$. ¿Cuánto vale el numerador para $x={a}^\\circ$?",
+			"params": {
+				"a": {
+					"values": [20, 40, 70, 15]
+				}
+			},
+			"answer": "1",
+			"tolerance": 0.01,
+			"variants": 4,
+			"hints": ["Usa la identidad pitagórica."],
+			"commonWrongAnswers": [
+				{
+					"answer": "sin(a*pi/180) + cos(a*pi/180)",
+					"misconceptionId": "usa-pitagorica-mal"
+				}
+			]
+		},
+		{
+			"id": "demostrar-identidad-trigonometrica-05",
+			"objectiveId": "demostrar-identidad-trigonometrica",
+			"type": "single_choice",
+			"contexts": ["review", "challenge"],
+			"prompt": "Si $\\dfrac{1-\\cos^2x}{\\operatorname{ sen }x}$ se simplifica, ¿en qué paso se usa la identidad pitagórica?",
+			"options": [
+				{
+					"id": "a",
+					"text": "Al escribir 1 − cos²x = sen²x"
+				},
+				{
+					"id": "b",
+					"text": "Al escribir sen x = 1 − cos x",
+					"misconceptionId": "usa-pitagorica-mal"
+				},
+				{
+					"id": "c",
+					"text": "No se usa",
+					"misconceptionId": "no-pasa-a-seno-y-coseno"
+				}
+			],
+			"correctOptionId": "a",
+			"hints": ["1 − cos²x = sen²x."]
+		},
+		{
+			"id": "demostrar-identidad-con-angulos-reducidos-01",
+			"objectiveId": "demostrar-identidad-con-angulos-reducidos",
+			"type": "single_choice",
+			"contexts": ["pretest", "practice"],
+			"prompt": "¿Qué se obtiene al reducir $\\dfrac{\\operatorname{ sen }(\\pi-x)\\cdot\\operatorname{ tg }(\\pi+x)}{\\cos\\left(\\frac\\pi2-x\\right)}$?",
+			"options": [
+				{
+					"id": "a",
+					"text": "$\\operatorname{ tg }x$"
+				},
+				{
+					"id": "b",
+					"text": "$-\\operatorname{ tg }x$",
+					"misconceptionId": "error-de-signo-al-reducir"
+				},
+				{
+					"id": "c",
+					"text": "$1$",
+					"misconceptionId": "no-reduce-angulos-primero"
+				}
+			],
+			"correctOptionId": "a",
+			"hints": ["sen(π − x) = sen x; tg(π + x) = tg x; cos(π/2 − x) = sen x."]
+		},
+		{
+			"id": "demostrar-identidad-con-angulos-reducidos-02",
+			"objectiveId": "demostrar-identidad-con-angulos-reducidos",
+			"type": "ordering",
+			"contexts": ["practice", "review"],
+			"prompt": "Ordena los pasos para demostrar que $\\dfrac{\\operatorname{ sen }(\\pi-x)\\operatorname{ tg }(\\pi+x)}{\\cos(\\frac\\pi2-x)}=\\operatorname{ tg }x$.",
+			"items": [
+				{
+					"id": "d",
+					"text": "Concluir que el resultado es $\\operatorname{ tg }x$"
+				},
+				{
+					"id": "c",
+					"text": "Simplificar el factor común $\\operatorname{ sen }x$"
+				},
+				{
+					"id": "b",
+					"text": "Escribir la expresión reducida: $\\dfrac{\\operatorname{ sen }x\\operatorname{ tg }x}{\\operatorname{ sen }x}$"
+				},
+				{
+					"id": "a",
+					"text": "Reducir cada ángulo: $\\operatorname{ sen }(\\pi-x)=\\operatorname{ sen }x$, $\\operatorname{ tg }(\\pi+x)=\\operatorname{ tg }x$, $\\cos(\\frac\\pi2-x)=\\operatorname{ sen }x$"
+				}
+			],
+			"correctOrder": ["a", "b", "c", "d"],
+			"hints": ["La reducción va primero.", "La conclusión va al final."]
+		},
+		{
+			"id": "demostrar-identidad-con-angulos-reducidos-03",
+			"objectiveId": "demostrar-identidad-con-angulos-reducidos",
+			"type": "numeric",
+			"contexts": ["practice", "review"],
+			"prompt": "Calcula el valor de $\\dfrac{\\operatorname{ sen }(\\pi-x)\\cdot\\operatorname{ tg }(\\pi+x)}{\\cos\\left(\\frac\\pi2-x\\right)}$ para $x={a}^\\circ$ reduciendo antes. Responde con 3 cifras.",
+			"params": {
+				"a": {
+					"values": [30, 45, 60]
+				}
+			},
+			"answer": "round(tan(a*pi/180), 4)",
+			"tolerance": 0.005,
+			"variants": 3,
+			"hints": ["El resultado es tg x."],
+			"commonWrongAnswers": [
+				{
+					"answer": "round(-tan(a*pi/180), 4)",
+					"misconceptionId": "error-de-signo-al-reducir"
+				}
+			]
+		},
+		{
+			"id": "demostrar-identidad-con-angulos-reducidos-04",
+			"objectiveId": "demostrar-identidad-con-angulos-reducidos",
+			"type": "numeric",
+			"contexts": ["review", "challenge"],
+			"prompt": "Calcula $\\left[1+\\operatorname{ tg }^2(-x)\\right]\\cos^2(\\pi-x)$ para $x={a}^\\circ$ reduciendo antes.",
+			"params": {
+				"a": {
+					"values": [20, 40, 65, 10]
+				}
+			},
+			"answer": "1",
+			"tolerance": 0.01,
+			"variants": 4,
+			"hints": ["tg(−x) = −tg x y cos(π − x) = −cos x.", "1 + tg²x = sec²x."],
+			"commonWrongAnswers": [
+				{
+					"answer": "-1",
+					"misconceptionId": "error-de-signo-al-reducir"
+				}
+			]
+		},
+		{
+			"id": "demostrar-identidad-con-angulos-reducidos-05",
+			"objectiveId": "demostrar-identidad-con-angulos-reducidos",
+			"type": "numeric",
+			"contexts": ["review", "challenge"],
+			"prompt": "Calcula $\\dfrac{\\operatorname{ cotg }\\left(\\frac\\pi2-x\\right)}{\\operatorname{ tg }(\\pi-x)}$ para $x={a}^\\circ$ reduciendo antes.",
+			"params": {
+				"a": {
+					"values": [20, 40, 65, 10]
+				}
+			},
+			"answer": "-1",
+			"tolerance": 0.01,
+			"variants": 4,
+			"hints": ["cotg(π/2 − x) = tg x.", "tg(π − x) = −tg x."],
+			"commonWrongAnswers": [
+				{
+					"answer": "1",
+					"misconceptionId": "error-de-signo-al-reducir"
+				}
+			]
+		},
+		{
+			"id": "demostrar-identidad-con-angulos-reducidos-06",
+			"objectiveId": "demostrar-identidad-con-angulos-reducidos",
+			"type": "single_choice",
+			"contexts": ["review", "challenge"],
+			"prompt": "Al reducir $\\operatorname{ tg }\\left(\\dfrac\\pi2-x\\right)$ se obtiene:",
+			"options": [
+				{
+					"id": "a",
+					"text": "$\\operatorname{ cotg }x$"
+				},
+				{
+					"id": "b",
+					"text": "$\\operatorname{ tg }x$",
+					"misconceptionId": "olvida-cotangente"
+				},
+				{
+					"id": "c",
+					"text": "$-\\operatorname{ cotg }x$",
+					"misconceptionId": "error-de-signo-al-reducir"
+				}
+			],
+			"correctOptionId": "a",
+			"hints": [
+				"Con π/2 la función cambia a su cofunción; en el primer cuadrante la tangente es positiva."
+			]
+		},
+		{
+			"id": "hallar-angulos-con-razon-dada-01",
+			"objectiveId": "hallar-angulos-con-razon-dada",
+			"type": "numeric",
+			"contexts": ["pretest", "practice"],
+			"prompt": "¿Cuántas soluciones tiene $\\operatorname{ sen }x={a}$ en $[0,\\,2\\pi)$?",
+			"params": {
+				"a": {
+					"values": [0.5, -0.5, 1, 0, 2, -1, 0.7]
+				}
+			},
+			"answer": "abs(a) > 1 ? 0 : (abs(a) == 1 ? 1 : 2)",
+			"tolerance": 0.01,
+			"variants": 7,
+			"hints": ["Mira el valor de a y el círculo trigonométrico.", "El seno vale entre −1 y 1."]
+		},
+		{
+			"id": "hallar-angulos-con-razon-dada-02",
+			"objectiveId": "hallar-angulos-con-razon-dada",
+			"type": "numeric",
+			"contexts": ["practice", "review"],
+			"prompt": "¿Cuál es la menor solución de $\\cos x={c}$ en $[0,\\,2\\pi)$? Responde en radianes con 3 cifras.",
+			"params": {
+				"c": {
+					"values": [0.5, 0, -0.5, 0.866]
+				}
+			},
+			"answer": "round(acos(c), 4)",
+			"tolerance": 0.005,
+			"variants": 4,
+			"hints": ["El coseno es la abscisa del punto del círculo."],
+			"commonWrongAnswers": [
+				{
+					"answer": "round(2*pi - acos(c), 4)",
+					"misconceptionId": "segundo-cuadrante-mal"
+				}
+			]
+		},
+		{
+			"id": "hallar-angulos-con-razon-dada-03",
+			"objectiveId": "hallar-angulos-con-razon-dada",
+			"type": "numeric",
+			"contexts": ["practice", "review"],
+			"prompt": "¿Cuál es la mayor solución de $\\operatorname{ sen }x={a}$ en $[0,\\,2\\pi)$? Responde en radianes con 3 cifras.",
+			"params": {
+				"a": {
+					"values": [0.5, -0.5, 0.866, -0.866]
+				}
+			},
+			"answer": "round(a >= 0 ? pi - asin(a) : 2*pi + asin(a), 4)",
+			"tolerance": 0.005,
+			"variants": 4,
+			"hints": ["Con a positivo, las soluciones están en I y II; con a negativo, en III y IV."],
+			"commonWrongAnswers": [
+				{
+					"answer": "round(asin(a), 4)",
+					"misconceptionId": "toma-solo-la-principal"
+				}
+			]
+		},
+		{
+			"id": "hallar-angulos-con-razon-dada-04",
+			"objectiveId": "hallar-angulos-con-razon-dada",
+			"type": "numeric",
+			"contexts": ["practice", "review"],
+			"prompt": "¿Cuánto suman las soluciones de $\\operatorname{ tg }x={t}$ en $[0,\\,2\\pi)$? Responde en radianes con 3 cifras.",
+			"params": {
+				"t": {
+					"values": [1, 1.7321, 0.5774]
+				}
+			},
+			"answer": "round(2*atan(t) + pi, 4)",
+			"tolerance": 0.005,
+			"variants": 3,
+			"hints": ["Las soluciones son x₁ y x₁ + π."],
+			"commonWrongAnswers": [
+				{
+					"answer": "round(2*atan(t), 4)",
+					"misconceptionId": "tangente-con-dos-vueltas"
+				}
+			]
+		},
+		{
+			"id": "hallar-angulos-con-razon-dada-05",
+			"objectiveId": "hallar-angulos-con-razon-dada",
+			"type": "single_choice",
+			"contexts": ["review", "challenge"],
+			"prompt": "¿Cuáles son las soluciones de $\\operatorname{ sen }x=-\\dfrac{\\sqrt3}{ 2 }$ en $[0,\\,2\\pi)$?",
+			"options": [
+				{
+					"id": "a",
+					"text": "$\\dfrac{4\\pi}{ 3 }$ y $\\dfrac{5\\pi}{ 3 }$"
+				},
+				{
+					"id": "b",
+					"text": "$\\dfrac{\\pi}{ 3 }$ y $\\dfrac{2\\pi}{ 3 }$",
+					"misconceptionId": "segundo-cuadrante-mal"
+				},
+				{
+					"id": "c",
+					"text": "Solo $\\dfrac{4\\pi}{ 3 }$",
+					"misconceptionId": "toma-solo-la-principal"
+				}
+			],
+			"correctOptionId": "a",
+			"hints": ["El seno es negativo en III y IV.", "El ángulo de referencia es π/3."]
+		},
+		{
+			"id": "hallar-angulos-con-razon-dada-06",
+			"objectiveId": "hallar-angulos-con-razon-dada",
+			"type": "single_choice",
+			"contexts": ["review", "challenge"],
+			"prompt": "¿Cuáles son las soluciones de $\\cos x=-\\dfrac12$ en $[0,\\,2\\pi)$?",
+			"options": [
+				{
+					"id": "a",
+					"text": "$\\dfrac{2\\pi}{ 3 }$ y $\\dfrac{4\\pi}{ 3 }$"
+				},
+				{
+					"id": "b",
+					"text": "$\\dfrac{\\pi}{ 3 }$ y $\\dfrac{5\\pi}{ 3 }$",
+					"misconceptionId": "segundo-cuadrante-mal"
+				},
+				{
+					"id": "c",
+					"text": "Solo $\\dfrac{2\\pi}{ 3 }$",
+					"misconceptionId": "toma-solo-la-principal"
+				}
+			],
+			"correctOptionId": "a",
+			"hints": ["El coseno es negativo en II y III."]
+		},
+		{
+			"id": "resolver-ecuacion-con-argumento-desplazado-01",
+			"objectiveId": "resolver-ecuacion-con-argumento-desplazado",
+			"type": "numeric",
+			"contexts": ["pretest", "practice"],
+			"prompt": "¿Cuál es la menor solución de $\\operatorname{ sen }\\left(x+\\dfrac\\pi{{d}}\\right)=\\dfrac12$ en $[0,\\,2\\pi)$? Responde en radianes con 3 cifras.",
+			"params": {
+				"d": {
+					"values": [3, 4]
+				}
+			},
+			"answer": "round(5*pi/6 - pi/d, 4)",
+			"tolerance": 0.005,
+			"variants": 2,
+			"hints": [
+				"Resuelve para u = x + π/d: u = π/6 o u = 5π/6.",
+				"Resta π/d y mira que x esté en [0, 2π)."
+			],
+			"commonWrongAnswers": [
+				{
+					"answer": "round(pi/6 - pi/d, 4)",
+					"misconceptionId": "no-ajusta-al-intervalo"
+				},
+				{
+					"answer": "round(5*pi/6 + pi/d, 4)",
+					"misconceptionId": "suma-el-desplazamiento"
+				}
+			]
+		},
+		{
+			"id": "resolver-ecuacion-con-argumento-desplazado-02",
+			"objectiveId": "resolver-ecuacion-con-argumento-desplazado",
+			"type": "numeric",
+			"contexts": ["practice", "review"],
+			"prompt": "¿Cuál es la solución de $\\operatorname{ tg }\\left(x-\\dfrac\\pi{{d}}\\right)=1$ en $[0,\\,\\pi)$? Responde en radianes con 3 cifras.",
+			"params": {
+				"d": {
+					"values": [3, 4, 6]
+				}
+			},
+			"answer": "round(pi/4 + pi/d, 4)",
+			"tolerance": 0.005,
+			"variants": 3,
+			"hints": ["tg u = 1 en u = π/4.", "x = u + π/d."],
+			"commonWrongAnswers": [
+				{
+					"answer": "round(pi/4 - pi/d, 4)",
+					"misconceptionId": "suma-el-desplazamiento"
+				}
+			]
+		},
+		{
+			"id": "resolver-ecuacion-con-argumento-desplazado-03",
+			"objectiveId": "resolver-ecuacion-con-argumento-desplazado",
+			"type": "numeric",
+			"contexts": ["practice", "review"],
+			"prompt": "¿Cuál es la menor solución de $\\cos\\left(x+\\dfrac\\pi{{d}}\\right)=0$ en $[0,\\,2\\pi)$? Responde en radianes con 3 cifras.",
+			"params": {
+				"d": {
+					"values": [3, 4, 6]
+				}
+			},
+			"answer": "round(pi/2 - pi/d, 4)",
+			"tolerance": 0.005,
+			"variants": 3,
+			"hints": ["cos u = 0 en u = π/2 y u = 3π/2.", "x = u − π/d."],
+			"commonWrongAnswers": [
+				{
+					"answer": "round(pi/2 + pi/d, 4)",
+					"misconceptionId": "suma-el-desplazamiento"
+				}
+			]
+		},
+		{
+			"id": "resolver-ecuacion-con-argumento-desplazado-04",
+			"objectiveId": "resolver-ecuacion-con-argumento-desplazado",
+			"type": "single_choice",
+			"contexts": ["review", "challenge"],
+			"prompt": "¿Cuáles son las soluciones de $\\cos\\left(x-\\dfrac\\pi6\\right)=\\dfrac12$ en $[0,\\,2\\pi)$?",
+			"options": [
+				{
+					"id": "a",
+					"text": "$\\dfrac\\pi2$ y $\\dfrac{11\\pi}{ 6 }$"
+				},
+				{
+					"id": "b",
+					"text": "$\\dfrac\\pi6$ y $\\dfrac{5\\pi}{ 6 }$",
+					"misconceptionId": "olvida-el-desplazamiento"
+				},
+				{
+					"id": "c",
+					"text": "$\\dfrac\\pi2$ solamente",
+					"misconceptionId": "solo-una-de-las-dos"
+				},
+				{
+					"id": "d",
+					"text": "$\\dfrac{\\pi}{ 6 }$ y $-\\dfrac{\\pi}{ 6 }$",
+					"misconceptionId": "no-ajusta-al-intervalo"
+				}
+			],
+			"correctOptionId": "a",
+			"hints": ["u = x − π/6 vale π/3 o 5π/3 (en [0, 2π)).", "x = u + π/6."]
+		},
+		{
+			"id": "expresar-soluciones-generales-01",
+			"objectiveId": "expresar-soluciones-generales",
+			"type": "single_choice",
+			"contexts": ["pretest", "practice"],
+			"prompt": "¿Cuál es la solución general de $\\operatorname{ sen }x=0$?",
+			"options": [
+				{
+					"id": "a",
+					"text": "$x=k\\pi$, con $k\\in\\mathbb Z$"
+				},
+				{
+					"id": "b",
+					"text": "$x=2k\\pi$",
+					"misconceptionId": "olvida-las-vueltas"
+				},
+				{
+					"id": "c",
+					"text": "$x=\\dfrac\\pi2+k\\pi$",
+					"misconceptionId": "periodo-mal-en-tangente"
+				}
+			],
+			"correctOptionId": "a",
+			"hints": ["El seno se anula en 0, π, 2π, …"]
+		},
+		{
+			"id": "expresar-soluciones-generales-02",
+			"objectiveId": "expresar-soluciones-generales",
+			"type": "single_choice",
+			"contexts": ["practice", "review"],
+			"prompt": "¿Cuál es la solución general de $\\operatorname{ tg }x=1$?",
+			"options": [
+				{
+					"id": "a",
+					"text": "$x=\\dfrac\\pi4+k\\pi$"
+				},
+				{
+					"id": "b",
+					"text": "$x=\\dfrac\\pi4+2k\\pi$",
+					"misconceptionId": "periodo-mal-en-tangente"
+				},
+				{
+					"id": "c",
+					"text": "$x=\\dfrac\\pi4$",
+					"misconceptionId": "olvida-las-vueltas"
+				}
+			],
+			"correctOptionId": "a",
+			"hints": ["La tangente se repite cada π."]
+		},
+		{
+			"id": "expresar-soluciones-generales-03",
+			"objectiveId": "expresar-soluciones-generales",
+			"type": "numeric",
+			"contexts": ["practice", "review"],
+			"prompt": "¿Cuántas soluciones tiene $\\operatorname{ sen }x=\\dfrac12$ en $[0,\\,{n}\\cdot2\\pi)$?",
+			"params": {
+				"n": {
+					"values": [2, 3, 4, 5]
+				}
+			},
+			"answer": "2*n",
+			"tolerance": 0.01,
+			"variants": 4,
+			"hints": ["Cada vuelta aporta dos soluciones."],
+			"commonWrongAnswers": [
+				{
+					"answer": "n",
+					"misconceptionId": "cuenta-vueltas-mal"
+				}
+			]
+		},
+		{
+			"id": "expresar-soluciones-generales-04",
+			"objectiveId": "expresar-soluciones-generales",
+			"type": "single_choice",
+			"contexts": ["review", "challenge"],
+			"prompt": "¿Cuál es la solución general de $\\cos x=0$?",
+			"options": [
+				{
+					"id": "a",
+					"text": "$x=\\dfrac\\pi2+k\\pi$"
+				},
+				{
+					"id": "b",
+					"text": "$x=\\dfrac\\pi2+2k\\pi$",
+					"misconceptionId": "olvida-las-vueltas"
+				},
+				{
+					"id": "c",
+					"text": "$x=k\\pi$",
+					"misconceptionId": "periodo-mal-en-tangente"
+				}
+			],
+			"correctOptionId": "a",
+			"hints": ["El coseno se anula en π/2, 3π/2, 5π/2, …"]
+		},
+		{
+			"id": "explicar-por-que-hay-varias-soluciones-01",
+			"objectiveId": "explicar-por-que-hay-varias-soluciones",
+			"type": "single_choice",
+			"contexts": ["pretest", "practice"],
+			"prompt": "¿Por qué $\\operatorname{ sen }x=\\dfrac12$ tiene más de una solución?",
+			"options": [
+				{
+					"id": "a",
+					"text": "Porque el seno vale 1/2 en dos cuadrantes y se repite cada vuelta"
+				},
+				{
+					"id": "b",
+					"text": "Porque la calculadora tiene errores",
+					"misconceptionId": "cree-que-una-solucion-es-todo"
+				},
+				{
+					"id": "c",
+					"text": "No tiene más de una",
+					"misconceptionId": "cree-que-una-solucion-es-todo"
+				}
+			],
+			"correctOptionId": "a",
+			"hints": ["Piensa en la altura de un punto que gira en el círculo."]
+		},
+		{
+			"id": "explicar-por-que-hay-varias-soluciones-02",
+			"objectiveId": "explicar-por-que-hay-varias-soluciones",
+			"type": "single_choice",
+			"contexts": ["practice", "review"],
+			"prompt": "Al resolver $\\operatorname{ sen }x=\\dfrac12$ en $[0,\\,\\pi)$, ¿cuántas soluciones se informan?",
+			"options": [
+				{
+					"id": "a",
+					"text": "2: π/6 y 5π/6"
+				},
+				{
+					"id": "b",
+					"text": "4: π/6, 5π/6, 13π/6 y 17π/6",
+					"misconceptionId": "no-descarta-fuera-del-intervalo"
+				},
+				{
+					"id": "c",
+					"text": "1: π/6",
+					"misconceptionId": "cree-que-una-solucion-es-todo"
+				}
+			],
+			"correctOptionId": "a",
+			"hints": ["Solo valen las del intervalo pedido."]
+		},
+		{
+			"id": "explicar-por-que-hay-varias-soluciones-03",
+			"objectiveId": "explicar-por-que-hay-varias-soluciones",
+			"type": "explain",
+			"contexts": ["review", "challenge"],
+			"prompt": "Explica por qué una ecuación trigonométrica tiene varias soluciones y cómo se eligen las que corresponden al intervalo pedido.",
+			"hints": [
+				"Usa el círculo trigonométrico.",
+				"Recuerda el signo de la razón en cada cuadrante."
+			]
+		},
+		{
+			"id": "resolver-ecuacion-trigonometrica-cuadratica-01",
+			"objectiveId": "resolver-ecuacion-trigonometrica-cuadratica",
+			"type": "single_choice",
+			"contexts": ["pretest", "practice"],
+			"prompt": "¿Cuántas soluciones tiene $2\\operatorname{ sen }^2x-\\operatorname{ sen }x-1=0$ en $[0,\\,2\\pi)$?",
+			"options": [
+				{
+					"id": "a",
+					"text": "3"
+				},
+				{
+					"id": "b",
+					"text": "4",
+					"misconceptionId": "cuenta-doble-un-valor-limite"
+				},
+				{
+					"id": "c",
+					"text": "2",
+					"misconceptionId": "cuenta-solo-una-raiz-de-u"
+				},
+				{
+					"id": "d",
+					"text": "0",
+					"misconceptionId": "acepta-u-fuera-de-rango"
+				}
+			],
+			"correctOptionId": "a",
+			"hints": [
+				"Con u = sen x: 2u² − u − 1 = 0, u = 1 o u = −1/2.",
+				"sen x = 1 tiene una sola solución."
+			]
+		},
+		{
+			"id": "resolver-ecuacion-trigonometrica-cuadratica-02",
+			"objectiveId": "resolver-ecuacion-trigonometrica-cuadratica",
+			"type": "single_choice",
+			"contexts": ["practice", "review"],
+			"prompt": "¿Cuántas soluciones tiene $2\\cos^2x-3\\cos x+1=0$ en $[0,\\,2\\pi)$?",
+			"options": [
+				{
+					"id": "a",
+					"text": "3"
+				},
+				{
+					"id": "b",
+					"text": "4",
+					"misconceptionId": "cuenta-doble-un-valor-limite"
+				},
+				{
+					"id": "c",
+					"text": "2",
+					"misconceptionId": "cuenta-solo-una-raiz-de-u"
+				}
+			],
+			"correctOptionId": "a",
+			"hints": ["u = 1 o u = 1/2.", "cos x = 1 tiene una sola solución."]
+		},
+		{
+			"id": "resolver-ecuacion-trigonometrica-cuadratica-03",
+			"objectiveId": "resolver-ecuacion-trigonometrica-cuadratica",
+			"type": "single_choice",
+			"contexts": ["practice", "review"],
+			"prompt": "¿Cuántas soluciones tiene $4\\operatorname{ sen }^2x-3=0$ en $[0,\\,2\\pi)$?",
+			"options": [
+				{
+					"id": "a",
+					"text": "4"
+				},
+				{
+					"id": "b",
+					"text": "2",
+					"misconceptionId": "cuenta-solo-una-raiz-de-u"
+				},
+				{
+					"id": "c",
+					"text": "0",
+					"misconceptionId": "acepta-u-fuera-de-rango"
+				}
+			],
+			"correctOptionId": "a",
+			"hints": ["sen x = ±√3/2."]
+		},
+		{
+			"id": "resolver-ecuacion-trigonometrica-cuadratica-04",
+			"objectiveId": "resolver-ecuacion-trigonometrica-cuadratica",
+			"type": "single_choice",
+			"contexts": ["review", "challenge"],
+			"prompt": "¿Cuánto suman las soluciones de $2operatorname{ sen }^2x-operatorname{ sen }x-1=0$ en $[0,,2pi)$?",
+			"options": [
+				{
+					"id": "a",
+					"text": "$dfrac{ 7pi }{ 2 }$"
+				},
+				{
+					"id": "b",
+					"text": "$dfrac{ 7pi }{ 3 }$",
+					"misconceptionId": "cuenta-solo-una-raiz-de-u"
+				},
+				{
+					"id": "c",
+					"text": "$4pi$",
+					"misconceptionId": "cuenta-doble-un-valor-limite"
+				},
+				{
+					"id": "d",
+					"text": "$3pi$",
+					"misconceptionId": "olvida-deshacer-el-cambio-trig"
+				}
+			],
+			"correctOptionId": "a",
+			"hints": ["Las soluciones son π/2, 7π/6 y 11π/6.", "Súmalas con denominador común 6."]
+		},
+		{
+			"id": "resolver-ecuacion-trigonometrica-cuadratica-05",
+			"objectiveId": "resolver-ecuacion-trigonometrica-cuadratica",
+			"type": "single_choice",
+			"contexts": ["review", "challenge"],
+			"prompt": "¿Cuántas soluciones tiene $2\\cos^2x+\\cos x=0$ en $[0,\\,2\\pi)$?",
+			"options": [
+				{
+					"id": "a",
+					"text": "4"
+				},
+				{
+					"id": "b",
+					"text": "2",
+					"misconceptionId": "divide-por-la-razon-y-pierde-soluciones"
+				},
+				{
+					"id": "c",
+					"text": "3",
+					"misconceptionId": "cuenta-doble-un-valor-limite"
+				}
+			],
+			"correctOptionId": "a",
+			"hints": ["Saca factor común cos x: cos x (2 cos x + 1) = 0."]
+		},
+		{
+			"id": "resolver-ecuacion-usando-identidad-fundamental-01",
+			"objectiveId": "resolver-ecuacion-usando-identidad-fundamental",
+			"type": "single_choice",
+			"contexts": ["pretest", "practice"],
+			"prompt": "Al resolver $2\\cos^2x+3\\operatorname{ sen }x=3$ conviene reemplazar $\\cos^2x$ por:",
+			"options": [
+				{
+					"id": "a",
+					"text": "$1-\\operatorname{ sen }^2x$"
+				},
+				{
+					"id": "b",
+					"text": "$1+\\operatorname{ sen }^2x$",
+					"misconceptionId": "identidad-con-signo-mal"
+				},
+				{
+					"id": "c",
+					"text": "$1-\\operatorname{ sen }x$",
+					"misconceptionId": "identidad-sin-cuadrado"
+				}
+			],
+			"correctOptionId": "a",
+			"hints": ["sen²x + cos²x = 1."]
+		},
+		{
+			"id": "resolver-ecuacion-usando-identidad-fundamental-02",
+			"objectiveId": "resolver-ecuacion-usando-identidad-fundamental",
+			"type": "single_choice",
+			"contexts": ["practice", "review"],
+			"prompt": "¿Cuántas soluciones tiene $2\\cos^2x+3\\operatorname{ sen }x=3$ en $[0,\\,2\\pi)$?",
+			"options": [
+				{
+					"id": "a",
+					"text": "3: π/6, π/2 y 5π/6"
+				},
+				{
+					"id": "b",
+					"text": "2",
+					"misconceptionId": "cuenta-solo-una-raiz-de-u"
+				},
+				{
+					"id": "c",
+					"text": "4",
+					"misconceptionId": "cuenta-doble-un-valor-limite"
+				}
+			],
+			"correctOptionId": "a",
+			"hints": ["Queda 2s² − 3s + 1 = 0 con s = sen x."]
+		},
+		{
+			"id": "resolver-ecuacion-usando-identidad-fundamental-03",
+			"objectiveId": "resolver-ecuacion-usando-identidad-fundamental",
+			"type": "single_choice",
+			"contexts": ["practice", "review"],
+			"prompt": "¿Cuántas soluciones tiene $\\operatorname{ sen }^2x+\\cos x=1$ en $[0,\\,2\\pi)$?",
+			"options": [
+				{
+					"id": "a",
+					"text": "3"
+				},
+				{
+					"id": "b",
+					"text": "2",
+					"misconceptionId": "divide-por-la-razon-y-pierde-soluciones"
+				},
+				{
+					"id": "c",
+					"text": "1",
+					"misconceptionId": "olvida-reordenar-a-cero"
+				}
+			],
+			"correctOptionId": "a",
+			"hints": ["sen²x = 1 − cos²x; queda cos x − cos²x = 0."]
+		},
+		{
+			"id": "resolver-ecuacion-usando-identidad-fundamental-04",
+			"objectiveId": "resolver-ecuacion-usando-identidad-fundamental",
+			"type": "single_choice",
+			"contexts": ["review", "challenge"],
+			"prompt": "¿Cuántas soluciones tiene $2\\operatorname{ sen }^2x+3\\cos x=0$ en $[0,\\,2\\pi)$?",
+			"options": [
+				{
+					"id": "a",
+					"text": "2"
+				},
+				{
+					"id": "b",
+					"text": "4",
+					"misconceptionId": "cuenta-doble-un-valor-limite"
+				},
+				{
+					"id": "c",
+					"text": "0",
+					"misconceptionId": "acepta-u-fuera-de-rango"
+				}
+			],
+			"correctOptionId": "a",
+			"hints": [
+				"Reemplaza sen²x por 1 − cos²x y arma una cuadrática en cos x.",
+				"Una de las raíces de la cuadrática queda fuera del rango del coseno."
+			]
+		},
+		{
+			"id": "resolver-ecuacion-trigonometrica-factorizando-01",
+			"objectiveId": "resolver-ecuacion-trigonometrica-factorizando",
+			"type": "single_choice",
+			"contexts": ["pretest", "practice"],
+			"prompt": "¿Cuántas soluciones tiene $\\operatorname{ sen }x(2\\cos x-1)=0$ en $[0,\\,2\\pi)$?",
+			"options": [
+				{
+					"id": "a",
+					"text": "4"
+				},
+				{
+					"id": "b",
+					"text": "2",
+					"misconceptionId": "olvida-una-de-las-razones-del-producto"
+				},
+				{
+					"id": "c",
+					"text": "3",
+					"misconceptionId": "cuenta-doble-un-valor-limite"
+				}
+			],
+			"correctOptionId": "a",
+			"hints": ["sen x = 0 da 0 y π; cos x = 1/2 da π/3 y 5π/3."]
+		},
+		{
+			"id": "resolver-ecuacion-trigonometrica-factorizando-02",
+			"objectiveId": "resolver-ecuacion-trigonometrica-factorizando",
+			"type": "single_choice",
+			"contexts": ["practice", "review"],
+			"prompt": "¿Cuántas soluciones tiene $\\operatorname{ sen }^2x=\\operatorname{ sen }x$ en $[0,\\,2\\pi)$?",
+			"options": [
+				{
+					"id": "a",
+					"text": "3: 0, π/2 y π"
+				},
+				{
+					"id": "b",
+					"text": "1: π/2",
+					"misconceptionId": "divide-por-la-razon-y-pierde-soluciones"
+				},
+				{
+					"id": "c",
+					"text": "2",
+					"misconceptionId": "olvida-una-de-las-razones-del-producto"
+				}
+			],
+			"correctOptionId": "a",
+			"hints": ["No dividas por sen x: factoriza sen x (sen x − 1) = 0."]
+		},
+		{
+			"id": "resolver-ecuacion-trigonometrica-factorizando-03",
+			"objectiveId": "resolver-ecuacion-trigonometrica-factorizando",
+			"type": "single_choice",
+			"contexts": ["practice", "review"],
+			"prompt": "¿Cuántas soluciones tiene $\\operatorname{ sen }x\\cos x=0$ en $[0,\\,2\\pi)$?",
+			"options": [
+				{
+					"id": "a",
+					"text": "4"
+				},
+				{
+					"id": "b",
+					"text": "2",
+					"misconceptionId": "olvida-una-de-las-razones-del-producto"
+				},
+				{
+					"id": "c",
+					"text": "0",
+					"misconceptionId": "producto-igual-a-constante-trig"
+				}
+			],
+			"correctOptionId": "a",
+			"hints": ["sen x = 0 o cos x = 0."]
+		},
+		{
+			"id": "resolver-ecuacion-trigonometrica-factorizando-04",
+			"objectiveId": "resolver-ecuacion-trigonometrica-factorizando",
+			"type": "single_choice",
+			"contexts": ["review", "challenge"],
+			"prompt": "Para resolver $\\operatorname{ sen }x\\cos x=\\dfrac12\\cos x$, ¿qué conviene hacer?",
+			"options": [
+				{
+					"id": "a",
+					"text": "Pasar todo a un miembro y sacar factor común cos x"
+				},
+				{
+					"id": "b",
+					"text": "Dividir por cos x",
+					"misconceptionId": "divide-por-la-razon-y-pierde-soluciones"
+				},
+				{
+					"id": "c",
+					"text": "Igualar sen x = 1/2 y descartar el resto",
+					"misconceptionId": "olvida-una-de-las-razones-del-producto"
+				}
+			],
+			"correctOptionId": "a",
+			"hints": ["Si se divide por cos x se pierden las soluciones donde cos x = 0."]
+		},
+		{
+			"id": "elegir-estrategia-de-ecuacion-trigonometrica-01",
+			"objectiveId": "elegir-estrategia-de-ecuacion-trigonometrica",
+			"type": "single_choice",
+			"contexts": ["pretest", "practice"],
+			"prompt": "Para $2\\cos^2x+\\cos x-1=0$, ¿qué estrategia conviene?",
+			"options": [
+				{
+					"id": "a",
+					"text": "Cambio de variable u = cos x"
+				},
+				{
+					"id": "b",
+					"text": "Dividir por cos x",
+					"misconceptionId": "no-reconoce-que-conviene-factorizar"
+				},
+				{
+					"id": "c",
+					"text": "Resolver directamente sin cambios",
+					"misconceptionId": "no-cambia-variable-cuando-hay-cuadrado"
+				}
+			],
+			"correctOptionId": "a",
+			"hints": ["Tiene cos²x y cos x."]
+		},
+		{
+			"id": "elegir-estrategia-de-ecuacion-trigonometrica-02",
+			"objectiveId": "elegir-estrategia-de-ecuacion-trigonometrica",
+			"type": "single_choice",
+			"contexts": ["practice", "review"],
+			"prompt": "Para $\\operatorname{ sen }x\\cos x=\\cos x$, ¿qué estrategia conviene?",
+			"options": [
+				{
+					"id": "a",
+					"text": "Pasar todo a un miembro y factorizar cos x"
+				},
+				{
+					"id": "b",
+					"text": "Cambio de variable u = sen x",
+					"misconceptionId": "no-reconoce-que-conviene-factorizar"
+				},
+				{
+					"id": "c",
+					"text": "Usar la identidad pitagórica",
+					"misconceptionId": "usa-identidad-sin-necesidad"
+				}
+			],
+			"correctOptionId": "a",
+			"hints": ["Hay un factor común."]
+		},
+		{
+			"id": "elegir-estrategia-de-ecuacion-trigonometrica-03",
+			"objectiveId": "elegir-estrategia-de-ecuacion-trigonometrica",
+			"type": "single_choice",
+			"contexts": ["practice", "review"],
+			"prompt": "Para $2\\operatorname{ sen }^2x+3\\cos x=0$, ¿qué estrategia conviene?",
+			"options": [
+				{
+					"id": "a",
+					"text": "Usar sen²x = 1 − cos²x y un cambio de variable"
+				},
+				{
+					"id": "b",
+					"text": "Dividir por sen x",
+					"misconceptionId": "no-reconoce-que-conviene-factorizar"
+				},
+				{
+					"id": "c",
+					"text": "Resolver sen x = 0 y cos x = 0",
+					"misconceptionId": "usa-identidad-sin-necesidad"
+				}
+			],
+			"correctOptionId": "a",
+			"hints": ["Hay dos razones distintas."]
+		},
+		{
+			"id": "elegir-estrategia-de-ecuacion-trigonometrica-04",
+			"objectiveId": "elegir-estrategia-de-ecuacion-trigonometrica",
+			"type": "single_choice",
+			"contexts": ["review", "challenge"],
+			"prompt": "Para $\\operatorname{ sen }\\left(x+\\dfrac\\pi3\\right)=\\dfrac12$, ¿qué estrategia conviene?",
+			"options": [
+				{
+					"id": "a",
+					"text": "Resolver la ecuación elemental para u = x + π/3 y despejar x"
+				},
+				{
+					"id": "b",
+					"text": "Cambio de variable u = sen x",
+					"misconceptionId": "no-cambia-variable-cuando-hay-cuadrado"
+				},
+				{
+					"id": "c",
+					"text": "Usar la identidad pitagórica",
+					"misconceptionId": "usa-identidad-sin-necesidad"
+				}
+			],
+			"correctOptionId": "a",
+			"hints": ["La ecuación ya tiene una sola razón."]
+		},
+		{
+			"id": "reducir-y-resolver-ecuacion-trigonometrica-01",
+			"objectiveId": "reducir-y-resolver-ecuacion-trigonometrica",
+			"type": "numeric",
+			"contexts": ["pretest", "practice"],
+			"prompt": "¿Cuál es la menor solución de $\\operatorname{ sen }(\\pi-x)\\cdot\\cos\\left(\\dfrac\\pi2-x\\right)={k}$ en $[0,\\,2\\pi)$? Responde en radianes con 3 cifras.",
+			"params": {
+				"k": {
+					"values": [0.25, 0.5, 0.75]
+				}
+			},
+			"answer": "round(asin(sqrt(k)), 4)",
+			"tolerance": 0.005,
+			"variants": 3,
+			"hints": ["Reduce a sen²x = k.", "sen x = ±√k; toma la menor solución."],
+			"commonWrongAnswers": [
+				{
+					"answer": "round(asin(k), 4)",
+					"misconceptionId": "olvida-las-soluciones-negativas-de-la-raiz"
+				}
+			]
+		},
+		{
+			"id": "reducir-y-resolver-ecuacion-trigonometrica-02",
+			"objectiveId": "reducir-y-resolver-ecuacion-trigonometrica",
+			"type": "numeric",
+			"contexts": ["practice", "review"],
+			"prompt": "¿Cuál es la menor solución de $\\cos\\left(\\dfrac\\pi2+x\\right)={s}$ en $[0,\\,2\\pi)$? Responde en radianes con 3 cifras.",
+			"params": {
+				"s": {
+					"values": [0.5, 0.7071, 0.866]
+				}
+			},
+			"answer": "round(pi + asin(s), 4)",
+			"tolerance": 0.005,
+			"variants": 3,
+			"hints": ["cos(π/2 + x) = −sen x.", "sen x = −s: la solución está en III o IV."],
+			"commonWrongAnswers": [
+				{
+					"answer": "round(asin(s), 4)",
+					"misconceptionId": "cos-pi-mas-x-mal"
+				}
+			]
+		},
+		{
+			"id": "reducir-y-resolver-ecuacion-trigonometrica-03",
+			"objectiveId": "reducir-y-resolver-ecuacion-trigonometrica",
+			"type": "numeric",
+			"contexts": ["practice", "review"],
+			"prompt": "¿Cuál es la menor solución de $\\operatorname{ sen }\\left(\\dfrac{3\\pi}2+x\\right)={c}$ en $[0,\\,2\\pi)$? Responde en radianes con 3 cifras.",
+			"params": {
+				"c": {
+					"values": [0.5, 0.7071, 0.866]
+				}
+			},
+			"answer": "round(acos(-c), 4)",
+			"tolerance": 0.005,
+			"variants": 3,
+			"hints": ["sen(3π/2 + x) = −cos x.", "cos x = −c."],
+			"commonWrongAnswers": [
+				{
+					"answer": "round(acos(c), 4)",
+					"misconceptionId": "error-de-signo-en-la-reduccion-de-ecuacion"
+				}
+			]
+		},
+		{
+			"id": "reducir-y-resolver-ecuacion-trigonometrica-04",
+			"objectiveId": "reducir-y-resolver-ecuacion-trigonometrica",
+			"type": "single_choice",
+			"contexts": ["review", "challenge"],
+			"prompt": "¿Cuál es la solución de $\\cos(\\pi+x)\\cdot\\operatorname{ tg }(\\pi-x)=\\dfrac12$ en $\\left[\\dfrac\\pi2,\\,\\dfrac{3\\pi}2\\right)$?",
+			"options": [
+				{
+					"id": "a",
+					"text": "$\\dfrac{5\\pi}{ 6 }$"
+				},
+				{
+					"id": "b",
+					"text": "$\\dfrac{\\pi}{ 6 }$ y $\\dfrac{5\\pi}{ 6 }$",
+					"misconceptionId": "no-filtra-por-intervalo"
+				},
+				{
+					"id": "c",
+					"text": "$\\dfrac{7\\pi}{ 6 }$",
+					"misconceptionId": "error-de-signo-en-la-reduccion-de-ecuacion"
+				}
+			],
+			"correctOptionId": "a",
+			"hints": [
+				"cos(π + x) = −cos x y tg(π − x) = −tg x: el producto es sen x.",
+				"sen x = 1/2 en [π/2, 3π/2): solo 5π/6."
+			]
+		},
+		{
+			"id": "reducir-y-resolver-ecuacion-trigonometrica-05",
+			"objectiveId": "reducir-y-resolver-ecuacion-trigonometrica",
+			"type": "single_choice",
+			"contexts": ["review", "challenge"],
+			"prompt": "¿Cuántas soluciones tiene $2\\operatorname{ sen }^2(\\pi-x)-\\operatorname{ sen }\\left(\\dfrac\\pi2+x\\right)-1=0$ en $[0,\\,2\\pi)$?",
+			"options": [
+				{
+					"id": "a",
+					"text": "3: π/3, π y 5π/3"
+				},
+				{
+					"id": "b",
+					"text": "2",
+					"misconceptionId": "solo-primera-solucion-de-la-razon"
+				},
+				{
+					"id": "c",
+					"text": "4",
+					"misconceptionId": "olvida-las-soluciones-negativas-de-la-raiz"
+				}
+			],
+			"correctOptionId": "a",
+			"hints": ["Reduce: 2 sen²x − cos x − 1 = 0.", "Con sen²x = 1 − cos²x queda 2c² + c − 1 = 0."]
+		},
+		{
+			"id": "reducir-y-resolver-ecuacion-trigonometrica-06",
+			"objectiveId": "reducir-y-resolver-ecuacion-trigonometrica",
+			"type": "ordering",
+			"contexts": ["review", "challenge"],
+			"prompt": "Ordena los pasos para resolver $\\operatorname{ sen }(\\pi-x)\\cdot\\cos\\left(\\frac\\pi2-x\\right)=\\frac14$ en $[0,2\\pi)$.",
+			"items": [
+				{
+					"id": "d",
+					"text": "Ubicar en el círculo las soluciones del intervalo: $\\frac\\pi6,\\frac{5\\pi}6,\\frac{7\\pi}6,\\frac{11\\pi}6$"
+				},
+				{
+					"id": "c",
+					"text": "Despejar: $\\operatorname{ sen }x=\\frac12$ o $\\operatorname{ sen }x=-\\frac12$"
+				},
+				{
+					"id": "b",
+					"text": "Escribir la ecuación reducida: $\\operatorname{ sen }^2x=\\frac14$"
+				},
+				{
+					"id": "a",
+					"text": "Reducir los ángulos: $\\operatorname{ sen }(\\pi-x)=\\operatorname{ sen }x$ y $\\cos(\\frac\\pi2-x)=\\operatorname{ sen }x$"
+				}
+			],
+			"correctOrder": ["a", "b", "c", "d"],
+			"hints": ["La reducción siempre va primero.", "El intervalo se aplica al final."]
+		},
+		{
+			"id": "calcular-perimetro-y-area-de-figuras-planas-01",
+			"objectiveId": "calcular-perimetro-y-area-de-figuras-planas",
+			"type": "numeric",
+			"contexts": ["pretest", "practice"],
+			"prompt": "¿Cuál es el área de un triángulo de base {b} cm y altura {h} cm?",
+			"params": {
+				"b": {
+					"values": [6, 10, 12]
+				},
+				"h": {
+					"values": [4, 5, 9]
+				}
+			},
+			"answer": "b*h/2",
+			"tolerance": 0.01,
+			"unit": "cm²",
+			"variants": 9,
+			"hints": [
+				"El área del triángulo es la mitad de la del rectángulo con la misma base y altura."
+			],
+			"commonWrongAnswers": [
+				{
+					"answer": "b*h",
+					"misconceptionId": "area-triangulo-sin-mitad"
+				}
+			]
+		},
+		{
+			"id": "calcular-perimetro-y-area-de-figuras-planas-02",
+			"objectiveId": "calcular-perimetro-y-area-de-figuras-planas",
+			"type": "numeric",
+			"contexts": ["practice", "review"],
+			"prompt": "¿Cuál es el área de un rombo de diagonales {D} cm y {d} cm?",
+			"params": {
+				"D": {
+					"values": [10, 14, 20]
+				},
+				"d": {
+					"values": [6, 8, 12]
+				}
+			},
+			"answer": "D*d/2",
+			"tolerance": 0.01,
+			"unit": "cm²",
+			"variants": 9,
+			"hints": ["Las diagonales dividen al rombo en cuatro triángulos rectángulos iguales."],
+			"commonWrongAnswers": [
+				{
+					"answer": "D*d",
+					"misconceptionId": "area-rombo-sin-mitad"
+				}
+			]
+		},
+		{
+			"id": "calcular-perimetro-y-area-de-figuras-planas-03",
+			"objectiveId": "calcular-perimetro-y-area-de-figuras-planas",
+			"type": "numeric",
+			"contexts": ["practice", "review"],
+			"prompt": "¿Cuál es el área de un trapecio de bases {B} cm y {b} cm y altura {h} cm?",
+			"params": {
+				"B": {
+					"values": [10, 14]
+				},
+				"b": {
+					"values": [6, 8]
+				},
+				"h": {
+					"values": [4, 5, 7]
+				}
+			},
+			"answer": "(B + b)*h/2",
+			"tolerance": 0.01,
+			"unit": "cm²",
+			"variants": 9,
+			"hints": ["El área es el promedio de las bases por la altura."],
+			"commonWrongAnswers": [
+				{
+					"answer": "B*b*h/2",
+					"misconceptionId": "area-triangulo-sin-mitad"
+				}
+			]
+		},
+		{
+			"id": "calcular-perimetro-y-area-de-figuras-planas-04",
+			"objectiveId": "calcular-perimetro-y-area-de-figuras-planas",
+			"type": "numeric",
+			"contexts": ["review", "challenge"],
+			"prompt": "Un cuadrado tiene una diagonal de {d} cm. ¿Cuál es su área?",
+			"params": {
+				"d": {
+					"values": [6, 8, 10, 12]
+				}
+			},
+			"answer": "d^2/2",
+			"tolerance": 0.01,
+			"unit": "cm²",
+			"variants": 4,
+			"hints": ["La diagonal es lado · √2.", "Entonces lado² = d²/2."],
+			"commonWrongAnswers": [
+				{
+					"answer": "d^2",
+					"misconceptionId": "diagonal-como-lado"
+				}
+			]
+		},
+		{
+			"id": "calcular-perimetro-y-area-de-figuras-planas-05",
+			"objectiveId": "calcular-perimetro-y-area-de-figuras-planas",
+			"type": "numeric",
+			"contexts": ["review", "challenge"],
+			"prompt": "Un triángulo rectángulo tiene catetos de {a} cm y {b} cm. ¿Cuál es su perímetro? Responde con 2 decimales.",
+			"params": {
+				"a": {
+					"values": [3, 5, 7]
+				},
+				"b": {
+					"values": [4, 15, 6]
+				}
+			},
+			"answer": "a + b + sqrt(a^2 + b^2)",
+			"tolerance": 0.005,
+			"unit": "cm",
+			"variants": 9,
+			"hints": ["Calcula la hipotenusa con Pitágoras."],
+			"commonWrongAnswers": [
+				{
+					"answer": "a*b/2",
+					"misconceptionId": "perimetro-por-area"
+				}
+			]
+		},
+		{
+			"id": "calcular-area-de-figura-compuesta-01",
+			"objectiveId": "calcular-area-de-figura-compuesta",
+			"type": "numeric",
+			"contexts": ["pretest", "practice"],
+			"prompt": "Una ventana es un cuadrado de {L} m de lado con un semicírculo sobre uno de sus lados. ¿Cuál es el área total? Responde con 2 decimales.",
+			"params": {
+				"L": {
+					"values": [1, 2, 3]
+				}
+			},
+			"answer": "L^2 + pi*(L/2)^2/2",
+			"tolerance": 0.005,
+			"unit": "m²",
+			"variants": 3,
+			"hints": ["El semicírculo tiene como diámetro el lado del cuadrado."],
+			"commonWrongAnswers": [
+				{
+					"answer": "L^2 + pi*(L/2)^2",
+					"misconceptionId": "area-del-circulo-completo"
+				},
+				{
+					"answer": "L^2 + pi*L^2/2",
+					"misconceptionId": "radio-en-lugar-de-diametro"
+				}
+			]
+		},
+		{
+			"id": "calcular-area-de-figura-compuesta-02",
+			"objectiveId": "calcular-area-de-figura-compuesta",
+			"type": "numeric",
+			"contexts": ["practice", "review"],
+			"prompt": "A un rectángulo de {a} cm por {b} cm se le recorta un agujero circular de radio {r} cm. ¿Cuál es el área que queda? Responde con 2 decimales.",
+			"params": {
+				"a": {
+					"values": [10, 12]
+				},
+				"b": {
+					"values": [8, 9]
+				},
+				"r": {
+					"values": [1, 2, 3]
+				}
+			},
+			"answer": "a*b - pi*r^2",
+			"tolerance": 0.005,
+			"unit": "cm²",
+			"variants": 9,
+			"hints": ["Resta el área del círculo al área del rectángulo."],
+			"commonWrongAnswers": [
+				{
+					"answer": "a*b + pi*r^2",
+					"misconceptionId": "olvida-restar-el-hueco"
+				}
+			]
+		},
+		{
+			"id": "calcular-area-de-figura-compuesta-03",
+			"objectiveId": "calcular-area-de-figura-compuesta",
+			"type": "numeric",
+			"contexts": ["practice", "review"],
+			"prompt": "Se coloca un triángulo equilátero de lado {L} cm sobre un lado de un cuadrado de lado {L} cm. ¿Cuál es el área total? Responde con 2 decimales.",
+			"params": {
+				"L": {
+					"values": [4, 6, 10]
+				}
+			},
+			"answer": "L^2 + sqrt(3)/4*L^2",
+			"tolerance": 0.005,
+			"unit": "cm²",
+			"variants": 3,
+			"hints": ["El área del equilátero es √3/4 por el lado al cuadrado."],
+			"commonWrongAnswers": [
+				{
+					"answer": "L^2 + L^2/2",
+					"misconceptionId": "area-triangulo-sin-mitad"
+				}
+			]
+		},
+		{
+			"id": "calcular-area-de-figura-compuesta-04",
+			"objectiveId": "calcular-area-de-figura-compuesta",
+			"type": "numeric",
+			"contexts": ["review", "challenge"],
+			"prompt": "Un patio rectangular de {a} m por {b} m tiene un cantero circular de radio {r} m y un cantero cuadrado de {c} m de lado. ¿Cuántos metros cuadrados quedan libres? Responde con 2 decimales.",
+			"params": {
+				"a": {
+					"values": [10, 12]
+				},
+				"b": {
+					"values": [8, 9]
+				},
+				"r": {
+					"values": [1, 2]
+				},
+				"c": {
+					"values": [2, 3]
+				}
+			},
+			"answer": "a*b - pi*r^2 - c^2",
+			"tolerance": 0.005,
+			"unit": "m²",
+			"variants": 9,
+			"hints": ["Resta las áreas de los dos canteros."],
+			"commonWrongAnswers": [
+				{
+					"answer": "a*b - pi*r^2",
+					"misconceptionId": "olvida-restar-el-hueco"
+				}
+			]
+		},
+		{
+			"id": "identificar-propiedades-de-cuadrilateros-01",
+			"objectiveId": "identificar-propiedades-de-cuadrilateros",
+			"type": "single_choice",
+			"contexts": ["pretest", "practice"],
+			"prompt": "¿Cuál de estos cuadriláteros tiene diagonales perpendiculares?",
+			"options": [
+				{
+					"id": "a",
+					"text": "El rombo"
+				},
+				{
+					"id": "b",
+					"text": "El rectángulo",
+					"misconceptionId": "rectangulo-diagonales-perpendiculares"
+				},
+				{
+					"id": "c",
+					"text": "Cualquier paralelogramo",
+					"misconceptionId": "rombo-diagonales-iguales"
+				}
+			],
+			"correctOptionId": "a",
+			"hints": ["Piensa en las varillas de una cometa."]
+		},
+		{
+			"id": "identificar-propiedades-de-cuadrilateros-02",
+			"objectiveId": "identificar-propiedades-de-cuadrilateros",
+			"type": "single_choice",
+			"contexts": ["practice", "review"],
+			"prompt": "¿Qué cuadrilátero tiene las dos diagonales iguales?",
+			"options": [
+				{
+					"id": "a",
+					"text": "El rectángulo"
+				},
+				{
+					"id": "b",
+					"text": "El rombo",
+					"misconceptionId": "rombo-diagonales-iguales"
+				},
+				{
+					"id": "c",
+					"text": "El paralelogramo común",
+					"misconceptionId": "paralelogramo-lados-distintos"
+				}
+			],
+			"correctOptionId": "a",
+			"hints": ["El cuadrado también las tiene iguales."]
+		},
+		{
+			"id": "identificar-propiedades-de-cuadrilateros-03",
+			"objectiveId": "identificar-propiedades-de-cuadrilateros",
+			"type": "single_choice",
+			"contexts": ["review"],
+			"prompt": "¿Es un cuadrado un rombo?",
+			"options": [
+				{
+					"id": "a",
+					"text": "Sí: tiene los cuatro lados iguales y además ángulos rectos"
+				},
+				{
+					"id": "b",
+					"text": "No, porque el rombo tiene ángulos distintos de 90°",
+					"misconceptionId": "cuadrado-no-es-rombo"
+				}
+			],
+			"correctOptionId": "a",
+			"hints": ["La definición de rombo pide cuatro lados iguales."]
+		},
+		{
+			"id": "identificar-propiedades-de-cuadrilateros-04",
+			"objectiveId": "identificar-propiedades-de-cuadrilateros",
+			"type": "explain",
+			"contexts": ["review", "challenge"],
+			"prompt": "Explica las propiedades de las diagonales de un rombo y de un rectángulo, y en qué se diferencian.",
+			"hints": [
+				"Piensa en perpendiculares, iguales y que se cortan en el punto medio.",
+				"El cuadrado reúne las propiedades de ambos."
+			]
+		},
+		{
+			"id": "calcular-elementos-de-un-rombo-01",
+			"objectiveId": "calcular-elementos-de-un-rombo",
+			"type": "numeric",
+			"contexts": ["pretest", "practice"],
+			"prompt": "Un rombo tiene diagonales de {D} cm y {d} cm. ¿Cuánto mide su lado? Responde con 2 decimales.",
+			"params": {
+				"D": {
+					"values": [6, 10, 16]
+				},
+				"d": {
+					"values": [8, 24, 12]
+				}
+			},
+			"answer": "sqrt((D/2)^2 + (d/2)^2)",
+			"tolerance": 0.005,
+			"unit": "cm",
+			"variants": 9,
+			"hints": [
+				"Las diagonales se cortan en ángulo recto y en su punto medio.",
+				"Usa Pitágoras con las semidiagonales."
+			],
+			"commonWrongAnswers": [
+				{
+					"answer": "(D + d)/2",
+					"misconceptionId": "lado-del-rombo-como-promedio"
+				},
+				{
+					"answer": "sqrt(D^2 + d^2)",
+					"misconceptionId": "semidiagonales-sin-dividir"
+				}
+			]
+		},
+		{
+			"id": "calcular-elementos-de-un-rombo-02",
+			"objectiveId": "calcular-elementos-de-un-rombo",
+			"type": "numeric",
+			"contexts": ["practice", "review"],
+			"prompt": "Un rombo tiene diagonales de {D} cm y {d} cm. ¿Cuánto mide su perímetro? Responde con 2 decimales.",
+			"params": {
+				"D": {
+					"values": [6, 10, 16]
+				},
+				"d": {
+					"values": [8, 24, 12]
+				}
+			},
+			"answer": "4*sqrt((D/2)^2 + (d/2)^2)",
+			"tolerance": 0.005,
+			"unit": "cm",
+			"variants": 9,
+			"hints": ["Calcula el lado y multiplícalo por 4."],
+			"commonWrongAnswers": [
+				{
+					"answer": "D + d",
+					"misconceptionId": "perimetro-del-rombo-con-diagonales"
+				}
+			]
+		},
+		{
+			"id": "calcular-elementos-de-un-rombo-03",
+			"objectiveId": "calcular-elementos-de-un-rombo",
+			"type": "numeric",
+			"contexts": ["practice", "review"],
+			"prompt": "Un rombo tiene lado {l} cm y una diagonal de {D} cm. ¿Cuánto mide la otra diagonal? Responde con 2 decimales.",
+			"params": {
+				"l": {
+					"values": [10, 13, 25]
+				},
+				"D": {
+					"values": [12, 10, 14]
+				}
+			},
+			"answer": "2*sqrt(l^2 - (D/2)^2)",
+			"tolerance": 0.005,
+			"unit": "cm",
+			"variants": 9,
+			"hints": [
+				"La semidiagonal desconocida forma un triángulo rectángulo con el lado y la otra semidiagonal."
+			],
+			"commonWrongAnswers": [
+				{
+					"answer": "sqrt(l^2 - (D/2)^2)",
+					"misconceptionId": "diagonal-desconocida-mal"
+				}
+			]
+		},
+		{
+			"id": "calcular-elementos-de-un-rombo-04",
+			"objectiveId": "calcular-elementos-de-un-rombo",
+			"type": "numeric",
+			"contexts": ["review", "challenge"],
+			"prompt": "Un rombo tiene lado {l} cm y una diagonal de {D} cm. ¿Cuál es su área? Responde con 2 decimales.",
+			"params": {
+				"l": {
+					"values": [10, 13, 25]
+				},
+				"D": {
+					"values": [12, 10, 14]
+				}
+			},
+			"answer": "D*sqrt(l^2 - (D/2)^2)",
+			"tolerance": 0.005,
+			"unit": "cm²",
+			"variants": 9,
+			"hints": ["Halla la otra diagonal d = 2√(l² − (D/2)²).", "El área es D·d/2."],
+			"commonWrongAnswers": [
+				{
+					"answer": "D*l",
+					"misconceptionId": "perimetro-del-rombo-con-diagonales"
+				}
+			]
+		},
+		{
+			"id": "calcular-longitud-y-area-de-un-circulo-01",
+			"objectiveId": "calcular-longitud-y-area-de-un-circulo",
+			"type": "numeric",
+			"contexts": ["pretest", "practice"],
+			"prompt": "¿Cuánto mide la circunferencia de radio {r} cm? Responde con 2 decimales.",
+			"params": {
+				"r": {
+					"values": [3, 5, 10, 30]
+				}
+			},
+			"answer": "2*pi*r",
+			"tolerance": 0.005,
+			"unit": "cm",
+			"variants": 4,
+			"hints": ["L = 2πr."],
+			"commonWrongAnswers": [
+				{
+					"answer": "pi*r^2",
+					"misconceptionId": "longitud-con-pi-r2"
+				}
+			]
+		},
+		{
+			"id": "calcular-longitud-y-area-de-un-circulo-02",
+			"objectiveId": "calcular-longitud-y-area-de-un-circulo",
+			"type": "numeric",
+			"contexts": ["practice", "review"],
+			"prompt": "¿Cuál es el área de un círculo de diámetro {d} cm? Responde con 2 decimales.",
+			"params": {
+				"d": {
+					"values": [4, 6, 10, 12]
+				}
+			},
+			"answer": "pi*(d/2)^2",
+			"tolerance": 0.005,
+			"unit": "cm²",
+			"variants": 4,
+			"hints": ["El radio es la mitad del diámetro."],
+			"commonWrongAnswers": [
+				{
+					"answer": "pi*d^2",
+					"misconceptionId": "area-con-diametro"
+				}
+			]
+		},
+		{
+			"id": "calcular-longitud-y-area-de-un-circulo-03",
+			"objectiveId": "calcular-longitud-y-area-de-un-circulo",
+			"type": "numeric",
+			"contexts": ["practice", "review"],
+			"prompt": "Una circunferencia mide {L} cm. ¿Cuál es su radio? Responde con 2 decimales.",
+			"params": {
+				"L": {
+					"values": [10, 20, 31.4, 62.8]
+				}
+			},
+			"answer": "L/(2*pi)",
+			"tolerance": 0.005,
+			"unit": "cm",
+			"variants": 4,
+			"hints": ["Despeja r de L = 2πr."],
+			"commonWrongAnswers": [
+				{
+					"answer": "sqrt(L/pi)",
+					"misconceptionId": "confunde-longitud-y-area-al-despejar"
+				}
+			]
+		},
+		{
+			"id": "calcular-longitud-y-area-de-un-circulo-04",
+			"objectiveId": "calcular-longitud-y-area-de-un-circulo",
+			"type": "numeric",
+			"contexts": ["review", "challenge"],
+			"prompt": "Una pizza de {d} cm de diámetro se corta en 8 porciones iguales. ¿Cuál es el área de una porción? Responde con 2 decimales.",
+			"params": {
+				"d": {
+					"values": [30, 32, 40]
+				}
+			},
+			"answer": "pi*(d/2)^2/8",
+			"tolerance": 0.005,
+			"unit": "cm²",
+			"variants": 3,
+			"hints": ["Calcula el área del círculo y divide por 8."],
+			"commonWrongAnswers": [
+				{
+					"answer": "pi*d^2/8",
+					"misconceptionId": "area-con-diametro"
+				}
+			]
+		},
+		{
+			"id": "calcular-angulo-central-e-inscripto-01",
+			"objectiveId": "calcular-angulo-central-e-inscripto",
+			"type": "numeric",
+			"contexts": ["pretest", "practice"],
+			"prompt": "Un ángulo central mide {a}°. ¿Cuánto mide un ángulo inscripto que abarca el mismo arco?",
+			"params": {
+				"a": {
+					"values": [40, 80, 100, 140]
+				}
+			},
+			"answer": "a/2",
+			"tolerance": 0.01,
+			"unit": "°",
+			"variants": 4,
+			"hints": ["El inscripto mide la mitad del central."],
+			"commonWrongAnswers": [
+				{
+					"answer": "2*a",
+					"misconceptionId": "inscripto-es-el-doble"
+				}
+			]
+		},
+		{
+			"id": "calcular-angulo-central-e-inscripto-02",
+			"objectiveId": "calcular-angulo-central-e-inscripto",
+			"type": "numeric",
+			"contexts": ["practice", "review"],
+			"prompt": "Un ángulo inscripto mide {b}°. ¿Cuánto mide el ángulo central que abarca el mismo arco?",
+			"params": {
+				"b": {
+					"values": [20, 35, 50, 70]
+				}
+			},
+			"answer": "2*b",
+			"tolerance": 0.01,
+			"unit": "°",
+			"variants": 4,
+			"hints": ["El central es el doble."],
+			"commonWrongAnswers": [
+				{
+					"answer": "b/2",
+					"misconceptionId": "inscripto-igual-al-central"
+				}
+			]
+		},
+		{
+			"id": "calcular-angulo-central-e-inscripto-03",
+			"objectiveId": "calcular-angulo-central-e-inscripto",
+			"type": "numeric",
+			"contexts": ["practice", "review"],
+			"prompt": "En una circunferencia, un ángulo inscripto abarca un arco de {a}° (el arco mide lo mismo que su ángulo central). ¿Cuánto mide el ángulo inscripto?",
+			"params": {
+				"a": {
+					"values": [60, 90, 120, 150]
+				}
+			},
+			"answer": "a/2",
+			"tolerance": 0.01,
+			"unit": "°",
+			"variants": 4,
+			"hints": ["El arco mide lo mismo que el ángulo central."],
+			"commonWrongAnswers": [
+				{
+					"answer": "a",
+					"misconceptionId": "inscripto-igual-al-central"
+				}
+			]
+		},
+		{
+			"id": "calcular-angulo-central-e-inscripto-04",
+			"objectiveId": "calcular-angulo-central-e-inscripto",
+			"type": "single_choice",
+			"contexts": ["review", "challenge"],
+			"prompt": "¿Cuánto mide un ángulo inscripto que abarca una semicircunferencia?",
+			"options": [
+				{
+					"id": "a",
+					"text": "90°"
+				},
+				{
+					"id": "b",
+					"text": "180°",
+					"misconceptionId": "inscripto-igual-al-central"
+				},
+				{
+					"id": "c",
+					"text": "45°",
+					"misconceptionId": "arco-distinto"
+				}
+			],
+			"correctOptionId": "a",
+			"hints": ["El ángulo central de una semicircunferencia mide 180°."]
+		},
+		{
+			"id": "calcular-altura-y-area-de-un-triangulo-equilatero-01",
+			"objectiveId": "calcular-altura-y-area-de-un-triangulo-equilatero",
+			"type": "numeric",
+			"contexts": ["pretest", "practice"],
+			"prompt": "¿Cuánto mide la altura de un triángulo equilátero de lado {L} cm? Responde con 2 decimales.",
+			"params": {
+				"L": {
+					"values": [4, 6, 8, 10]
+				}
+			},
+			"answer": "L*sqrt(3)/2",
+			"tolerance": 0.005,
+			"unit": "cm",
+			"variants": 4,
+			"hints": ["La altura divide al lado en dos mitades: usa Pitágoras."],
+			"commonWrongAnswers": [
+				{
+					"answer": "L/2",
+					"misconceptionId": "altura-mitad-del-lado"
+				},
+				{
+					"answer": "L",
+					"misconceptionId": "altura-igual-al-lado"
+				}
+			]
+		},
+		{
+			"id": "calcular-altura-y-area-de-un-triangulo-equilatero-02",
+			"objectiveId": "calcular-altura-y-area-de-un-triangulo-equilatero",
+			"type": "numeric",
+			"contexts": ["practice", "review"],
+			"prompt": "¿Cuál es el área de un triángulo equilátero de lado {L} cm? Responde con 2 decimales.",
+			"params": {
+				"L": {
+					"values": [4, 6, 8, 10]
+				}
+			},
+			"answer": "sqrt(3)/4*L^2",
+			"tolerance": 0.005,
+			"unit": "cm²",
+			"variants": 4,
+			"hints": ["Área = base · altura / 2."],
+			"commonWrongAnswers": [
+				{
+					"answer": "sqrt(3)/2*L^2",
+					"misconceptionId": "area-con-lado-por-altura"
+				}
+			]
+		},
+		{
+			"id": "calcular-altura-y-area-de-un-triangulo-equilatero-03",
+			"objectiveId": "calcular-altura-y-area-de-un-triangulo-equilatero",
+			"type": "numeric",
+			"contexts": ["practice", "review"],
+			"prompt": "Un triángulo equilátero tiene una altura de {h} cm. ¿Cuánto mide su lado? Responde con 2 decimales.",
+			"params": {
+				"h": {
+					"values": [3, 6, 9, 12]
+				}
+			},
+			"answer": "2*h/sqrt(3)",
+			"tolerance": 0.005,
+			"unit": "cm",
+			"variants": 4,
+			"hints": ["h = L√3/2."],
+			"commonWrongAnswers": [
+				{
+					"answer": "2*h",
+					"misconceptionId": "altura-mitad-del-lado"
+				}
+			]
+		},
+		{
+			"id": "calcular-altura-y-area-de-un-triangulo-equilatero-04",
+			"objectiveId": "calcular-altura-y-area-de-un-triangulo-equilatero",
+			"type": "numeric",
+			"contexts": ["review", "challenge"],
+			"prompt": "Un triángulo equilátero tiene un perímetro de {P} cm. ¿Cuál es su área? Responde con 2 decimales.",
+			"params": {
+				"P": {
+					"values": [12, 18, 24, 30]
+				}
+			},
+			"answer": "sqrt(3)/4*(P/3)^2",
+			"tolerance": 0.005,
+			"unit": "cm²",
+			"variants": 4,
+			"hints": ["El lado es un tercio del perímetro."],
+			"commonWrongAnswers": [
+				{
+					"answer": "sqrt(3)/4*P^2",
+					"misconceptionId": "area-con-lado-por-altura"
+				}
+			]
+		},
+		{
+			"id": "relacionar-lado-y-radio-circunscripto-01",
+			"objectiveId": "relacionar-lado-y-radio-circunscripto",
+			"type": "numeric",
+			"contexts": ["pretest", "practice"],
+			"prompt": "Un triángulo equilátero está inscripto en una circunferencia de radio {R} cm. ¿Cuánto mide su lado? Responde con 2 decimales.",
+			"params": {
+				"R": {
+					"values": [3, 5, 8, 9]
+				}
+			},
+			"answer": "R*sqrt(3)",
+			"tolerance": 0.005,
+			"unit": "cm",
+			"variants": 4,
+			"hints": ["El ángulo central que abarca un lado mide 120°.", "El lado es 2R sen 60°."],
+			"commonWrongAnswers": [
+				{
+					"answer": "R",
+					"misconceptionId": "lado-igual-al-radio"
+				},
+				{
+					"answer": "R/sqrt(3)",
+					"misconceptionId": "divide-en-lugar-de-multiplicar"
+				}
+			]
+		},
+		{
+			"id": "relacionar-lado-y-radio-circunscripto-02",
+			"objectiveId": "relacionar-lado-y-radio-circunscripto",
+			"type": "numeric",
+			"contexts": ["practice", "review"],
+			"prompt": "Un triángulo equilátero de lado {L} cm está inscripto en una circunferencia. ¿Cuánto mide el radio de la circunferencia? Responde con 2 decimales.",
+			"params": {
+				"L": {
+					"values": [3, 6, 9, 12]
+				}
+			},
+			"answer": "L/sqrt(3)",
+			"tolerance": 0.005,
+			"unit": "cm",
+			"variants": 4,
+			"hints": ["R = L/√3."],
+			"commonWrongAnswers": [
+				{
+					"answer": "L*sqrt(3)/2",
+					"misconceptionId": "radio-igual-a-la-altura"
+				}
+			]
+		},
+		{
+			"id": "relacionar-lado-y-radio-circunscripto-03",
+			"objectiveId": "relacionar-lado-y-radio-circunscripto",
+			"type": "numeric",
+			"contexts": ["practice", "review"],
+			"prompt": "Un triángulo equilátero está inscripto en una circunferencia de radio {R} cm. ¿Cuál es su área? Responde con 2 decimales.",
+			"params": {
+				"R": {
+					"values": [3, 5, 8, 9]
+				}
+			},
+			"answer": "3*sqrt(3)/4*R^2",
+			"tolerance": 0.005,
+			"unit": "cm²",
+			"variants": 4,
+			"hints": ["L = R√3; área = √3/4 · L²."],
+			"commonWrongAnswers": [
+				{
+					"answer": "sqrt(3)/4*R^2",
+					"misconceptionId": "lado-igual-al-radio"
+				}
+			]
+		},
+		{
+			"id": "relacionar-lado-y-radio-circunscripto-04",
+			"objectiveId": "relacionar-lado-y-radio-circunscripto",
+			"type": "numeric",
+			"contexts": ["review", "challenge"],
+			"prompt": "Un triángulo equilátero está inscripto en una circunferencia de radio {R} cm. ¿Cuál es el área del círculo que queda fuera del triángulo? Responde con 2 decimales.",
+			"params": {
+				"R": {
+					"values": [4, 6, 10]
+				}
+			},
+			"answer": "pi*R^2 - 3*sqrt(3)/4*R^2",
+			"tolerance": 0.005,
+			"unit": "cm²",
+			"variants": 3,
+			"hints": ["Resta el área del triángulo (3√3/4 · R²) al área del círculo."],
+			"commonWrongAnswers": [
+				{
+					"answer": "pi*R^2 - sqrt(3)/4*R^2",
+					"misconceptionId": "lado-igual-al-radio"
+				}
+			]
+		},
+		{
+			"id": "calcular-area-de-segmento-circular-01",
+			"objectiveId": "calcular-area-de-segmento-circular",
+			"type": "numeric",
+			"contexts": ["pretest", "practice"],
+			"prompt": "Un sector circular de radio {r} cm y ángulo $60^\\circ$ tiene como triángulo un equilátero de lado $r$. ¿Cuál es el área del segmento circular? Responde con 2 decimales.",
+			"params": {
+				"r": {
+					"values": [4, 6, 8, 10]
+				}
+			},
+			"answer": "r^2/2*(pi/3 - sin(pi/3))",
+			"tolerance": 0.005,
+			"unit": "cm²",
+			"variants": 4,
+			"hints": ["Sector: ½ r² (π/3).", "Triángulo: ½ r² sen 60°."],
+			"commonWrongAnswers": [
+				{
+					"answer": "r^2/2*pi/3",
+					"misconceptionId": "segmento-igual-sector"
+				}
+			]
+		},
+		{
+			"id": "calcular-area-de-segmento-circular-02",
+			"objectiveId": "calcular-area-de-segmento-circular",
+			"type": "numeric",
+			"contexts": ["practice", "review"],
+			"prompt": "Un sector de radio {r} cm y ángulo central de $90^\\circ$. ¿Cuál es el área del segmento circular? Responde con 2 decimales.",
+			"params": {
+				"r": {
+					"values": [4, 6, 8, 10]
+				}
+			},
+			"answer": "r^2/2*(pi/2 - 1)",
+			"tolerance": 0.005,
+			"unit": "cm²",
+			"variants": 4,
+			"hints": ["El triángulo es rectángulo isósceles de catetos r."],
+			"commonWrongAnswers": [
+				{
+					"answer": "r^2/2*pi/2",
+					"misconceptionId": "segmento-igual-sector"
+				}
+			]
+		},
+		{
+			"id": "calcular-area-de-segmento-circular-03",
+			"objectiveId": "calcular-area-de-segmento-circular",
+			"type": "numeric",
+			"contexts": ["practice", "review"],
+			"prompt": "Un sector de radio {r} cm y ángulo central de $120^\\circ$. ¿Cuál es el área del segmento circular? Responde con 2 decimales.",
+			"params": {
+				"r": {
+					"values": [4, 6, 10]
+				}
+			},
+			"answer": "r^2/2*(2*pi/3 - sin(2*pi/3))",
+			"tolerance": 0.005,
+			"unit": "cm²",
+			"variants": 3,
+			"hints": ["θ = 2π/3 radianes."],
+			"commonWrongAnswers": [
+				{
+					"answer": "r^2/2*(120 - sin(2*pi/3))",
+					"misconceptionId": "grados-en-lugar-de-radianes"
+				},
+				{
+					"answer": "r^2/2*2*pi/3",
+					"misconceptionId": "segmento-igual-sector"
+				}
+			]
+		},
+		{
+			"id": "calcular-area-de-segmento-circular-04",
+			"objectiveId": "calcular-area-de-segmento-circular",
+			"type": "numeric",
+			"contexts": ["review", "challenge"],
+			"prompt": "Un triángulo equilátero de lado {L} cm está inscripto en una circunferencia. ¿Cuál es el área de uno de los tres segmentos circulares que quedan entre el triángulo y la circunferencia? Responde con 2 decimales.",
+			"params": {
+				"L": {
+					"values": [3, 6, 9]
+				}
+			},
+			"answer": "(pi*(L/sqrt(3))^2 - sqrt(3)/4*L^2)/3",
+			"tolerance": 0.005,
+			"unit": "cm²",
+			"variants": 3,
+			"hints": ["El círculo menos el triángulo se reparte en tres segmentos iguales."],
+			"commonWrongAnswers": [
+				{
+					"answer": "pi*(L/sqrt(3))^2/3",
+					"misconceptionId": "segmento-igual-sector"
+				}
+			]
+		},
+		{
+			"id": "calcular-area-de-region-limitada-por-arcos-01",
+			"objectiveId": "calcular-area-de-region-limitada-por-arcos",
+			"type": "numeric",
+			"contexts": ["pretest", "practice"],
+			"prompt": "En un cuadrado de lado {L} cm se dibuja en cada esquina un cuarto de círculo de radio $L/2$. ¿Cuál es el área de la región central que no queda cubierta? Responde con 2 decimales.",
+			"params": {
+				"L": {
+					"values": [4, 6, 8, 10]
+				}
+			},
+			"answer": "L^2 - pi*(L/2)^2",
+			"tolerance": 0.005,
+			"unit": "cm²",
+			"variants": 4,
+			"hints": ["Los cuatro cuartos forman un círculo completo."],
+			"commonWrongAnswers": [
+				{
+					"answer": "L^2 + pi*(L/2)^2",
+					"misconceptionId": "suma-en-lugar-de-resta-arcos"
+				},
+				{
+					"answer": "L^2 - pi*L^2",
+					"misconceptionId": "radio-mal"
+				}
+			]
+		},
+		{
+			"id": "calcular-area-de-region-limitada-por-arcos-02",
+			"objectiveId": "calcular-area-de-region-limitada-por-arcos",
+			"type": "numeric",
+			"contexts": ["practice", "review"],
+			"prompt": "Se inscribe un círculo en un cuadrado de lado {L} cm. ¿Cuál es el área de la región entre el cuadrado y el círculo? Responde con 2 decimales.",
+			"params": {
+				"L": {
+					"values": [4, 6, 10, 12]
+				}
+			},
+			"answer": "L^2 - pi*L^2/4",
+			"tolerance": 0.005,
+			"unit": "cm²",
+			"variants": 4,
+			"hints": ["El radio del círculo es L/2."],
+			"commonWrongAnswers": [
+				{
+					"answer": "L^2 - pi*L^2",
+					"misconceptionId": "radio-mal"
+				}
+			]
+		},
+		{
+			"id": "calcular-area-de-region-limitada-por-arcos-03",
+			"objectiveId": "calcular-area-de-region-limitada-por-arcos",
+			"type": "numeric",
+			"contexts": ["practice", "review"],
+			"prompt": "En un triángulo equilátero de lado {L} cm, con centro en cada vértice se traza un arco de radio $L/2$ (cada uno cubre un sector de $60^\\circ$). ¿Cuál es el área de la región que queda dentro del triángulo y fuera de los tres sectores? Responde con 2 decimales.",
+			"params": {
+				"L": {
+					"values": [4, 8, 10, 12]
+				}
+			},
+			"answer": "sqrt(3)/4*L^2 - 3*(pi*(L/2)^2/6)",
+			"tolerance": 0.005,
+			"unit": "cm²",
+			"variants": 4,
+			"hints": ["Cada sector es un sexto de círculo de radio L/2."],
+			"commonWrongAnswers": [
+				{
+					"answer": "sqrt(3)/4*L^2 + 3*(pi*(L/2)^2/6)",
+					"misconceptionId": "suma-en-lugar-de-resta-arcos"
+				},
+				{
+					"answer": "sqrt(3)/4*L^2 - 3*(pi*(L/2)^2)",
+					"misconceptionId": "cuenta-mal-las-piezas"
+				}
+			]
+		},
+		{
+			"id": "calcular-area-de-region-limitada-por-arcos-04",
+			"objectiveId": "calcular-area-de-region-limitada-por-arcos",
+			"type": "numeric",
+			"contexts": ["review", "challenge"],
+			"prompt": "En un cuadrado de lado {L} cm hay cuatro círculos iguales tangentes entre sí y a los lados (dos filas de dos). ¿Cuál es el área del cuadrado que no está cubierta por los círculos? Responde con 2 decimales.",
+			"params": {
+				"L": {
+					"values": [8, 12, 16]
+				}
+			},
+			"answer": "L^2 - 4*pi*(L/4)^2",
+			"tolerance": 0.005,
+			"unit": "cm²",
+			"variants": 3,
+			"hints": ["Cada círculo tiene radio L/4."],
+			"commonWrongAnswers": [
+				{
+					"answer": "L^2 - pi*(L/4)^2",
+					"misconceptionId": "cuenta-mal-las-piezas"
+				}
+			]
+		},
+		{
+			"id": "resolver-problema-geometrico-de-examen-01",
+			"objectiveId": "resolver-problema-geometrico-de-examen",
+			"type": "numeric",
+			"contexts": ["pretest", "practice"],
+			"prompt": "Un paralelogramo tiene lados de {a} cm y {b} cm que forman un ángulo de ${t}^\\circ$. ¿Cuál es su área? Responde con 2 decimales.",
+			"params": {
+				"a": {
+					"values": [6, 8, 10]
+				},
+				"b": {
+					"values": [5, 7, 9]
+				},
+				"t": {
+					"values": [30, 20, 60]
+				}
+			},
+			"answer": "a*b*sin(t*pi/180)",
+			"tolerance": 0.005,
+			"unit": "cm²",
+			"variants": 12,
+			"hints": ["La altura sobre el lado a es b · sen θ."],
+			"commonWrongAnswers": [
+				{
+					"answer": "a*b",
+					"misconceptionId": "area-de-paralelogramo-sin-seno"
+				},
+				{
+					"answer": "a*b*cos(t*pi/180)",
+					"misconceptionId": "altura-con-coseno"
+				}
+			]
+		},
+		{
+			"id": "resolver-problema-geometrico-de-examen-02",
+			"objectiveId": "resolver-problema-geometrico-de-examen",
+			"type": "numeric",
+			"contexts": ["practice", "review"],
+			"prompt": "Un rombo tiene lado de {l} cm y un ángulo de ${t}^\\circ$. ¿Cuál es su área? Responde con 2 decimales.",
+			"params": {
+				"l": {
+					"values": [4, 6, 10]
+				},
+				"t": {
+					"values": [30, 45, 60]
+				}
+			},
+			"answer": "l^2*sin(t*pi/180)",
+			"tolerance": 0.005,
+			"unit": "cm²",
+			"variants": 9,
+			"hints": ["El rombo es un paralelogramo de lados iguales."],
+			"commonWrongAnswers": [
+				{
+					"answer": "l^2",
+					"misconceptionId": "area-de-paralelogramo-sin-seno"
+				}
+			]
+		},
+		{
+			"id": "resolver-problema-geometrico-de-examen-03",
+			"objectiveId": "resolver-problema-geometrico-de-examen",
+			"type": "numeric",
+			"contexts": ["practice", "review"],
+			"prompt": "Un triángulo isósceles tiene dos lados iguales de {a} cm que forman un ángulo de ${t}^\\circ$. ¿Cuál es su área? Responde con 2 decimales.",
+			"params": {
+				"a": {
+					"values": [6, 8, 10]
+				},
+				"t": {
+					"values": [30, 60, 90]
+				}
+			},
+			"answer": "a^2/2*sin(t*pi/180)",
+			"tolerance": 0.005,
+			"unit": "cm²",
+			"variants": 9,
+			"hints": ["La altura sobre uno de los lados iguales es a · sen θ."],
+			"commonWrongAnswers": [
+				{
+					"answer": "a^2/2*cos(t*pi/180)",
+					"misconceptionId": "altura-con-coseno"
+				}
+			]
+		},
+		{
+			"id": "resolver-problema-geometrico-de-examen-04",
+			"objectiveId": "resolver-problema-geometrico-de-examen",
+			"type": "numeric",
+			"contexts": ["review", "challenge"],
+			"prompt": "Una escalera de {L} m se apoya en una pared formando un ángulo de ${t}^\\circ$ con el piso. ¿A qué altura toca la pared y cuál es el área del triángulo que forman la escalera, la pared y el piso? Da el área con 2 decimales.",
+			"params": {
+				"L": {
+					"values": [4, 6, 8]
+				},
+				"t": {
+					"values": [30, 20, 60]
+				}
+			},
+			"answer": "L*sin(t*pi/180)*L*cos(t*pi/180)/2",
+			"tolerance": 0.005,
+			"unit": "m²",
+			"variants": 9,
+			"hints": ["Altura = L sen θ; base = L cos θ.", "Área = base · altura / 2."],
+			"commonWrongAnswers": [
+				{
+					"answer": "L*cos(t*pi/180)*L*cos(t*pi/180)/2",
+					"misconceptionId": "altura-con-coseno"
+				}
+			]
+		},
+		{
+			"id": "resolver-problema-geometrico-de-examen-05",
+			"objectiveId": "resolver-problema-geometrico-de-examen",
+			"type": "numeric",
+			"contexts": ["review", "challenge"],
+			"prompt": "Un cuadrado de lado {L} cm tiene un cuarto de círculo de radio $L$ centrado en un vértice (que cubre todo el cuadrado hasta el vértice opuesto). ¿Cuál es el área de la región del cuarto de círculo que queda fuera del cuadrado? Responde con 2 decimales.",
+			"params": {
+				"L": {
+					"values": [4, 6, 8, 10]
+				}
+			},
+			"answer": "pi*L^2/4 - L^2",
+			"tolerance": 0.005,
+			"unit": "cm²",
+			"variants": 4,
+			"hints": ["Cuarto de círculo menos cuadrado."],
+			"commonWrongAnswers": [
+				{
+					"answer": "L^2 - pi*L^2/4",
+					"misconceptionId": "suma-en-lugar-de-resta-arcos"
+				}
+			]
+		},
+		{
+			"id": "resolver-problema-geometrico-de-examen-06",
+			"objectiveId": "resolver-problema-geometrico-de-examen",
+			"type": "numeric",
+			"contexts": ["review", "challenge"],
+			"prompt": "La diagonal de un cuadrado mide {d} cm. Calcula el radio de la circunferencia circunscripta y el área de la región entre el cuadrado y esa circunferencia. Da el área con 2 decimales.",
+			"params": {
+				"d": {
+					"values": [4, 6, 8, 10]
+				}
+			},
+			"answer": "pi*(d/2)^2 - d^2/2",
+			"tolerance": 0.005,
+			"unit": "cm²",
+			"variants": 4,
+			"hints": [
+				"El radio circunscripto es la mitad de la diagonal.",
+				"El área del cuadrado es d²/2."
+			],
+			"commonWrongAnswers": [
+				{
+					"answer": "pi*d^2 - d^2/2",
+					"misconceptionId": "radio-mal"
+				}
 			]
 		}
 	],

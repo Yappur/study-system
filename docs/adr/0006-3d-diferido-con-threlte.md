@@ -1,6 +1,6 @@
 # 0006 — Compañero en 3D, diferido, con Threlte
 
-- Estado: aceptado
+- Estado: aceptado; ampliado por el ADR 0007 (mapa 3D)
 - Fecha: 2026-12-01
 
 ## Contexto

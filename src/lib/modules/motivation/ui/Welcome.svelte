@@ -52,6 +52,8 @@
 			conceptId: id,
 			title: id,
 			state: states[i] ?? 'fog',
+			mastered: false,
+			tier: Math.min(4, 1 + Math.floor(i / 4)) as 1 | 2 | 3 | 4,
 			objectives: [],
 			needs: []
 		}));

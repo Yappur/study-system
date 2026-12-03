@@ -15,6 +15,7 @@ import type { ObjectiveId, TerritoryId } from '#lib/shared/kernel/ids';
 import { ok, type Result } from '#lib/shared/kernel/result';
 import { layoutHexMap, type Point, zoneDepths } from '../domain/hex-layout';
 import { type NodeState, nodeState, zoneState } from '../domain/node-state';
+import { type ZoneTier, zoneTier } from '../domain/zone-height';
 
 export interface GetTerritoryViewDeps {
 	clock: Clock;
@@ -37,6 +38,10 @@ export interface MapZone extends Point {
 	conceptId: string;
 	title: string;
 	state: NodeState;
+	/** Conquistada y con todos sus objetivos dominados: el terreno más alto del mapa 3D. */
+	mastered: boolean;
+	/** Altura en el mapa 3D, de 1 (base) a 4 (cumbre): ver `zone-height.ts`. */
+	tier: ZoneTier;
 	objectives: ObjectiveId[];
 	needs: ZoneNeed[];
 }
@@ -88,10 +93,9 @@ export function makeGetTerritoryView(deps: GetTerritoryViewDeps) {
 		const objectives = t.objectives.filter((o) => !o.deprecated);
 		const zoneOf = new Map(objectives.map((o) => [o.id, o.conceptId]));
 		const concepts = t.concepts.filter((c) => objectives.some((o) => o.conceptId === c.id));
-		const layout = layoutHexMap({
-			zones: concepts.map((c) => c.id),
-			depth: zoneDepths({ zoneOf, edges: t.prerequisites })
-		});
+		const depth = zoneDepths({ zoneOf, edges: t.prerequisites });
+		const maxDepth = Math.max(0, ...depth.values());
+		const layout = layoutHexMap({ zones: concepts.map((c) => c.id), depth });
 
 		const objectiveState = (id: ObjectiveId) =>
 			nodeState({ level: level(id), unlocked: open.has(id), fading: eroding.has(id) });
@@ -116,6 +120,12 @@ export function makeGetTerritoryView(deps: GetTerritoryViewDeps) {
 				conceptId: c.id,
 				title: c.title,
 				state: state.get(c.id) ?? 'fog',
+				mastered: state.get(c.id) === 'conquered' && own.every((id) => level(id) === 'mastered'),
+				tier: zoneTier({
+					kinds: objectives.filter((o) => o.conceptId === c.id).map((o) => o.level),
+					depth: depth.get(c.id) ?? 0,
+					maxDepth
+				}),
 				objectives: own,
 				needs: [...needs].map((id) => ({
 					conceptId: id,

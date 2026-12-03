@@ -40,7 +40,7 @@
 	<p class="text-muted">{es.app.loading}</p>
 {:then { app, territoryId }}
 	{#if territoryId}
-		<DiagnosticView api={app.study.diagnostic} {territoryId} exitHref="/" onExit={() => goto('/')}>
+		<DiagnosticView api={app.study.diagnostic} {territoryId} exitHref="/island" onExit={() => goto('/island')}>
 			{#snippet doneTop()}
 				{#await cleared(app, territoryId) then map}
 					{#if map}

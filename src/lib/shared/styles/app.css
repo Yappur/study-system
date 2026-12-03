@@ -2,46 +2,65 @@
 
 /* Fuentes guardadas en la app (solo el subconjunto latino) para que se vean sin red. */
 @font-face {
-	font-family: 'Inter';
+	font-family: 'DM Sans';
 	font-style: normal;
 	font-display: swap;
-	font-weight: 100 900;
-	src: url('@fontsource-variable/inter/files/inter-latin-wght-normal.woff2') format('woff2-variations');
+	font-weight: 100 1000;
+	src: url('@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2') format('woff2-variations');
 }
 @font-face {
-	font-family: 'Bricolage Grotesque';
+	font-family: 'Unbounded';
 	font-style: normal;
 	font-display: swap;
-	font-weight: 200 800;
-	src: url('@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2')
+	font-weight: 200 900;
+	src: url('@fontsource-variable/unbounded/files/unbounded-latin-wght-normal.woff2')
 		format('woff2-variations');
 }
 
 /* Tokens de diseño (docs/01-product/ux.md → «Tokens de diseño»): únicos colores, fuentes y radios
-   permitidos en componentes. */
+   permitidos en componentes. Mar profundo de fondo, paneles azules, coral para la acción principal
+   y un color por estado del terreno. */
 @theme {
-	--font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-	--font-display: 'Bricolage Grotesque', 'Inter', system-ui, sans-serif;
+	--font-sans: 'DM Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+	--font-display: 'Unbounded', 'DM Sans', system-ui, sans-serif;
 
-	--color-bg: #081326;
-	--color-bg-deep: #060e1c;
-	--color-surface: #0f203b;
-	--color-surface-2: #152b4c;
-	--color-line: #21395e;
-	--color-grid: #1a3153;
-	--color-text: #f3ebdd;
-	--color-text-soft: #c9d1de;
-	--color-muted: #a9b4c6;
-	--color-primary: #ff8a3d;
-	--color-primary-ink: #1f0e02;
-	--color-primary-soft: #ffb27a;
-	--color-primary-edge: #ffc08f;
-	--color-progress: #4fd1c5;
-	--color-progress-fill: #1f4d5c;
-	--color-mirage: #ff6b8b;
+	/* Mar y paneles */
+	--color-bg: #0a1b4a;
+	--color-bg-deep: #081538;
+	--color-surface: #112b66;
+	--color-surface-2: #183a7e;
+	--color-line: #2a4a8f;
+	--color-grid: #1c3a78;
+	--color-sea-top: #2b7de6;
+	--color-sea-mid: #1550b8;
+	--color-sea-deep: #0c2f7e;
+
+	/* Texto */
+	--color-text: #fff6e3;
+	--color-text-soft: #d5e1ff;
+	--color-muted: #b9c7f2;
+
+	/* Acción principal */
+	--color-primary: #ff7a3d;
+	--color-primary-ink: #2b0d00;
+	--color-primary-soft: #ffa062;
+	--color-primary-edge: #ffb48a;
+	--color-primary-depth: #c4501a;
+
+	/* Estados del terreno y del progreso */
+	--color-sun: #ffc83d;
+	--color-sun-ink: #3a2600;
+	--color-leaf: #4ed16b;
+	--color-leaf-ink: #0b3a1b;
+	--color-violet: #9b7bff;
+	--color-sand: #f6e2ac;
+	--color-mist: #c5d0f0;
+	--color-progress: #22d3c5;
+	--color-progress-fill: #0f5a6b;
+	--color-mirage: #ff5c8a;
 	--color-erode: #8a5a3a;
 	--color-erode-stripe: #5a3720;
-	--color-fog-tile: #0d1c34;
+	--color-fog-tile: #0d2354;
 
 	--radius-field: 16px;
 	--radius-card: 22px;
@@ -63,6 +82,7 @@ h1,
 h2,
 h3 {
 	font-family: var(--font-display);
+	letter-spacing: -0.02em;
 }
 
 @media (prefers-reduced-motion: reduce) {

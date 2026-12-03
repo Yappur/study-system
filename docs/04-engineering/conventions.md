@@ -107,7 +107,7 @@ Lo justo y necesario para que funcione y no se rompa.
 
 - Reglas del dominio que deciden el aprendizaje: escalera de dominio, calibración, mapeo a FSRS, correctores de ejercicios y planificador de sesión.
 - Reglas de validación de contenido.
-- End-to-end solo de los flujos críticos: sesión completa y funcionamiento offline (Playwright).
+- End-to-end solo de los flujos críticos: sesión completa, diagnóstico inicial y funcionamiento offline (Playwright). Se corren solo si el cambio toca una pantalla o un flujo cubierto por ellos.
 
 **Opcionales**
 
@@ -125,9 +125,8 @@ Reglas para los que se escriben:
 - Los tests de dominio no usan mocks: si necesitás un mock en el dominio, el dominio tiene una dependencia que no debería tener.
 - Nombres de test en español, describiendo comportamiento: `it('marca espejismo cuando falla con confianza 3')`.
 
-## Commits y ramas
+## Ramas, commits y formato
 
-- Conventional Commits en inglés: `feat(practice): add numeric checker`.
-- El alcance del commit es el módulo (`knowledge`, `practice`, ...), `shared` (todo lo de `src/lib/shared/`), `content`, `docs` o `infra`.
-- Un commit por funcionalidad o módulo, no por capa.
-- Una rama por rebanada vertical. PRs chicos.
+- Los agentes no crean ramas ni hacen commits ni merges: trabajan sobre la rama actual y dejan los cambios sin commitear. Los commits los hace el dueño del proyecto.
+- Formato de los commits: Conventional Commits en inglés (`feat(practice): add numeric checker`). El alcance es el módulo (`knowledge`, `practice`, ...), `shared` (todo lo de `src/lib/shared/`), `content`, `docs` o `infra`.
+- No se convierten finales de línea ni se reformatean archivos que no se tocaron: el formateo automático se aplica solo a los archivos editados.

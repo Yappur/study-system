@@ -1,12 +1,12 @@
 import { getApp, localDay } from '#lib/composition/browser';
 import { pauseRange } from '#lib/modules/motivation';
-import { DEFAULT_SESSION_MINUTES } from '#lib/modules/study';
 import type { TerritoryId } from '#lib/shared/kernel/ids';
 
-// Inicio: la bienvenida la primera vez y, después, el mapa del territorio elegido. La promesa no
-// se espera acá: la página muestra un skeleton si la primera carga tarda (ux.md → «Cargas»).
+// Inicio: la bienvenida la primera vez y, después, el archipiélago con una tarjeta por isla. La
+// promesa no se espera acá: la página muestra un skeleton si la primera carga tarda
+// (ux.md → «Cargas»).
 export function load() {
-	return { home: loadHome().then((loaded) => loaded.home) };
+	return { home: loadHome() };
 }
 
 async function loadHome() {
@@ -18,37 +18,38 @@ async function loadHome() {
 		]);
 		const territories = catalog.ok ? catalog.value : null;
 		const choose = async (territoryId: TerritoryId) => {
+			const goal = (await app.progress.readJournal()).findLast((e) => e.type === 'GoalSet');
+			// Elegir la isla que ya está elegida no escribe nada: el diario no se llena de repetidos.
+			if (goal?.type === 'GoalSet' && goal.payload.territoryId === territoryId) return;
 			await app.progress.record({ type: 'GoalSet', payload: { territoryId } });
 		};
 
-		// El territorio elegido es la última meta del diario, si sigue publicado.
+		// La isla en curso es la última meta del diario, si sigue publicada.
 		const goal = journal.findLast((e) => e.type === 'GoalSet');
-		const chosen =
-			goal?.type === 'GoalSet'
-				? territories?.find((t) => t.id === goal.payload.territoryId)
-				: undefined;
-		if (!chosen) return { home: { kind: 'welcome' as const, territories, choose } };
+		const currentId =
+			goal?.type === 'GoalSet' && territories?.some((t) => t.id === goal.payload.territoryId)
+				? goal.payload.territoryId
+				: null;
+		if (!currentId || !territories) return { kind: 'welcome' as const, territories, choose };
 
-		const [view, streak, planned] = await Promise.all([
-			app.motivation.getTerritoryView(chosen.id),
-			app.motivation.getStreak(),
-			app.study.planSession({ minutes: DEFAULT_SESSION_MINUTES })
+		const [views, streak] = await Promise.all([
+			Promise.all(territories.map((t) => app.motivation.getTerritoryView(t.id))),
+			app.motivation.getStreak()
 		]);
 		return {
-			home: {
-				kind: 'map' as const,
-				view,
-				streak,
-				plan: planned.ok ? planned.value.plan : null,
-				pauseStreak: async (days: number) => {
-					await app.progress.record({
-						type: 'StreakPaused',
-						payload: pauseRange(localDay(app.clock.now()), days)
-					});
-				}
+			kind: 'archipelago' as const,
+			islands: views.flatMap((v) => (v.ok ? [v.value] : [])),
+			currentId,
+			streak,
+			choose,
+			pauseStreak: async (days: number) => {
+				await app.progress.record({
+					type: 'StreakPaused',
+					payload: pauseRange(localDay(app.clock.now()), days)
+				});
 			}
 		};
 	} catch {
-		return { home: null };
+		return null;
 	}
 }
