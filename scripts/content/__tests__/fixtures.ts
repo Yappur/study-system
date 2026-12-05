@@ -9,6 +9,7 @@ export function validTerritory() {
 		id: 'fixture',
 		title: 'Fixture',
 		summary: 'Territorio de prueba.',
+		category: 'matematica',
 		version: 1,
 		status: 'draft',
 		concepts: [concept('concepto-uno'), concept('concepto-dos')],

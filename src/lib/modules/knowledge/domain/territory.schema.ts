@@ -40,6 +40,8 @@ const misconceptionId = v.pipe(
 const needsReview = v.optional(v.boolean());
 
 export const TERRITORY_STATUSES = ['draft', 'reviewed', 'published'] as const;
+// Lista cerrada: sumar una categoría es agregarla acá y ponerle nombre en shared/i18n.
+export const TERRITORY_CATEGORIES = ['matematica', 'programacion'] as const;
 export const OBJECTIVE_LEVELS = ['remember', 'understand', 'apply', 'transfer'] as const;
 export const EXERCISE_CONTEXTS = ['pretest', 'practice', 'review', 'challenge'] as const;
 export const RELATION_TYPES = [
@@ -146,7 +148,9 @@ export const ExerciseSchema = v.variant('type', [
 		items: v.pipe(v.array(v.strictObject({ id, text })), v.minLength(2)),
 		correctOrder: v.array(id)
 	}),
-	v.strictObject({ ...exerciseBase, type: v.literal('explain') })
+	v.strictObject({ ...exerciseBase, type: v.literal('explain') }),
+	// `prompt` es el frente de la tarjeta.
+	v.strictObject({ ...exerciseBase, type: v.literal('flashcard'), back: text })
 ]);
 
 export const SourceSchema = v.strictObject({
@@ -161,6 +165,7 @@ export const TerritorySchema = v.strictObject({
 	id: territoryId,
 	title: text,
 	summary: text,
+	category: v.picklist(TERRITORY_CATEGORIES),
 	version: v.pipe(v.number(), v.integer(), v.minValue(1)),
 	status: v.picklist(TERRITORY_STATUSES),
 	concepts: v.pipe(v.array(ConceptSchema), v.minLength(1)),
@@ -180,5 +185,6 @@ export type Misconception = v.InferOutput<typeof MisconceptionSchema>;
 export type Exercise = v.InferOutput<typeof ExerciseSchema>;
 export type NumericExercise = Extract<Exercise, { type: 'numeric' }>;
 export type NumericParam = v.InferOutput<typeof numericParam>;
+export type TerritoryCategory = (typeof TERRITORY_CATEGORIES)[number];
 export type ObjectiveLevel = (typeof OBJECTIVE_LEVELS)[number];
 export type ExerciseContext = (typeof EXERCISE_CONTEXTS)[number];

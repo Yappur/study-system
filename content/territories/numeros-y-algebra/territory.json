@@ -2,7 +2,8 @@
 	"id": "numeros-y-algebra",
 	"title": "Números y álgebra",
 	"summary": "Números reales, potencias, radicales, logaritmos, unidades, polinomios, factoreo y fracciones algebraicas: la base de la prueba de nivelación.",
-	"version": 1,
+	"category": "matematica",
+	"version": 2,
 	"status": "draft",
 	"concepts": [
 		{
@@ -12946,6 +12947,36 @@
 			],
 			"correctOptionId": "a",
 			"hints": ["Los tres denominadores son x − 1, x + 1 y x² − 1."]
+		},
+		{
+			"id": "clasificar-numero-real-tarjeta-01",
+			"objectiveId": "clasificar-numero-real",
+			"type": "flashcard",
+			"contexts": ["practice", "review"],
+			"prompt": "¿Cuándo un número es racional?",
+			"back": "Cuando se puede escribir como fracción de dos enteros con denominador distinto de cero.",
+			"hints": [],
+			"needsReview": true
+		},
+		{
+			"id": "clasificar-numero-real-tarjeta-02",
+			"objectiveId": "clasificar-numero-real",
+			"type": "flashcard",
+			"contexts": ["practice", "review"],
+			"prompt": "¿Cómo es el desarrollo decimal de un número irracional?",
+			"back": "Tiene infinitas cifras decimales que no se repiten con ningún período.",
+			"hints": [],
+			"needsReview": true
+		},
+		{
+			"id": "clasificar-numero-real-tarjeta-03",
+			"objectiveId": "clasificar-numero-real",
+			"type": "flashcard",
+			"contexts": ["practice", "review"],
+			"prompt": "¿Qué números tienen los enteros además de los naturales?",
+			"back": "El cero y los opuestos (negativos) de los naturales.",
+			"hints": [],
+			"needsReview": true
 		}
 	],
 	"sources": [

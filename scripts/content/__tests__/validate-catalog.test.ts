@@ -325,3 +325,28 @@ describe('validateCatalog', () => {
 		});
 	});
 });
+
+describe('tarjetas', () => {
+	const card = (objectiveId: string, extra: object = {}) =>
+		({
+			id: 'tarjeta-01',
+			objectiveId,
+			type: 'flashcard',
+			contexts: ['practice', 'review'],
+			prompt: 'Frente',
+			back: 'Dorso',
+			hints: [],
+			...extra
+		}) as unknown as FixtureTerritory['exercises'][number];
+	const withCard = (extra: object = {}) =>
+		issuesFor((t) => t.exercises.push(card(t.objectives[0]?.id ?? '', extra)));
+
+	it('acepta una tarjeta sin pistas para practicar y repasar', () => {
+		expect(withCard()).toEqual([]);
+	});
+
+	it('regla 15: rechaza otros contextos y las pistas', () => {
+		expect(rules(withCard({ contexts: ['pretest'] }))).toEqual([15]);
+		expect(rules(withCard({ hints: ['una'] }))).toEqual([15]);
+	});
+});

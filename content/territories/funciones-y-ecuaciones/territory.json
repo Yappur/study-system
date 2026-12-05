@@ -2,6 +2,7 @@
 	"id": "funciones-y-ecuaciones",
 	"title": "Funciones y ecuaciones",
 	"summary": "Funciones lineal y cuadrática, cinemática en una dimensión, ecuaciones de todos los tipos que aparecen en el examen y sistemas lineales.",
+	"category": "matematica",
 	"version": 1,
 	"status": "draft",
 	"concepts": [

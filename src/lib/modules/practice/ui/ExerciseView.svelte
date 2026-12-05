@@ -9,6 +9,7 @@
 	import { getNextHint } from '../domain/hint-ladder';
 	import { startingOrder } from '../domain/starting-order';
 	import ConfidenceBet from './ConfidenceBet.svelte';
+	import Flashcard from './exercise-types/Flashcard.svelte';
 	import Ordering from './exercise-types/Ordering.svelte';
 	import SelfExplanation from './exercise-types/SelfExplanation.svelte';
 	import SingleChoice from './exercise-types/SingleChoice.svelte';
@@ -60,7 +61,9 @@
 				return text.trim() ? { type: 'short_text', text } : null;
 			case 'ordering':
 				return { type: 'ordering', order };
+			// Estos dos se entregan desde su propio componente.
 			case 'explain':
+			case 'flashcard':
 				return null;
 		}
 	});
@@ -86,6 +89,14 @@
 			checklist={item.checklist ?? []}
 			{locked}
 			onSubmit={onSelfCheck}
+		/>
+	{:else if exercise.type === 'flashcard'}
+		<Flashcard
+			id={exercise.id}
+			back={exercise.back}
+			{locked}
+			onSubmit={(knew, bet) =>
+				onAnswer({ answer: { type: 'flashcard', knew }, confidence: bet, hintsUsed: 0 })}
 		/>
 	{:else}
 		<form class="flex flex-col gap-5" onsubmit={submit}>

@@ -2,6 +2,7 @@
 	"id": "ejemplo-angulos",
 	"title": "Ejemplo: grados y radianes",
 	"summary": "Territorio chico de ejemplo: medir ángulos en grados y pasarlos a radianes.",
+	"category": "matematica",
 	"version": 1,
 	"status": "draft",
 	"concepts": [

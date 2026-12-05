@@ -21,7 +21,8 @@ export function objectiveCoverage(territory: Territory): Issue[] {
 	territory.objectives.forEach((o, i) => {
 		if (o.deprecated) return;
 		const path = `objectives[${i}]`;
-		const exercises = byObjective.get(o.id) ?? [];
+		// Las tarjetas se autoevalúan: no cubren el mínimo de ejercicios de un objetivo.
+		const exercises = (byObjective.get(o.id) ?? []).filter((e) => e.type !== 'flashcard');
 		const inContext = (c: string) =>
 			exercises.filter((e) => e.contexts.some((x) => x === c)).length;
 
@@ -96,6 +97,20 @@ export function containsPhrase(text: string, phrase: string): boolean {
 	);
 }
 
+/** Regla 15: una tarjeta solo se practica o se repasa y no lleva pistas. */
+export function flashcardShape(territory: Territory): Issue[] {
+	const issue = issueFactory(territory.id, 15);
+	return territory.exercises.flatMap((e, i) => {
+		if (e.type !== 'flashcard') return [];
+		const issues: Issue[] = [];
+		if (e.contexts.some((c) => c !== 'practice' && c !== 'review'))
+			issues.push(issue(`exercises[${i}].contexts`, 'Una tarjeta solo admite practice y review.'));
+		if (e.hints.length > 0)
+			issues.push(issue(`exercises[${i}].hints`, 'Una tarjeta no lleva pistas.'));
+		return issues;
+	});
+}
+
 /**
  * Regla 10 (parte no numérica): de 1 a 3 pistas, y ninguna salvo la última contiene la respuesta.
  * El orden «de general a específica» no se puede verificar con código: queda en la revisión humana.
@@ -105,6 +120,7 @@ export function containsPhrase(text: string, phrase: string): boolean {
 export function hintLadder(territory: Territory): Issue[] {
 	const issue = issueFactory(territory.id, 10);
 	return territory.exercises.flatMap((e, i) => {
+		if (e.type === 'flashcard') return [];
 		const path = `exercises[${i}].hints`;
 		const issues: Issue[] = [];
 		if (e.hints.length < HINTS.min || e.hints.length > HINTS.max) {

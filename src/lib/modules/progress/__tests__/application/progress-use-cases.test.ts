@@ -74,7 +74,7 @@ describe('recordEvent', () => {
 		const event = await record(answer());
 		expect(event.id).toMatch(/^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-/);
 		expect(event.occurredAt).toBe('2026-12-01T10:00:00.000Z');
-		expect(event.schemaVersion).toBe(2);
+		expect(event.schemaVersion).toBe(3);
 		expect(event.payload).toEqual(answer().payload);
 	});
 

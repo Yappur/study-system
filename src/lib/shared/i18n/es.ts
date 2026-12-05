@@ -67,6 +67,19 @@ export const es = {
 		hint: 'Necesito una pista',
 		noMoreHints: 'No hay más pistas.'
 	},
+	islandFilter: {
+		search: 'Buscar una isla',
+		category: 'Categoría',
+		all: 'Todas',
+		categories: { matematica: 'Matemática', programacion: 'Programación' },
+		empty: 'Ninguna isla coincide con la búsqueda.'
+	},
+	flashcard: {
+		flip: 'Dar vuelta',
+		back: 'Respuesta de la tarjeta',
+		knew: 'La sabía',
+		didNotKnow: 'No la sabía'
+	},
 	confidence: {
 		question: '¿Qué tan seguro estás?',
 		// Deben reflejar los aciertos esperados de pedagogy.md: 40 %, 70 % y 95 %.

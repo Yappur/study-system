@@ -30,5 +30,6 @@ export type {
 	ExerciseContext,
 	Misconception,
 	Objective,
-	ObjectiveLevel
+	ObjectiveLevel,
+	TerritoryCategory
 } from './domain/territory.schema';

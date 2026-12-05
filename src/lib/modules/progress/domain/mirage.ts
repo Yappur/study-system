@@ -21,9 +21,9 @@ export interface PendingMirage {
 export function pendingMirages(answers: readonly ExerciseAnswered[]): PendingMirage[] {
 	const pending = new Map<ObjectiveId, string>();
 	for (const answer of chronological(answers)) {
-		const { objectiveId, correct, hintsUsed } = answer.payload;
+		const { objectiveId, correct, hintsUsed, selfGraded } = answer.payload;
 		if (isMirage(answer)) pending.set(objectiveId, answer.occurredAt);
-		else if (correct && hintsUsed === 0) pending.delete(objectiveId);
+		else if (correct && hintsUsed === 0 && !selfGraded) pending.delete(objectiveId);
 	}
 	return [...pending].map(([objectiveId, occurredAt]) => ({ objectiveId, occurredAt }));
 }

@@ -30,6 +30,8 @@ export interface PublishedCatalogEntry {
 	id: TerritoryId;
 	title: string;
 	summary: string;
+	/** Falta en un `index.json` guardado antes de que existieran las categorías. */
+	category?: Territory['category'];
 	version: number;
 	status: Territory['status'];
 	file: string;

@@ -18,6 +18,8 @@ export type PreparedStep =
 
 /** La explicación libre tiene su propio paso: en el resto de los pasos no aparece. */
 const ANSWERABLE: readonly ExerciseType[] = ['single_choice', 'numeric', 'short_text', 'ordering'];
+/** Las tarjetas solo se ofrecen al practicar y al repasar: ni sondeo ni desafío mixto. */
+const WITH_FLASHCARDS: readonly ExerciseType[] = [...ANSWERABLE, 'flashcard'];
 
 /**
  * Contextos que se prueban en orden. Si un objetivo no tiene ejercicios de desafío se usa uno de
@@ -48,7 +50,10 @@ export function makePrepareStep({ getObjective, pickExercise }: PrepareStepDeps)
 		const [contexts, types] =
 			step.kind === 'self-explanation'
 				? [['practice', 'review'] as const, ['explain'] as const]
-				: [CONTEXT_FALLBACKS[step.context], ANSWERABLE];
+				: [
+						CONTEXT_FALLBACKS[step.context],
+						step.context === 'practice' || step.context === 'review' ? WITH_FLASHCARDS : ANSWERABLE
+					];
 		const exclude = seenExercises(session);
 		for (const context of contexts) {
 			const picked = await pickExercise(step.objectiveId, { context, exclude, types });

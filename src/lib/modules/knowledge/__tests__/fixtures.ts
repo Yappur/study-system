@@ -36,6 +36,7 @@ export function sampleTerritory(overrides: Partial<PublishedTerritory> = {}): Pu
 		id: tid('aritmetica'),
 		title: 'Aritmética',
 		summary: 'Operaciones básicas.',
+		category: 'matematica',
 		version: 1,
 		status: 'published',
 		concepts: [concept('suma'), concept('producto'), concept('potencia'), concept('resta')],

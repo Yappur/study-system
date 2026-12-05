@@ -7,7 +7,9 @@ export type Answer =
 	| { type: 'numeric'; value: string }
 	| { type: 'short_text'; text: string }
 	| { type: 'ordering'; order: readonly string[] }
-	| { type: 'explain'; checkedItems: number };
+	| { type: 'explain'; checkedItems: number }
+	/** Autoevaluada: el usuario dice si la sabía. */
+	| { type: 'flashcard'; knew: boolean };
 
 export type AnswerOf<T extends ExerciseType> = Extract<Answer, { type: T }>;
 

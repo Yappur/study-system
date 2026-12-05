@@ -2,7 +2,8 @@
 	"id": "trigonometria-y-vectores",
 	"title": "Trigonometría y vectores",
 	"summary": "Las herramientas para describir ángulos, direcciones y magnitudes.",
-	"version": 2,
+	"category": "matematica",
+	"version": 3,
 	"status": "draft",
 	"concepts": [
 		{
@@ -14911,6 +14912,96 @@
 					"misconceptionId": "radio-mal"
 				}
 			]
+		},
+		{
+			"id": "recordar-valores-notables-tarjeta-01",
+			"objectiveId": "recordar-valores-notables",
+			"type": "flashcard",
+			"contexts": ["practice", "review"],
+			"prompt": "¿Cuánto vale $\\sin 30^\\circ$?",
+			"back": "$\\frac{1}{2}$",
+			"hints": [],
+			"needsReview": true
+		},
+		{
+			"id": "recordar-valores-notables-tarjeta-02",
+			"objectiveId": "recordar-valores-notables",
+			"type": "flashcard",
+			"contexts": ["practice", "review"],
+			"prompt": "¿Cuánto vale $\\cos 30^\\circ$?",
+			"back": "$\\frac{\\sqrt{3}}{2}$",
+			"hints": [],
+			"needsReview": true
+		},
+		{
+			"id": "recordar-valores-notables-tarjeta-03",
+			"objectiveId": "recordar-valores-notables",
+			"type": "flashcard",
+			"contexts": ["practice", "review"],
+			"prompt": "¿Cuánto vale $\\tan 45^\\circ$?",
+			"back": "$1$",
+			"hints": [],
+			"needsReview": true
+		},
+		{
+			"id": "identificar-catetos-segun-angulo-tarjeta-01",
+			"objectiveId": "identificar-catetos-segun-angulo",
+			"type": "flashcard",
+			"contexts": ["practice", "review"],
+			"prompt": "¿Qué es el cateto opuesto a un ángulo agudo?",
+			"back": "El cateto que está enfrente del ángulo, sin formar parte de él.",
+			"hints": [],
+			"needsReview": true
+		},
+		{
+			"id": "identificar-catetos-segun-angulo-tarjeta-02",
+			"objectiveId": "identificar-catetos-segun-angulo",
+			"type": "flashcard",
+			"contexts": ["practice", "review"],
+			"prompt": "¿Qué es el cateto adyacente a un ángulo agudo?",
+			"back": "El cateto que forma el ángulo junto con la hipotenusa.",
+			"hints": [],
+			"needsReview": true
+		},
+		{
+			"id": "identificar-catetos-segun-angulo-tarjeta-03",
+			"objectiveId": "identificar-catetos-segun-angulo",
+			"type": "flashcard",
+			"contexts": ["practice", "review"],
+			"prompt": "Un triángulo rectángulo tiene ángulos agudos α y β. El cateto opuesto a α, ¿qué es para β?",
+			"back": "Su cateto adyacente.",
+			"hints": [],
+			"needsReview": true
+		},
+		{
+			"id": "identificar-hipotenusa-tarjeta-01",
+			"objectiveId": "identificar-hipotenusa",
+			"type": "flashcard",
+			"contexts": ["practice", "review"],
+			"prompt": "¿Qué lado de un triángulo rectángulo es la hipotenusa?",
+			"back": "El que está frente al ángulo recto. Es el lado más largo.",
+			"hints": [],
+			"needsReview": true
+		},
+		{
+			"id": "identificar-hipotenusa-tarjeta-02",
+			"objectiveId": "identificar-hipotenusa",
+			"type": "flashcard",
+			"contexts": ["practice", "review"],
+			"prompt": "¿A qué lados se llama catetos?",
+			"back": "A los dos lados que forman el ángulo recto.",
+			"hints": [],
+			"needsReview": true
+		},
+		{
+			"id": "identificar-hipotenusa-tarjeta-03",
+			"objectiveId": "identificar-hipotenusa",
+			"type": "flashcard",
+			"contexts": ["practice", "review"],
+			"prompt": "Si girás un triángulo rectángulo, ¿cambia cuál es su hipotenusa?",
+			"back": "No: sigue siendo el lado opuesto al ángulo recto, esté como esté dibujado.",
+			"hints": [],
+			"needsReview": true
 		}
 	],
 	"sources": [

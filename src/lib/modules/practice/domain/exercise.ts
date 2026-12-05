@@ -53,12 +53,19 @@ export interface ExplainExercise extends ExerciseBase {
 	type: 'explain';
 }
 
+/** Tarjeta: `prompt` es el frente. La respuesta es una autoevaluación. */
+export interface FlashcardExercise extends ExerciseBase {
+	type: 'flashcard';
+	back: string;
+}
+
 export type Exercise =
 	| SingleChoiceExercise
 	| NumericExercise
 	| ShortTextExercise
 	| OrderingExercise
-	| ExplainExercise;
+	| ExplainExercise
+	| FlashcardExercise;
 
 export type ExerciseType = Exercise['type'];
 

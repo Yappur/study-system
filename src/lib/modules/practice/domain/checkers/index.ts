@@ -2,6 +2,7 @@ import type { Answer, Verdict } from '../answer';
 import type { ExerciseType, PracticeItem } from '../exercise';
 import type { Checker } from './checker';
 import { explainChecker } from './explain.checker';
+import { flashcardChecker } from './flashcard.checker';
 import { numericChecker } from './numeric.checker';
 import { orderingChecker } from './ordering.checker';
 import { shortTextChecker } from './short-text.checker';
@@ -13,7 +14,8 @@ const CHECKERS: { [T in ExerciseType]: Checker<T> } = {
 	numeric: numericChecker,
 	short_text: shortTextChecker,
 	ordering: orderingChecker,
-	explain: explainChecker
+	explain: explainChecker,
+	flashcard: flashcardChecker
 };
 
 export function runChecker(item: PracticeItem, answer: Answer): Verdict {

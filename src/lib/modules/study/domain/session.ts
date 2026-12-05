@@ -14,6 +14,7 @@ export type StepOutcome =
 			correct: boolean;
 			confidence: Confidence;
 			hintsUsed: number;
+			selfGraded?: true;
 	  }
 	| { kind: 'read'; step: PlannedStep }
 	| { kind: 'self-checked'; step: PlannedStep; checkedItems: number; totalItems: number }

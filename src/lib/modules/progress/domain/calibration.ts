@@ -45,7 +45,9 @@ export type Calibration =
 			score: number;
 	  };
 
-export function computeCalibration(answers: readonly ExerciseAnswered[]): Calibration {
+export function computeCalibration(all: readonly ExerciseAnswered[]): Calibration {
+	// En una tarjeta el usuario decide si acertó: no sirve para medir su apuesta.
+	const answers = all.filter((a) => !a.payload.selfGraded);
 	const buckets = CONFIDENCES.map((confidence): ConfidenceBucket => {
 		const inBucket = answers.filter((a) => a.payload.confidence === confidence);
 		const correct = inBucket.filter((a) => a.payload.correct).length;

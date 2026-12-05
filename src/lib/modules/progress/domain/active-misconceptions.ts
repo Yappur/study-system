@@ -18,7 +18,7 @@ export interface ActiveMisconception {
 export function activeMisconceptions(answers: readonly ExerciseAnswered[]): ActiveMisconception[] {
 	const active = new Map<MisconceptionId, ActiveMisconception>();
 	for (const answer of chronological(answers)) {
-		const { misconceptionId, objectiveId, correct, hintsUsed } = answer.payload;
+		const { misconceptionId, objectiveId, correct, hintsUsed, selfGraded } = answer.payload;
 		if (misconceptionId) {
 			const previous = active.get(misconceptionId);
 			active.set(misconceptionId, {
@@ -28,7 +28,7 @@ export function activeMisconceptions(answers: readonly ExerciseAnswered[]): Acti
 				lastDetectedAt: answer.occurredAt,
 				mirage: (previous?.mirage ?? false) || isMirage(answer)
 			});
-		} else if (correct && hintsUsed === 0) {
+		} else if (correct && hintsUsed === 0 && !selfGraded) {
 			for (const [id, misconception] of active) {
 				if (misconception.objectiveId === objectiveId) active.delete(id);
 			}

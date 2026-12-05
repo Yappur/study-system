@@ -21,6 +21,8 @@ export function correctAnswerText(item: PracticeItem): string | null {
 			const text = new Map(exercise.items.map((i) => [i.id, i.text]));
 			return exercise.correctOrder.map((id) => text.get(id) ?? id).join(' → ');
 		}
+		case 'flashcard':
+			return exercise.back;
 		case 'explain':
 			return null;
 	}

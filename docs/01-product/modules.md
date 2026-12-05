@@ -75,7 +75,7 @@ Las flechas indican «puede usar la API pública de». Están prohibidos los cic
 
 - **Responsabilidad:** traducir el progreso real a una experiencia de exploración: el mapa con niebla, conquista y erosión, la racha y los logros.
 - **Es dueño de:** las reglas visuales y de racha. **Nada de lo que hace modifica el aprendizaje.**
-- **Expone:** `getTerritoryView(territoryId)` (zonas por concepto, en una grilla hexagonal), `getStreak()` y los componentes `Welcome`, `TerritoryExplorer`, `HexMap`, `ExpeditionPanel`, `StreakBadge`, `CompanionPicker` y `CompanionView` (el compañero en 3D, cargado con `import()`). Los logros llegan más adelante.
+- **Expone:** `getTerritoryView(territoryId)` (zonas por concepto, en una grilla hexagonal), `getStreak()` y los componentes `Welcome`, `Archipelago` (la bienvenida y el archipiélago se filtran por categoría y texto), `TerritoryExplorer`, `HexMap`, `ExpeditionPanel`, `StreakBadge`, `CompanionPicker` y `CompanionView` (el compañero en 3D, cargado con `import()`). Los logros llegan más adelante.
 - **Usa (solo lectura):** `knowledge`, `progress`, `review`.
 - **Regla de oro:** si borrás este módulo, el sistema de aprendizaje sigue funcionando completo.
 

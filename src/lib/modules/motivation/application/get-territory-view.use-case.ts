@@ -1,7 +1,8 @@
 import type {
 	ContentError,
 	makeGetTerritory,
-	makeGetUnlockedObjectives
+	makeGetUnlockedObjectives,
+	TerritoryCategory
 } from '#lib/modules/knowledge';
 import {
 	isAtLeast,
@@ -47,7 +48,7 @@ export interface MapZone extends Point {
 }
 
 export interface TerritoryView {
-	territory: { id: TerritoryId; title: string; summary: string };
+	territory: { id: TerritoryId; title: string; summary: string; category?: TerritoryCategory };
 	zones: MapZone[];
 	/** Todos los hexágonos visibles, para la grilla del mar sin cartografiar. */
 	cells: Point[];
@@ -155,7 +156,7 @@ export function makeGetTerritoryView(deps: GetTerritoryViewDeps) {
 		for (const z of zones) count[z.state]++;
 
 		return ok({
-			territory: { id: t.id, title: t.title, summary: t.summary },
+			territory: { id: t.id, title: t.title, summary: t.summary, category: t.category },
 			zones,
 			cells: layout.cells,
 			width: layout.width,

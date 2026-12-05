@@ -13,7 +13,7 @@ El contenido es igual para todos. Los datos del usuario referencian el contenido
 
 ```
 Territory
- ├── id, title, summary, version, status (draft | reviewed | published)
+ ├── id, title, summary, category, version, status (draft | reviewed | published)
  ├── concepts: Concept[]
  │    ├── id, title, summary, whyItMatters
  │    └── explanations: { intuition, analogy, example, formal, limits }
@@ -53,7 +53,7 @@ interface JournalEvent<TType extends string, TPayload> {
 | Tipo                       | Payload                                                                                                 |
 | -------------------------- | ------------------------------------------------------------------------------------------------------- |
 | `ObjectiveIntroduced` v2    | `objectiveId`, `via: pretest \| explanation \| diagnostic`                                                            |
-| `ExerciseAnswered` v2      | `exerciseId`, `variantId?`, `objectiveId`, `sessionId`, `context`, `correct`, `confidence: 1\|2\|3`, `hintsUsed`, `misconceptionId?`, `durationMs` |
+| `ExerciseAnswered` v3      | `exerciseId`, `variantId?`, `objectiveId`, `sessionId`, `context`, `correct`, `confidence: 1\|2\|3`, `hintsUsed`, `misconceptionId?`, `durationMs`, `selfGraded?` |
 | `ExplanationSelfChecked`   | `objectiveId`, `checkedItems: number`, `totalItems: number`                                             |
 | `SessionStarted`           | `sessionId`, `plannedMinutes`                                                                           |
 | `SessionCompleted`         | `sessionId`, `completedSteps`                                                                           |
@@ -66,7 +66,7 @@ Reglas:
 - No se guarda la respuesta textual del usuario salvo que sea necesaria para mostrarla en el historial.
 - `ExerciseAnswered` lleva `sessionId` desde su versión 1: la escalera de dominio cuenta aciertos «en sesiones distintas», y deducir la sesión por el orden del diario falla con sesiones abandonadas o diarios fusionados de dos dispositivos.
 - `context` de `ExerciseAnswered`: `pretest | practice | review | challenge | diagnostic`. En el diagnóstico, `sessionId` agrupa sus respuestas (no hay `SessionStarted`) y `hintsUsed` es siempre 0.
-- **Historial de versiones.** `ObjectiveIntroduced` v2 sumó `via: diagnostic` y `ExerciseAnswered` v2 sumó `context: diagnostic`. Las v2 solo amplían valores: un payload v1 se lee tal cual, sin conversión.
+- **Historial de versiones.** `ObjectiveIntroduced` v2 sumó `via: diagnostic` y `ExerciseAnswered` v2 sumó `context: diagnostic`. Las v2 solo amplían valores: un payload v1 se lee tal cual, sin conversión. `ExerciseAnswered` v3 sumó `selfGraded: true` (tarjetas), opcional: los payloads anteriores se leen tal cual.
 - Los ids de objetivos y ejercicios se guardan sin territorio. Es seguro porque son únicos en todo el catálogo (regla 14 de `territory-format.md`).
 
 ### Proyecciones (cachés derivadas)
@@ -96,6 +96,7 @@ Reglas de las proyecciones de `progress` (constantes con nombre en su dominio):
 | Correcto con pistas                             | `Hard`            |
 | Correcto sin pistas, confianza 1 o 2            | `Good`            |
 | Correcto sin pistas, confianza 3                | `Easy`            |
+| Tarjeta (autoevaluada) correcta                 | `Good`, nunca `Easy` |
 | Diagnóstico: correcto sin pistas, confianza ≥ 2 | `Hard` (repaso pronto); el resto del diagnóstico no crea tarjeta |
 
 ### Tablas de IndexedDB (Dexie)

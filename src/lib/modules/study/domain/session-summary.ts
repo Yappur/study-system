@@ -27,7 +27,8 @@ export function tallyAnswers(session: StudySession): AnswerTally {
 		mirages: answers.filter((a) => !a.correct && a.confidence === 3).length,
 		recovered: answers.filter((a) => a.correct && a.step.phase === 'claim').length,
 		byConfidence: ([1, 2, 3] as const).map((confidence) => {
-			const inBucket = answers.filter((a) => a.confidence === confidence);
+			// Las tarjetas son autoevaluadas: no entran en la calibración.
+			const inBucket = answers.filter((a) => a.confidence === confidence && !a.selfGraded);
 			return {
 				confidence,
 				answers: inBucket.length,

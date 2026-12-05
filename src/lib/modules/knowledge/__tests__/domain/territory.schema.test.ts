@@ -7,6 +7,7 @@ function minimal() {
 		id: 'ejemplo',
 		title: 'Ejemplo',
 		summary: 'Resumen.',
+		category: 'matematica',
 		version: 1,
 		status: 'draft',
 		concepts: [

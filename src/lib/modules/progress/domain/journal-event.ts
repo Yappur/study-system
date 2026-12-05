@@ -48,6 +48,8 @@ export type ExerciseAnswered = JournalEvent<
 		hintsUsed: number;
 		misconceptionId?: MisconceptionId;
 		durationMs: number;
+		/** v3: el usuario se corrigió solo (tarjeta). Es evidencia débil. */
+		selfGraded?: true;
 	}
 >;
 
@@ -98,10 +100,11 @@ export type NewJournalEvent = AnyJournalEvent extends infer E
  * - ObjectiveIntroduced v2: `via` suma `diagnostic`.
  * - ExerciseAnswered v2: `context` suma `diagnostic`.
  * En ambos casos la v2 solo amplía valores: un payload v1 es un payload v2 válido y se lee tal cual.
+ * - ExerciseAnswered v3: suma `selfGraded`, opcional: ausente significa corregido por la app.
  */
 export const CURRENT_SCHEMA_VERSION: { [T in JournalEventType]: number } = {
 	ObjectiveIntroduced: 2,
-	ExerciseAnswered: 2,
+	ExerciseAnswered: 3,
 	ExplanationSelfChecked: 1,
 	SessionStarted: 1,
 	SessionCompleted: 1,

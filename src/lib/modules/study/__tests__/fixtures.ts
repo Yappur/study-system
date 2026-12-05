@@ -32,6 +32,7 @@ export const territory: PublishedTerritory = {
 	id: TERRITORY,
 	title: 'Ángulos',
 	summary: 'Resumen.',
+	category: 'matematica',
 	version: 1,
 	status: 'published',
 	concepts: ['grados', 'radianes'].map((id) => ({

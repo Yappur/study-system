@@ -129,3 +129,17 @@ describe('computeCalibration', () => {
 		expect(scoreOf([...many(20, 10, 3), ...many(20, 14, 2)])).toBeCloseTo(1 - 0.45 / 2);
 	});
 });
+
+describe('respuestas autoevaluadas', () => {
+	it('no cuentan para la calibración', () => {
+		expect(computeCalibration([answered({ selfGraded: true })]).answers).toBe(0);
+	});
+
+	it('un fallo seguro es un espejismo y un acierto autoevaluado no lo corrige', () => {
+		const events = [
+			answered({ correct: false, confidence: 3, selfGraded: true }),
+			answered({ selfGraded: true })
+		];
+		expect(pendingMirages(events)).toHaveLength(1);
+	});
+});

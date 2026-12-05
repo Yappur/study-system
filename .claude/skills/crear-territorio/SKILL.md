@@ -44,6 +44,8 @@ Por cada concepto, en orden topológico (de las raíces hacia adelante):
    - Al menos 1 apto para `pretest` por objetivo.
    - Distractores construidos a partir de los errores típicos.
    - Pistas en escalera: pregunta orientadora → estrategia → procedimiento.
+   - `flashcard` solo para definiciones y datos puntuales: varias distintas por objetivo, sin pistas (reglas en `territory-format.md`).
+   - Todo territorio lleva su `category`.
    - Para `numeric`, la `answer` y los `commonWrongAnswers` como expresiones evaluables por mathjs.
 4. Corré `pnpm content:validate` y corregí todo error antes de pasar al siguiente concepto.
 

@@ -9,6 +9,10 @@ Un territorio es un archivo `content/territories/<territory-id>/territory.json`.
 - Referencias a otro territorio: `<territory-id>:<id>` (por ejemplo `algebra-base:despejar-ecuacion-lineal`).
 - **Estables para siempre.** Ver `data-model.md`.
 
+## Categoría
+
+`category` agrupa las islas para filtrarlas. Es una lista cerrada (`TERRITORY_CATEGORIES`, en el dominio de `knowledge`): `matematica` y `programacion`. Sumar una es agregarla ahí y ponerle nombre en `shared/i18n/es.ts`.
+
 ## Ejemplo mínimo
 
 ```json
@@ -16,6 +20,7 @@ Un territorio es un archivo `content/territories/<territory-id>/territory.json`.
   "id": "trigonometria-y-vectores",
   "title": "Trigonometría y vectores",
   "summary": "Las herramientas para describir ángulos, direcciones y magnitudes.",
+  "category": "matematica",
   "version": 1,
   "status": "draft",
   "concepts": [
@@ -109,6 +114,7 @@ Un territorio es un archivo `content/territories/<territory-id>/territory.json`.
 | `short_text`    | `acceptedAnswers: string[]`, `normalize: { case, accents, spaces }`            | Coincidencia normalizada con alguna respuesta aceptada.        |
 | `ordering`      | `items: { id, text }[]`, `correctOrder: string[]`                              | Igualdad de orden.                                             |
 | `explain`       | sin campos extra: usa `explainChecklist` del objetivo                          | Autoevaluación por checklist. Aprobado = todos los ítems marcados. |
+| `flashcard`     | `back` (`prompt` es el frente); solo `practice` y `review`, con `hints: []`      | Autoevaluación: «La sabía» o «No la sabía». Evidencia débil (pedagogy.md → «Tarjetas»). |
 
 Los `numeric` llegan a la app ya con variantes resueltas: `{ variantId, prompt, answer, wrongAnswers[] }`. La app no evalúa expresiones.
 
@@ -137,5 +143,8 @@ Los `numeric` llegan a la app ya con variantes resueltas: `{ variantId, prompt, 
 
 **Catálogo**
 14. Los ids de objetivos y de ejercicios son únicos en **todo el catálogo**, no solo dentro del territorio. El diario del usuario los guarda sin el prefijo del territorio (`data-model.md`), así que un id repetido mezclaría el progreso de dos objetivos distintos.
+
+**Tarjetas**
+15. Una `flashcard` solo admite los contextos `practice` y `review` y no lleva pistas. No cuenta para la regla 6.
 
 Un territorio solo pasa a `published` si valida sin errores **y** pasó la revisión humana de `content-authoring.md`.

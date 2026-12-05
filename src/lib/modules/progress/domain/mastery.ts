@@ -59,7 +59,7 @@ export function computeMastery(
 			if (totalItems > 0 && checkedItems === totalItems) explained = true;
 		}
 		if (event.type === 'ExerciseAnswered') {
-			const { context, correct, hintsUsed, sessionId } = event.payload;
+			const { context, correct, hintsUsed, sessionId, selfGraded } = event.payload;
 			if (context === 'pretest') {
 				introduced = true;
 				continue;
@@ -72,7 +72,8 @@ export function computeMastery(
 				continue;
 			}
 			practiced = true;
-			const clean = correct && hintsUsed === 0;
+			// Una tarjeta es práctica, pero no prueba nada para `solid` ni `mastered`.
+			const clean = correct && hintsUsed === 0 && !selfGraded;
 			if (
 				clean &&
 				context === 'review' &&

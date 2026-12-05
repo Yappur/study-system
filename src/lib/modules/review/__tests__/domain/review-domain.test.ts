@@ -109,3 +109,12 @@ describe('forecast', () => {
 		expect(forecast([], NOW, 0)).toEqual([]);
 	});
 });
+
+describe('calificación de una tarjeta', () => {
+	const card = { context: 'review', hintsUsed: 0, confidence: 3, selfGraded: true } as const;
+
+	it('un acierto autoevaluado nunca es easy', () => {
+		expect(ratingFor({ ...card, correct: true })).toBe('good');
+		expect(ratingFor({ ...card, correct: false })).toBe('again');
+	});
+});

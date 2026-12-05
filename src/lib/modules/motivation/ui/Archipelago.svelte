@@ -1,8 +1,12 @@
 <script lang="ts">
 	import type { Snippet } from "svelte";
+	import type { TerritoryCategory } from '#lib/modules/knowledge';
+	import { es } from '#lib/shared/i18n/es';
 	import type { TerritoryId } from '#lib/shared/kernel/ids';
 	import type { TerritoryView } from '../application/get-territory-view.use-case';
+	import { filterIslands } from '../domain/island-filter';
 	import IslandCard from './IslandCard.svelte';
+	import IslandFilter from './IslandFilter.svelte';
 
 	// El archipiélago: una tarjeta por isla publicada. La isla en curso va primero. Que una isla
 	// esté bloqueada por progresión o todavía sin publicar llega con los datos de la fase 4.
@@ -18,8 +22,11 @@
 
 	let { islands, currentId, busy = false, actions, onOpen }: Props = $props();
 
+	let text = $state('');
+	let category = $state<TerritoryCategory | null>(null);
+
 	const ordered = $derived(
-		[...islands].sort(
+		filterIslands(islands, { text, category }, (view) => view.territory).sort(
 			(a, b) => Number(b.territory.id === currentId) - Number(a.territory.id === currentId)
 		)
 	);
@@ -40,6 +47,10 @@
 		</div>
 		{@render actions?.()}
 	</header>
+	<IslandFilter islands={islands.map((view) => view.territory)} bind:text bind:category />
+	{#if ordered.length === 0}
+		<p class="text-center text-muted" role="status">{es.islandFilter.empty}</p>
+	{/if}
 	<ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
 		{#each ordered as view (view.territory.id)}
 			<li>

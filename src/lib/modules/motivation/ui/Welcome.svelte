@@ -1,21 +1,30 @@
 <script lang="ts">
 	import { CircleCheck, CircleHelp, Flag, Hexagon, Sparkles } from '@lucide/svelte';
+	import type { TerritoryCategory } from '#lib/modules/knowledge';
 	import Companion from '#lib/shared/companion/Companion.svelte';
 	import type { CompanionId } from '#lib/shared/companion/catalog';
 	import { getCompanion } from '#lib/shared/companion/companion-context';
+	import { es } from '#lib/shared/i18n/es';
 	import type { TerritoryId } from '#lib/shared/kernel/ids';
 	import Button from '#lib/shared/ui/Button.svelte';
 	import type { TerritoryView } from '../application/get-territory-view.use-case';
 	import { layoutHexMap } from '../domain/hex-layout';
+	import { filterIslands } from '../domain/island-filter';
 	import type { NodeState } from '../domain/node-state';
 	import CompanionPicker from './CompanionPicker.svelte';
 	import HexMap from './HexMap.svelte';
+	import IslandFilter from './IslandFilter.svelte';
 
 	// Bienvenida, solo la primera vez (ux.md → «1. Bienvenida»): primero el territorio y después
 	// el compañero. Al final la ruta escribe el territorio en el diario (meta sin objetivo, que el
 	// planificador sigue) y el compañero como preferencia local.
 	interface Props {
-		territories: readonly { id: TerritoryId; title: string; summary: string }[];
+		territories: readonly {
+			id: TerritoryId;
+			title: string;
+			summary: string;
+			category?: TerritoryCategory | undefined;
+		}[];
 		onStart: (territoryId: TerritoryId, companion: CompanionId) => void;
 		busy?: boolean;
 	}
@@ -23,7 +32,13 @@
 	let { territories, onStart, busy = false }: Props = $props();
 
 	let chosen = $state<TerritoryId | null>(null);
-	const selected = $derived(chosen ?? territories[0]?.id ?? null);
+	let text = $state('');
+	let category = $state<TerritoryCategory | null>(null);
+	const visible = $derived(filterIslands(territories, { text, category }, (t) => t));
+	// Siempre se empieza por una isla a la vista: si el filtro esconde la elegida, pasa a la primera.
+	const selected = $derived(
+		(visible.find((t) => t.id === chosen) ?? visible[0])?.id ?? null
+	);
 	let picking = $state(false);
 	const companion = getCompanion();
 
@@ -126,7 +141,11 @@
 
 	<fieldset class="flex flex-col gap-2">
 		<legend class="mb-2 text-sm font-semibold text-muted">¿Qué querés explorar?</legend>
-		{#each territories as territory (territory.id)}
+		<IslandFilter islands={territories} bind:text bind:category />
+		{#if visible.length === 0}
+			<p class="text-center text-sm text-muted" role="status">{es.islandFilter.empty}</p>
+		{/if}
+		{#each visible as territory (territory.id)}
 			<label
 				class="flex min-h-16 cursor-pointer items-center gap-3 rounded-field border border-line bg-surface p-3 has-checked:border-primary has-checked:bg-surface-2 has-focus-visible:outline-2 has-focus-visible:outline-primary"
 			>

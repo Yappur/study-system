@@ -9,6 +9,7 @@ export interface GradableAnswer {
 	correct: boolean;
 	hintsUsed: number;
 	confidence: 1 | 2 | 3;
+	selfGraded?: true;
 }
 
 /**
@@ -35,5 +36,6 @@ export function ratingFor(answer: GradableAnswer): Rating | null {
 	if (!SCHEDULING_CONTEXTS.has(answer.context)) return null;
 	if (!answer.correct) return 'again';
 	if (answer.hintsUsed > 0) return 'hard';
-	return answer.confidence === 3 ? 'easy' : 'good';
+	// Una tarjeta nunca es `easy`: la corrigió el propio usuario.
+	return answer.confidence === 3 && !answer.selfGraded ? 'easy' : 'good';
 }

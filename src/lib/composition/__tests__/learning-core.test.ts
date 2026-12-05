@@ -13,6 +13,7 @@ const territory: PublishedTerritory = {
 	id: 'trigonometria' as TerritoryId,
 	title: 'Trigonometría',
 	summary: 'Resumen.',
+	category: 'matematica',
 	version: 1,
 	status: 'published',
 	concepts: ['seno', 'vectores'].map((id) => ({

@@ -94,6 +94,16 @@ No se puede comprender algo sin sus bases.
 - Un objetivo se desbloquea cuando todos sus prerrequisitos obligatorios están al menos en nivel `solid`.
 - Si el usuario falla repetidamente un objetivo, el planificador sugiere reforzar el prerrequisito más débil.
 
+## Tarjetas
+
+Una tarjeta es recuperación activa para definiciones y datos: se apuesta la confianza, se da vuelta y el usuario dice si la sabía. Como se corrige solo, es **evidencia débil**:
+
+- Deja el objetivo en `practicing`; no cuenta para `solid` ni `mastered`.
+- En FSRS un acierto vale como mucho `Good`.
+- No entra en la calibración.
+- Un error seguro crea un espejismo, pero un acierto autoevaluado no corrige espejismos ni errores típicos.
+- Aparece al practicar y repasar; nunca en el sondeo, el diagnóstico ni el desafío mixto.
+
 ## Escalera de dominio
 
 El dominio de un objetivo se calcula **solo a partir de evidencia** (eventos del diario), nunca por tiempo invertido.

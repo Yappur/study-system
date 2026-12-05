@@ -56,7 +56,7 @@ describe('diagnóstico inicial (study con el núcleo en memoria)', () => {
 			{ objectiveId: GRADOS, via: 'diagnostic' }
 		]);
 		const answers = journal.filter((e) => e.type === 'ExerciseAnswered');
-		expect(answers.every((e) => e.schemaVersion === 2 && e.payload.context === 'diagnostic')).toBe(
+		expect(answers.every((e) => e.schemaVersion === 3 && e.payload.context === 'diagnostic')).toBe(
 			true
 		);
 		expect(answers.every((e) => e.payload.hintsUsed === 0)).toBe(true);

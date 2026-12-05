@@ -32,8 +32,8 @@ for (const territory of catalog.values()) {
 	const file = `territories/${territory.id}.json`;
 	await writeFile(join(OUTPUT_DIR, file), json);
 
-	const { id, title, summary, version, status } = territory;
-	index.push({ id, title, summary, version, status, file });
+	const { id, title, summary, category, version, status } = territory;
+	index.push({ id, title, summary, category, version, status, file });
 
 	const kb = (gzipBytes / 1024).toFixed(1);
 	if (gzipBytes > MAX_PUBLISHED_GZIP_BYTES) {

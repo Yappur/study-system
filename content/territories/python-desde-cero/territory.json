@@ -2,6 +2,7 @@
 	"id": "python-desde-cero",
 	"title": "Python desde cero",
 	"summary": "Introducción a Python: variables, control de flujo, colecciones, funciones, errores y clases, con ejercicios sin ejecutar código.",
+	"category": "programacion",
 	"version": 1,
 	"status": "draft",
 	"concepts": [

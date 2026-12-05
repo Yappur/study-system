@@ -81,6 +81,7 @@ export function makeSubmitStep({ record }: { record: RecordEvent }) {
 
 		if (step.kind !== 'exercise') throw new Error('Este paso no admite una respuesta.');
 		const check = checkAnswer(item, input.answer);
+		const selfGraded = item.exercise.type === 'flashcard' ? ({ selfGraded: true } as const) : {};
 		const saved = record({
 			type: 'ExerciseAnswered',
 			payload: {
@@ -93,7 +94,8 @@ export function makeSubmitStep({ record }: { record: RecordEvent }) {
 				confidence: input.confidence,
 				hintsUsed: input.hintsUsed,
 				...(check.misconceptionId ? { misconceptionId: check.misconceptionId } : {}),
-				durationMs: input.durationMs
+				durationMs: input.durationMs,
+				...selfGraded
 			}
 		}).then(() => undefined);
 
@@ -104,7 +106,8 @@ export function makeSubmitStep({ record }: { record: RecordEvent }) {
 				exerciseId: item.exercise.id,
 				correct: check.correct,
 				confidence: input.confidence,
-				hintsUsed: input.hintsUsed
+				hintsUsed: input.hintsUsed,
+				...selfGraded
 			}),
 			check,
 			mirage: !check.correct && input.confidence === 3,

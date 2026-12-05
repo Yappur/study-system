@@ -6,6 +6,7 @@ import { numericQuality } from './rules/numeric';
 import {
 	completeExplanations,
 	distractorsHaveMisconceptions,
+	flashcardShape,
 	hintLadder,
 	objectiveCoverage
 } from './rules/pedagogy';
@@ -31,6 +32,7 @@ const RULES: Rule[] = [
 	objectiveCoverage,
 	distractorsHaveMisconceptions,
 	hintLadder,
+	flashcardShape,
 	completeExplanations,
 	numericQuality
 ];

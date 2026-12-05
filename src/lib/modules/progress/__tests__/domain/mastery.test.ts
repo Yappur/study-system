@@ -178,3 +178,16 @@ describe('isFading', () => {
 		expect(isFading('practicing', 0)).toBe(false);
 	});
 });
+
+describe('tarjetas (autoevaluadas)', () => {
+	const card = (day: number) => answered({ day, selfGraded: true });
+
+	it('dejan el objetivo en practicing: nunca alcanzan solid', () => {
+		expect(level([card(0), card(1), card(2)])).toBe('practicing');
+	});
+
+	it('no confirman mastered como repaso tardío', () => {
+		const late = answered({ day: 30, context: 'review', selfGraded: true });
+		expect(level([...solidEvents(), late], false)).toBe('solid');
+	});
+});

@@ -98,9 +98,11 @@ El usuario elige quién lo acompaña. Por defecto es Lupi. El compañero reempla
 ## Pantallas
 
 ### 1. Bienvenida (solo la primera vez)
-Mapa decorativo con niebla arriba, el compañero grande ("Hola, soy Lupi"), "Aprendé explorando", 3 pasos (Respondé · Entendé · Conquistá), selector de territorio (los no disponibles como "Próximamente") y "Empezar a explorar". Texto al pie: "Sin cuentas ni configuraciones. Tu progreso se guarda en este dispositivo."
+Mapa decorativo con niebla arriba, el compañero grande ("Hola, soy Lupi"), "Aprendé explorando", 3 pasos (Respondé · Entendé · Conquistá), selector de territorio con buscador y categorías (los no disponibles como "Próximamente") y "Empezar a explorar". Texto al pie: "Sin cuentas ni configuraciones. Tu progreso se guarda en este dispositivo."
 
 "Empezar a explorar" lleva a **Elegí tu compañero** (pantalla 6) con el botón "Explorar con {nombre}" y "Volver". Recién ahí se guardan el territorio y el compañero.
+
+**Archipiélago y filtro:** la lista de islas (y el selector de la bienvenida) tiene un buscador por título y resumen y un botón por categoría. Si nada coincide se avisa. El filtro no se guarda.
 
 ### 2. Mapa (inicio)
 Arriba: "Tu territorio", nombre, barra de progreso "N de M zonas" y chip de racha. Centro: el mapa. Abajo: hoja con el compañero + su mensaje del día, 3 datos (para recuperar · zonas nuevas · minutos aprox.) y **"Explorar hoy"**. Navegación: Mapa y Perfil. En móvil no hay barra: Perfil se abre desde el avatar del compañero junto al chip de racha. Progreso se agrega cuando tenga contenido definido. La pausa de la racha se abre tocando el chip de racha.
@@ -110,7 +112,7 @@ Arriba: "Tu territorio", nombre, barra de progreso "N de M zonas" y chip de rach
 - Chip de contexto: "Zona nueva · {concepto}" (verde agua) o "Recuperando · {concepto}" (naranja).
 - Tarjeta con el enunciado y, si existe, la imagen del ejercicio. Fórmulas con KaTeX.
 - En el sondeo, el aviso del compañero sobre intentar sin saber.
-- Respuesta según el tipo de ejercicio.
+- Respuesta según el tipo de ejercicio. En una tarjeta: confianza → «Dar vuelta» → «La sabía» o «No la sabía», sin pistas.
 - "¿Qué tan seguro estás?" con 3 botones: **Estoy adivinando · Creo que sí · Estoy seguro**. Obligatorio antes de comprobar.
 - Abajo: "Necesito una pista" (secundario) y **"Comprobar"**.
 

@@ -15,6 +15,11 @@ async function completeStep(page: Page) {
 		await button('Seguir').click();
 		for (const box of await article.getByRole('checkbox').all()) await box.check();
 		await button('Listo').click();
+	} else if (type === 'flashcard') {
+		await article.getByText('Creo que sí').click();
+		await button('Dar vuelta').click();
+		await button('La sabía').click();
+		await expect(page.getByRole('status')).toBeVisible();
 	} else {
 		if (type === 'single_choice') await article.getByRole('radio').first().check();
 		if (type === 'numeric') await article.getByLabel('Tu respuesta').fill('1');

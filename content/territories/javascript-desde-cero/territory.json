@@ -2,6 +2,7 @@
 	"id": "javascript-desde-cero",
 	"title": "JavaScript desde cero",
 	"summary": "Introducción a JavaScript: variables, control de flujo, funciones, arrays, objetos, DOM, eventos y asincronía, con ejercicios sin ejecutar código.",
+	"category": "programacion",
 	"version": 1,
 	"status": "draft",
 	"concepts": [
