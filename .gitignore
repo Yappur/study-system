@@ -29,6 +29,3 @@ test-results
 
 # Contenido publicado (lo genera pnpm content:build)
 /static/content
-
-# Modelos comprimidos y renders de los compañeros (los genera pnpm models:build)
-/static/companions

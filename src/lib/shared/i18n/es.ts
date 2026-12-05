@@ -71,7 +71,7 @@ export const es = {
 		search: 'Buscar una isla',
 		category: 'Categoría',
 		all: 'Todas',
-		categories: { matematica: 'Matemática', programacion: 'Programación' },
+		categories: { matematica: 'Matemática', programacion: 'Programación', medicina: 'Medicina' },
 		empty: 'Ninguna isla coincide con la búsqueda.'
 	},
 	flashcard: {

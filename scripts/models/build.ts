@@ -7,7 +7,7 @@ import { COMPANION_STAGE } from '#lib/shared/companion/stage';
 
 // pnpm models:build — comprime los modelos de los compañeros (meshopt) y genera un render WebP
 // de frente con fondo transparente para las pantallas que no cargan Three.js (ADR 0006).
-// static/companions es un artefacto de build: está en .gitignore.
+// static/companions se versiona: el servidor de deploy no tiene Chromium. Correlo si cambia un modelo.
 
 const SOURCE_DIR = join('content', 'companions');
 const OUTPUT_DIR = join('static', 'companions');

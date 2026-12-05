@@ -4,7 +4,7 @@
 	"summary": "Funciones lineal y cuadrática, cinemática en una dimensión, ecuaciones de todos los tipos que aparecen en el examen y sistemas lineales.",
 	"category": "matematica",
 	"version": 1,
-	"status": "draft",
+	"status": "published",
 	"concepts": [
 		{
 			"id": "sistema-de-coordenadas",

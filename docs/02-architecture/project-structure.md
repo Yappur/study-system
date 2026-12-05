@@ -50,7 +50,7 @@ atlas-one/
 │
 ├── static/                       # manifest.webmanifest, icons/, fuentes
 │   ├── content/                  # generado por content:build (ignorado por git)
-│   └── companions/               # generado por models:build: .glb comprimidos + .webp (ignorado)
+│   └── companions/               # generado por models:build: .glb comprimidos + .webp (versionado)
 │
 ├── tests/
 │   └── e2e/                      # Playwright; un archivo por flujo

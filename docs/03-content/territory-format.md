@@ -11,7 +11,7 @@ Un territorio es un archivo `content/territories/<territory-id>/territory.json`.
 
 ## Categoría
 
-`category` agrupa las islas para filtrarlas. Es una lista cerrada (`TERRITORY_CATEGORIES`, en el dominio de `knowledge`): `matematica` y `programacion`. Sumar una es agregarla ahí y ponerle nombre en `shared/i18n/es.ts`.
+`category` agrupa las islas para filtrarlas. Es una lista cerrada (`TERRITORY_CATEGORIES`, en el dominio de `knowledge`): `matematica`, `programacion` y `medicina`. Sumar una es agregarla ahí y ponerle nombre en `shared/i18n/es.ts`.
 
 ## Ejemplo mínimo
 

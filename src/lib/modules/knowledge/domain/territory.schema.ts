@@ -41,7 +41,7 @@ const needsReview = v.optional(v.boolean());
 
 export const TERRITORY_STATUSES = ['draft', 'reviewed', 'published'] as const;
 // Lista cerrada: sumar una categoría es agregarla acá y ponerle nombre en shared/i18n.
-export const TERRITORY_CATEGORIES = ['matematica', 'programacion'] as const;
+export const TERRITORY_CATEGORIES = ['matematica', 'programacion', 'medicina'] as const;
 export const OBJECTIVE_LEVELS = ['remember', 'understand', 'apply', 'transfer'] as const;
 export const EXERCISE_CONTEXTS = ['pretest', 'practice', 'review', 'challenge'] as const;
 export const RELATION_TYPES = [

@@ -10,7 +10,7 @@ export default defineConfig({
 	webServer: {
 		// `--mode e2e` muestra también los territorios en borrador (composition/browser.ts).
 		command:
-			'pnpm content:build && pnpm models:build && pnpm exec vite build --mode e2e && pnpm preview --port 4173 --strictPort',
+			'pnpm content:build && pnpm exec vite build --mode e2e && pnpm preview --port 4173 --strictPort',
 		cwd: '../..',
 		port: 4173,
 		reuseExistingServer: !process.env.CI

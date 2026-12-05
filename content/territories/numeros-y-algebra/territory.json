@@ -4,7 +4,7 @@
 	"summary": "Números reales, potencias, radicales, logaritmos, unidades, polinomios, factoreo y fracciones algebraicas: la base de la prueba de nivelación.",
 	"category": "matematica",
 	"version": 2,
-	"status": "draft",
+	"status": "published",
 	"concepts": [
 		{
 			"id": "conjuntos-numericos",

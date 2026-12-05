@@ -4,7 +4,7 @@
 	"summary": "Territorio chico de ejemplo: medir ángulos en grados y pasarlos a radianes.",
 	"category": "matematica",
 	"version": 1,
-	"status": "draft",
+	"status": "published",
 	"concepts": [
 		{
 			"id": "angulos-en-grados",
